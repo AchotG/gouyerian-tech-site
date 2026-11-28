@@ -5,6 +5,7 @@
 - Actualités : sujets tech variés, rien qui dessert l'activité, deux sources fiables, rien publié en cas de doute.
 - Pas de blocs en double côte à côte ; e-mails lisibles en mode sombre (jamais le nom en noir sur fond foncé).
 - Avant de toucher SV, SHOP, PRIX, ARTS ou NEWS dans la source : lire `https://gouyerian-tech.fr/api/site.php?c=1` (Achot peut les modifier depuis la gestion).
+- Avant tout push : `sh outils/verifier_avant_envoi.sh` (mêmes contrôles que le workflow, environ 8 min) doit finir par « PROBLÈMES : 0 ». Sinon GitHub bloque la publication et Achot reçoit un e-mail d'échec.
 - Le reste du fichier est l'historique des choix techniques.
 
 ## Source unique
