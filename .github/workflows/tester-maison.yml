@@ -1,0 +1,21 @@
+name: Tester la télécommande
+# Lance les tests de la télécommande de la maison à chaque demande de fusion qui la touche.
+on:
+  pull_request:
+    paths:
+      - "serveur/api/*maison*"
+      - "serveur/maison/**"
+      - "outils/test_maison*"
+      - ".github/workflows/*maison*"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la syntaxe PHP
+        run: for f in serveur/api/*maison*.php; do php -l "$f"; done
+      - name: Tests PHP
+        run: php outils/test_maison.php
