@@ -5,9 +5,13 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "Quoi tester : hebergement, verisure ou gree"
+        description: "Quoi tester : hebergement, verisure, verisure_sms, verisure_code, verisure_etat ou gree"
         required: false
         default: "hebergement"
+      code:
+        description: "Code SMS reçu de Verisure (seulement pour verisure_code, à usage unique)"
+        required: false
+        default: ""
 jobs:
   diag:
     runs-on: ubuntu-latest
@@ -20,12 +24,14 @@ jobs:
           UTILISATEUR: ${{ vars.IONOS_SFTP_USER }}
           MOT_DE_PASSE: ${{ secrets.IONOS_SFTP_PASSWORD }}
           ACTION: ${{ inputs.action }}
+          CODE_SMS: ${{ inputs.code }}
         run: |
           umask 077
+          [ -n "$CODE_SMS" ] && echo "::add-mask::$CODE_SMS"
           J=$(openssl rand -hex 32)
           echo "::add-mask::$J"
           printf '%s' "$J" > maison-diag-token
           export LFTP_PASSWORD="$MOT_DE_PASSE"
           lftp --env-password -u "$UTILISATEUR" "sftp://$HOTE" -e "set sftp:auto-confirm yes; set net:timeout 30; put maison-diag-token -o /prive/maison-diag-token; chmod 600 /prive/maison-diag-token; bye"
           rm -f maison-diag-token
-          curl -sS -X POST -H "X-Diag: $J" -H "Content-Type: application/json" -d "{\"action\":\"$ACTION\"}" https://gouyerian-tech.fr/api/maison_diag.php | python3 -m json.tool
+          curl -sS -X POST -H "X-Diag: $J" -H "Content-Type: application/json" -d "$(python3 -c 'import json,os;print(json.dumps({"action":os.environ["ACTION"],"code":os.environ.get("CODE_SMS","")}))')" https://gouyerian-tech.fr/api/maison_diag.php | python3 -m json.tool

@@ -11,6 +11,7 @@ file_put_contents($tmp . '/gt-config.php', "<?php\nreturn [];\n");
 putenv('GT_CONFIG=' . $tmp . '/gt-config.php');
 require $api . '/_lib.php';
 if (is_file($api . '/_maison.php')) require $api . '/_maison.php';
+if (is_file($api . '/_maison_verisure.php')) require $api . '/_maison_verisure.php';
 
 $TESTS = [];
 function t(string $nom, callable $f): void { $GLOBALS['TESTS'][$nom] = $f; }
@@ -58,6 +59,41 @@ t('test_rapport_hebergement_ne_contient_aucun_secret', function () use ($tmp) {
   foreach (['php', 'extensions', 'config'] as $cle) verifie(array_key_exists($cle, $r), "clé $cle manquante");
   verifie($r['config']['verisure'] === true && $r['config']['gree'] === true, 'la présence des identifiants doit être signalée par true');
   unlink($tmp . '/maison-config.php');
+});
+
+t('test_verisure_traduit_les_codes_d_etat', function () {
+  verifie(function_exists('verisure_traduit_etat'), 'verisure_traduit_etat() n’existe pas');
+  foreach (['D' => 'desarmee', 'T' => 'totale', 'P' => 'partielle_jour', 'Q' => 'partielle_nuit', 'E' => 'perimetre'] as $code => $attendu)
+    verifie(verisure_traduit_etat($code) === $attendu, "le code $code doit donner $attendu");
+  foreach (['', 'Z', '??', null] as $inconnu)
+    verifie(verisure_traduit_etat($inconnu) === 'inconnu', 'un code inconnu ou vide ne doit jamais devenir « desarmee »');
+});
+
+t('test_verisure_requete_login_et_en_tetes', function () {
+  verifie(function_exists('verisure_requete_login') && function_exists('verisure_en_tetes'), 'fonctions de requête manquantes');
+  $id = ['device_id' => 'dev-1', 'uuid' => 'uu-1', 'indigitall' => 'in-1'];
+  $r = verisure_requete_login('jean@exemple.fr', 'Mdp"\\é', $id);
+  verifie($r['operationName'] === 'mkLoginToken', 'opération de connexion attendue');
+  verifie($r['variables']['country'] === 'FR' && $r['variables']['lang'] === 'fr', 'pays FR et langue fr attendus');
+  verifie($r['variables']['password'] === 'Mdp"\\é', 'le mot de passe doit passer tel quel (échappement par json_encode)');
+  verifie($r['variables']['idDevice'] === 'dev-1' && $r['variables']['uuid'] === 'uu-1', 'identité de l’appareil attendue');
+  $h = verisure_en_tetes('CheckAlarm', 'jean@exemple.fr', 'JETON', ['numinst' => '123', 'panel' => 'SDVFAST']);
+  verifie($h['X-APOLLO-OPERATION-NAME'] === 'CheckAlarm', 'nom d’opération en en-tête attendu');
+  $auth = json_decode($h['auth'], true);
+  verifie($auth['hash'] === 'JETON' && $auth['country'] === 'FR' && $auth['callby'] === 'OWA_10', 'en-tête auth attendu');
+  verifie($h['numinst'] === '123' && $h['panel'] === 'SDVFAST', 'en-têtes installation attendus');
+});
+
+t('test_verisure_login_reponse_double_authentification', function () {
+  verifie(function_exists('verisure_analyse_login'), 'verisure_analyse_login() n’existe pas');
+  $a = verisure_analyse_login(['data' => ['xSLoginToken' => ['res' => 'OK', 'hash' => null, 'needDeviceAuthorization' => true]]]);
+  verifie($a['raison'] === 'double_authentification' && $a['ok'] === false, 'needDeviceAuthorization doit donner double_authentification');
+  $b = verisure_analyse_login(['data' => ['xSLoginToken' => ['res' => 'OK', 'hash' => 'JWT', 'refreshToken' => 'RT', 'needDeviceAuthorization' => false]]]);
+  verifie($b['ok'] === true && $b['hash'] === 'JWT' && $b['refresh'] === 'RT', 'une connexion réussie doit rendre hash et refresh');
+  $c = verisure_analyse_login(['errors' => [['message' => 'Invalid credentials']]]);
+  verifie($c['ok'] === false && $c['raison'] === 'refuse', 'des erreurs GraphQL doivent donner refuse');
+  $d = verisure_analyse_login(null);
+  verifie($d['raison'] === 'indisponible', 'pas de réponse = indisponible');
 });
 
 $filtre = $argv[1] ?? '';
