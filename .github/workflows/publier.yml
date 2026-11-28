@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SUIVI_ACTIF: ${{ secrets.SUIVI_DB_HOST != '' && secrets.GESTION_MOT_DE_PASSE != '' }}
+      MAISON_ACTIF: ${{ secrets.MAISON_PAGE_MOT_DE_PASSE != '' && secrets.MAISON_CODE_DESARMEMENT != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -102,6 +103,35 @@ jobs:
           lftp --env-password -u "$UTILISATEUR" "sftp://$HOTE" -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; mkdir -p -f /prive; put gt-config.php -o /prive/gt-config.php; put htaccess-prive -o /prive/.htaccess; chmod 600 /prive/gt-config.php; bye"
           rm -f gt-config.php htaccess-prive
           echo "Configuration du suivi envoyée dans /prive."
+      - name: Configuration de la télécommande de la maison (hors du site, dans /prive)
+        if: env.MAISON_ACTIF == 'true'
+        env:
+          HOTE: ${{ vars.IONOS_SFTP_HOST }}
+          UTILISATEUR: ${{ vars.IONOS_SFTP_USER }}
+          MOT_DE_PASSE: ${{ secrets.IONOS_SFTP_PASSWORD }}
+          PAGE_MDP: ${{ secrets.MAISON_PAGE_MOT_DE_PASSE }}
+          CODE: ${{ secrets.MAISON_CODE_DESARMEMENT }}
+          V_USER: ${{ secrets.VERISURE_UTILISATEUR }}
+          V_PASS: ${{ secrets.VERISURE_MOT_DE_PASSE }}
+          G_USER: ${{ secrets.GREE_UTILISATEUR }}
+          G_PASS: ${{ secrets.GREE_MOT_DE_PASSE }}
+        run: |
+          umask 077
+          # Même méthode que gt-config.php : fichier PHP écrit par PHP lui-même ; le mot de passe de la page et le code de désarmement n'y figurent que hachés.
+          php -r '
+            $c = [
+              "maison_page_hash" => password_hash(getenv("PAGE_MDP"), PASSWORD_DEFAULT),
+              "maison_code_hash" => password_hash(getenv("CODE"), PASSWORD_DEFAULT),
+              "verisure_user" => (string)getenv("V_USER"), "verisure_pass" => (string)getenv("V_PASS"),
+              "gree_user" => (string)getenv("G_USER"), "gree_pass" => (string)getenv("G_PASS"),
+            ];
+            file_put_contents("maison-config.php", "<?php\n/* Configuration de la télécommande (écrite par GitHub, ne pas modifier à la main) */\nreturn " . var_export($c, true) . ";\n");'
+          php -l maison-config.php >/dev/null
+          printf 'Require all denied\n' > htaccess-prive
+          export LFTP_PASSWORD="$MOT_DE_PASSE"
+          lftp --env-password -u "$UTILISATEUR" "sftp://$HOTE" -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; mkdir -p -f /prive; put maison-config.php -o /prive/maison-config.php; put htaccess-prive -o /prive/.htaccess; chmod 600 /prive/maison-config.php; bye"
+          rm -f maison-config.php htaccess-prive
+          echo "Configuration de la télécommande envoyée dans /prive."
       - name: Suivi des réparations pas encore activé
         if: env.SUIVI_ACTIF != 'true'
         run: |

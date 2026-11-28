@@ -1,0 +1,31 @@
+name: Maison - diagnostic
+# Essai de la télécommande depuis le serveur IONOS : ce que l'hébergement permet, puis (phases suivantes) la connexion à Verisure et à Gree+.
+# Ne renvoie aucun nom, adresse ni identifiant : seulement des résultats oui/non.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Quoi tester : hebergement, verisure ou gree"
+        required: false
+        default: "hebergement"
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Outils
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Jeton à usage unique et appel du diagnostic
+        env:
+          HOTE: ${{ vars.IONOS_SFTP_HOST }}
+          UTILISATEUR: ${{ vars.IONOS_SFTP_USER }}
+          MOT_DE_PASSE: ${{ secrets.IONOS_SFTP_PASSWORD }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          umask 077
+          J=$(openssl rand -hex 32)
+          echo "::add-mask::$J"
+          printf '%s' "$J" > maison-diag-token
+          export LFTP_PASSWORD="$MOT_DE_PASSE"
+          lftp --env-password -u "$UTILISATEUR" "sftp://$HOTE" -e "set sftp:auto-confirm yes; set net:timeout 30; put maison-diag-token -o /prive/maison-diag-token; chmod 600 /prive/maison-diag-token; bye"
+          rm -f maison-diag-token
+          curl -sS -X POST -H "X-Diag: $J" -H "Content-Type: application/json" -d "{\"action\":\"$ACTION\"}" https://gouyerian-tech.fr/api/maison_diag.php | python3 -m json.tool
