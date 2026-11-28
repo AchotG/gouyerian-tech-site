@@ -305,7 +305,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .brw>span{display:grid;justify-items:end;text-align:right;gap:2px;min-width:0}
 .brw em{font-style:normal;font-weight:600;font-size:.9rem}
 .brw small{font-size:.78rem;color:var(--muted)}
-.brw .brp{color:var(--c,var(--acc));font-family:var(--f-mono)}
 .brw>.i{color:var(--muted);width:18px;height:18px}
 .bc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 14px;font-size:.88rem;color:var(--muted)}
 .bc button{background:none;border:0;padding:4px 0;color:var(--c,var(--acc));font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -3371,8 +3370,8 @@ function drawSv(){
   /* 1 : choisir la marque */
   if(!brand){
     box.innerHTML=`<div class="tk-h"><h3>Choisir par marque</h3><span class="mono">puis le modèle</span></div>
-<div class="brl">${D.b.map(b=>{const R=G&&G.b[b]||[],n=R.reduce((t,r)=>t+r[0].split("/").length,0),[t,sub]=bParts(b),m=G?Math.min(...G.cols.map((c,i)=>gMin(cat,i+1,b)||1e9)):1e9;
-  return `<button type="button" class="brw" data-b="${esc(b)}"><b>${esc(t)}</b><span><em>${sub?esc(sub)+" : ":""}${n?n+(b==="PC fixe ou sur mesure"?" types":" modèles"):"tous modèles"}</em>${R.length>1?`<small>${esc(R[R.length-1][0].split(" / ")[0])} à ${esc(R[0][0].split(" / ")[0])}</small>`:""}${m<1e9?`<small class="brp">Dès ${m} €</small>`:""}</span>${svg("next")}</button>`}).join("")}
+<div class="brl">${D.b.map(b=>{const[t,sub]=bParts(b),sv=G?G.cols.filter(c=>{const x=SV.find(r=>r.c===cat&&r.n===c);return !(x&&Array.isArray(x.bo)&&x.bo.length&&!x.bo.includes(b))}).map(cShort).join(" · "):"";
+  return `<button type="button" class="brw" data-b="${esc(b)}"><b>${esc(t)}</b><span>${sub?`<em>${esc(sub)}</em>`:""}${sv?`<small>${esc(sv)}</small>`:""}</span>${svg("next")}</button>`}).join("")}
 <button type="button" class="brw" data-b="Autre marque"><b>Autre marque</b><span><em>ou je ne connais pas le modèle</em><small>Devis gratuit</small></span>${svg("next")}</button></div>
 <div class="tk-h"><h3>Réparations ${dv} courantes</h3><span class="mono">toutes marques</span></div>${svCards(svList())}`+gTab()+other();return}
   /* 2 : choisir le modèle */
