@@ -441,6 +441,8 @@ def head(pd):
 {pd["extra_head"]}
 {ADS if pd["path"] not in SANS_PUB and pd.get("index", True) else ""}<link rel="stylesheet" href="/assets/site.css?v={VER}">
 <script>try{{var t=localStorage.getItem("gt-theme2");if(t)document.documentElement.dataset.gt=t}}catch(e){{}}</script>
+<script>(function(){{var ok=false;try{{ok=!!(window.fetch&&window.URLSearchParams&&String.prototype.replaceAll&&window.CSS&&CSS.supports&&CSS.supports("display","grid"))}}catch(e){{}}if(ok)return;var h=document.documentElement;h.className+=" gt-old";h.removeAttribute("data-gt");
+document.addEventListener("DOMContentLoaded",function(){{var b=document.createElement("div");b.className="old-bar";b.innerHTML="Votre navigateur est ancien : le site s’affiche en version simplifiée. Les formulaires n’y fonctionnent pas : pour un rendez-vous ou un devis, appelez le <a href='tel:+33605794894'>06 05 79 48 94</a> ou écrivez à <a href='mailto:contact@gouyerian-tech.fr'>contact@gouyerian-tech.fr</a>.";var n=document.createElement("nav");n.className="old-nav";n.innerHTML="<a href='/'>Accueil</a><a href='/services/'>Réparations et tarifs</a><a href='/boutique/'>Boutique</a><a href='/professionnels/'>Pros</a><a href='/actualites/'>Actualités</a><a href='/contact/'>Contact</a>";document.body.insertBefore(n,document.body.firstChild);document.body.insertBefore(b,document.body.firstChild)}})}})()</script>
 {lds}"""
 
 

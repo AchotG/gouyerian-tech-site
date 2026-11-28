@@ -1764,6 +1764,29 @@ svg.art{display:block;width:100%;height:auto;--art-t:var(--muted);--art-bg:var(-
 .acc-fin{display:grid;gap:10px}.acc-fin>summary{cursor:pointer;font-weight:600;color:var(--acc);padding:4px 0}
 .acc-x{padding:4px 2px}.acc-x>summary{cursor:pointer;color:var(--muted);font-size:.88rem}.acc-x[open]{display:grid;gap:10px}
 
+/* Mode simple pour les très anciens navigateurs (ex. iPad sous iOS 9/10) : le script principal n’y tourne pas.
+   La classe gt-old est posée par un petit script compatible placé dans <head> (outils/build.py). */
+html.gt-old *{animation:none!important;transition:none!important}
+html.gt-old body{display:block;font-size:17px;line-height:1.5}
+html.gt-old div,html.gt-old section,html.gt-old header,html.gt-old nav,html.gt-old ul,html.gt-old ol,html.gt-old li,html.gt-old article,html.gt-old aside,html.gt-old main,html.gt-old footer,html.gt-old form,html.gt-old fieldset,html.gt-old figure{display:block!important;float:none!important;width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;position:static!important;transform:none!important;columns:auto!important}
+html.gt-old div+div,html.gt-old li+li,html.gt-old section+section,html.gt-old article+article{margin-top:12px}
+html.gt-old .wrap{padding-left:16px;padding-right:16px}
+html.gt-old a.btn{display:inline-block!important;margin:4px 8px 4px 0;width:auto!important}
+html.gt-old img,html.gt-old svg{max-width:100%;height:auto}
+html.gt-old svg.i{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+html.gt-old .mnav,html.gt-old #burger,html.gt-old .hdr-act,html.gt-old .cart,html.gt-old .cart-ov,html.gt-old .cookie,html.gt-old .cp,html.gt-old .cb,html.gt-old .locp,html.gt-old .totop,html.gt-old .toast,html.gt-old .acc-mod,html.gt-old body::before,html.gt-old .skip,html.gt-old .geo-btn,html.gt-old .ticker,html.gt-old #svc .brl,html.gt-old .seg{display:none!important}
+html.gt-old .hdr{border-bottom:1px solid #ccc}
+html.gt-old *::before,html.gt-old *::after{display:none!important}
+html.gt-old svg,html.gt-old span,html.gt-old small,html.gt-old b,html.gt-old i,html.gt-old em,html.gt-old a,html.gt-old p,html.gt-old h1,html.gt-old h2,html.gt-old h3{position:static!important;transform:none!important}
+html.gt-old .brand img{width:44px!important;height:auto!important;display:inline-block!important;vertical-align:middle}
+html.gt-old .brand{display:inline-block!important}
+html.gt-old .slide:not(.on),html.gt-old button,html.gt-old form,html.gt-old #wiz,html.gt-old .cfg,html.gt-old .sdots,html.gt-old #svc .tk-h:first-child,html.gt-old .tel-t summary .i{display:none!important}
+html.gt-old [hidden]{display:none!important}
+html.gt-old .old-bar{display:block!important;padding:12px 16px;background:#fff7d6;color:#3a3000;border-bottom:1px solid #e6d58a;font-size:15px}
+html.gt-old .old-bar a{color:#1a4fd6;font-weight:600}
+html.gt-old .old-nav{display:block!important;padding:8px 16px;border-bottom:1px solid #ddd}
+html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:600;color:#1a4fd6}
+
 </style>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -3191,6 +3214,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){const ob=document.querySelec
 
 /* Services et tarifs */
 const ACH="Neuf ou reconditionné : garantie légale de 2 ans.";
+/* délai d’attente des envois, compatible avec les navigateurs sans AbortSignal.timeout (ex. iOS 15) */
+const tmo=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
 const SV=[
 {c:"Téléphones",n:"Remplacement d’écran",d:"Écran cassé, tactile ou affichage défaillant.",t:"3 à 4 jours",p:"Sur devis"},
 {c:"Téléphones",n:"Remplacement de batterie",d:"Batterie qui se vide vite ou s’éteint toute seule.",p:"Sur devis"},
@@ -4242,11 +4267,11 @@ async function sendForm(data,files){
   window.GT_LAST_REF="";
   if([...document.querySelectorAll(".hp")].some(i=>i.value))return; /* rempli = robot : rien n’est envoyé */
   if(PG){try{const fd=new FormData();fd.append("data",JSON.stringify(data));(files||[]).forEach(a=>fd.append("f[]",new File([a.blob],a.name,{type:a.type})));
-      const r=await fetch("/api/demande.php",{method:"POST",body:fd,credentials:"same-origin",headers:{"X-GT":"1"},signal:AbortSignal.timeout(files&&files.length?180000:15000)});
+      const r=await fetch("/api/demande.php",{method:"POST",body:fd,credentials:"same-origin",headers:{"X-GT":"1"},signal:tmo(files&&files.length?180000:15000)});
       const j=await r.json();if(j&&j.ok){window.GT_LAST_REF=j.ref||"";return}}catch(e){}}
   return sendFormFS(data,files)}
 async function sendFormFS(data,files){
-  if(!files.length){const r=await fetch(FORM,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});
+  if(!files.length){const r=await fetch(FORM,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:tmo(12000)});
     const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"envoi");return}
   if(!PG||typeof DataTransfer!=="function")throw new Error("pièces jointes");
   await new Promise((res,rej)=>{const id="gtf"+Date.now(),ifr=document.createElement("iframe");ifr.name=id;ifr.title="Envoi de la demande";ifr.style.display="none";document.body.appendChild(ifr);
@@ -4437,7 +4462,7 @@ async function find(){
   if(q.replace(/ /g,"")==="saintfortsurlene"){sel=null;ext=null;vb={x:-15,y:-15,w:30};drawMap();out.innerHTML=`<span class="chip ok">${svg("check")}Centre de la zone</span><p>Saint-Fort-sur-le-Né est le point de départ. Déplacement gratuit.</p>`;return}
   out.innerHTML=`<p style="color:var(--muted)">Recherche en cours…</p>`;
   try{
-    const get=x=>fetch("https://data.geopf.fr/geocodage/search?q="+encodeURIComponent(raw)+"&limit=5"+x+"&lat="+CTR[0]+"&lon="+CTR[1],{signal:AbortSignal.timeout(7000)}).then(r=>{if(!r.ok)throw new Error("http");return r.json()});
+    const get=x=>fetch("https://data.geopf.fr/geocodage/search?q="+encodeURIComponent(raw)+"&limit=5"+x+"&lat="+CTR[0]+"&lon="+CTR[1],{signal:tmo(7000)}).then(r=>{if(!r.ok)throw new Error("http");return r.json()});
     const ty=zIsAdr(raw)?["","&type=locality","&type=municipality"]:["&type=municipality","&type=locality",""];
     const fs=(await Promise.all(ty.map(get))).flatMap(r=>r.features||[]);
     const L=fs.map(f=>{const[lo,la]=f.geometry.coordinates,q2=proj(la,lo);return{n:f.properties.label,x:q2.x,y:q2.y,km:Math.round(Math.hypot(q2.x,q2.y))}}).filter((f,i,a)=>a.findIndex(g=>g.n===f.n)===i);
@@ -5046,7 +5071,7 @@ async function geoLocate(){
   if(!navigator.geolocation)throw{code:9};
   const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:12000,maximumAge:300000}));
   const la=pos.coords.latitude,lo=pos.coords.longitude,q=proj(la,lo),km=Math.round(Math.hypot(q.x,q.y));let adr="",com="",cp="";
-  try{const r=await fetch(`https://data.geopf.fr/geocodage/reverse?lon=${lo}&lat=${la}&limit=1`,{signal:AbortSignal.timeout(6000)});const j=await r.json(),pr=j.features&&j.features[0]&&j.features[0].properties;if(pr){adr=pr.type==="municipality"?"":pr.name||"";com=pr.city||"";cp=pr.postcode||""}}catch(e){}
+  try{const r=await fetch(`https://data.geopf.fr/geocodage/reverse?lon=${lo}&lat=${la}&limit=1`,{signal:tmo(6000)});const j=await r.json(),pr=j.features&&j.features[0]&&j.features[0].properties;if(pr){adr=pr.type==="municipality"?"":pr.name||"";com=pr.city||"";cp=pr.postcode||""}}catch(e){}
   if(!com){let best=null,bd=1e9;LOC.forEach(p=>{const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<bd){bd=d;best=p}});if(best&&bd<8){com=best.n;cp=best.cp}
     const d=await loadBan();if(d&&com){let bv=null,bvd=.4;d.v.forEach(v=>{if(!v.c||v.c.n!==com)return;const w=proj(v[2],v[3]),dd=Math.hypot(w.x-q.x,w.y-q.y);if(dd<bvd){bvd=dd;bv=v}});if(bv)adr=bv[0]}}
   return{com,cp,adr,km,x:q.x,y:q.y}}
