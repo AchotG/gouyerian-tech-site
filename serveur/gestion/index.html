@@ -247,6 +247,7 @@ a{color:var(--acc)}
     <div class="card" style="margin-top:14px">
       <div><span class="muted" style="font:600 .85rem ui-monospace,monospace" id="dref"></span><h1 id="dsujet"></h1><p class="muted" id="ddate"></p></div>
       <div class="row" id="dcontact"></div>
+      <form id="dcform" class="grid2" hidden style="margin-top:10px"><label>Nom<input id="dc-nom" maxlength="120" autocomplete="off"></label><label>Téléphone<input id="dc-tel" type="tel" maxlength="40" autocomplete="off"></label><label>E-mail<input id="dc-mail" type="email" maxlength="190" autocomplete="off"></label><label>Adresse<input id="dc-adr" maxlength="250" autocomplete="off"></label><div class="row"><button class="btn" type="submit">Enregistrer</button><button class="btn g" type="button" id="dcno">Annuler</button></div></form>
       <dl class="kv" id="ddet"></dl>
       <div id="dgps"></div>
       <div id="dpj"></div>
@@ -292,6 +293,7 @@ a{color:var(--acc)}
       <label>Appareil *<input id="f-app" placeholder="Ex. : iPhone 13, PC portable HP…" required maxlength="160"></label>
     </div>
     <label class="chk"><input type="checkbox" id="f-avis"><span>Le client souhaite être informé par e-mail de l’avancée de la réparation</span></label>
+    <label><span>Adresse du client <small>(facultatif : rendez-vous à domicile, livraison)</small></span><input id="f-adr" autocomplete="off" maxlength="250" placeholder="Ex. : 12 rue des Vignes, 16130 Segonzac"></label>
     <label>Panne / demande<textarea id="f-panne" maxlength="2000"></textarea></label>
     <div class="grid2">
       <label><span>Prix annoncé <small>(facultatif)</small></span><input id="f-prix" placeholder="Ex. : 89 € ou sur devis" maxlength="60"></label>
@@ -422,7 +424,7 @@ $("btest").onclick=async()=>{try{const j=await api("test_mail",{to:$("tmail").va
 function formulaire(f){
   EDIT=f||null;DEMSRC=null;AVIS_TOUCHE=false;$("ftitle").textContent=f?"Modifier "+f.numero:"Nouvelle réparation";$("fsave").textContent=f?"Enregistrer":"Créer la réparation";
   $("f-nom").value=f?.nom||"";$("f-tel").value=f?.telephone||"";$("f-mail").value=f?.email||"";$("f-avis").checked=!!f?.avis_email;
-  $("f-app").value=f?.appareil||"";$("f-gar").value=String(f?.garantie_mois||0);$("f-panne").value=f?.panne||"";$("f-prix").value=f?.prix||"";$("f-prix").closest("label").hidden=!!(f&&f.travaux&&f.travaux.length);$("f-int").value=f?.note_interne||"";$("f-note").value="";$("f-note-l").hidden=!!f;
+  $("f-adr").value=f?.adresse||"";$("f-app").value=f?.appareil||"";$("f-gar").value=String(f?.garantie_mois||0);$("f-panne").value=f?.panne||"";$("f-prix").value=f?.prix||"";$("f-prix").closest("label").hidden=!!(f&&f.travaux&&f.travaux.length);$("f-int").value=f?.note_interne||"";$("f-note").value="";$("f-note-l").hidden=!!f;
   FPH=[];drawFph();$("f-ph-w").hidden=!!f;show("form");$("f-nom").focus();
 }
 $("bnew").onclick=()=>formulaire(null);
@@ -448,7 +450,7 @@ let AVIS_TOUCHE=false;$("f-avis").addEventListener("change",()=>{AVIS_TOUCHE=tru
 $("f-mail").oninput=()=>{const v=$("f-mail").value.trim();if(!v)$("f-avis").checked=false;else if(!AVIS_TOUCHE&&!EDIT&&/\S+@\S+\.\S+/.test(v))$("f-avis").checked=true};
 $("vform").addEventListener("submit",async e=>{e.preventDefault();
   if($("f-avis").checked&&!$("f-mail").value.trim()){flash("Indiquez l’e-mail du client pour lui envoyer le suivi.",false);$("f-mail").focus();return}
-  const d={nom:$("f-nom").value,telephone:$("f-tel").value,email:$("f-mail").value,avis_email:$("f-avis").checked,appareil:$("f-app").value,panne:$("f-panne").value,prix:$("f-prix").value,note_interne:$("f-int").value,garantie_mois:Math.max(0,Math.min(120,parseInt($("f-gar").value,10)||0)),demande_id:EDIT?undefined:DEMSRC||undefined};
+  const d={nom:$("f-nom").value,telephone:$("f-tel").value,email:$("f-mail").value,avis_email:$("f-avis").checked,appareil:$("f-app").value,adresse:$("f-adr").value,panne:$("f-panne").value,prix:$("f-prix").value,note_interne:$("f-int").value,garantie_mois:Math.max(0,Math.min(120,parseInt($("f-gar").value,10)||0)),demande_id:EDIT?undefined:DEMSRC||undefined};
   $("fsave").disabled=true;
   try{const j=EDIT?await api("modifier",{id:EDIT.id,...d}):FPH.length?await envoyerPhotos("creer",{...d,note:$("f-note").value},FPH):await api("creer",{...d,note:$("f-note").value});
     rendre(j.fiche);show("fiche");flash((EDIT?"Modifications enregistrées.":"Réparation "+j.fiche.numero+" créée.")+(j.mail?" E-mail de suivi envoyé au client.":""))}
@@ -653,14 +655,18 @@ function rendreDemande(d){DEM=d;$("dref").textContent=d.ref+" · "+(TYPES[d.type
   gps($("dgps"),d.adresse);$("ddet").innerHTML=Object.entries(d.details).filter(([k,v])=>v&&v!=="-").map(([k,v])=>`<dt>${esc(k)}</dt><dd style="white-space:pre-line">${esc(v)}</dd>`).join("");
   $("dpj").innerHTML=d.pj.length?`<h2 style="margin:8px 0">Pièces jointes</h2><div class="pjs">${d.pj.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${f.type.startsWith("image/")?`<img src="${esc(f.url)}" alt="" loading="lazy">`:f.type.startsWith("video/")?`<video src="${esc(f.url)}#t=0.1" preload="metadata" controls playsinline onclick="event.preventDefault()"></video>`:`<span class="file">PDF</span>`}<span>${esc(f.nom)} · ${Math.max(1,Math.round(f.taille/1024))} Ko</span></a>`).join("")}</div>`:"";
   $("dnote").value=d.note_interne||"";$("dmkrep").hidden=!!d.reparation_id;$("ddelc").hidden=true;$("ddel").hidden=false;
+  $("dcontact").insertAdjacentHTML("beforeend",`<button class="btn g" type="button" id="dcedit">Modifier les coordonnées</button>`);$("dcform").hidden=true;
+  $("dcedit").onclick=()=>{$("dc-nom").value=d.nom||"";$("dc-tel").value=d.telephone||"";$("dc-mail").value=d.email||"";$("dc-adr").value=d.adresse||"";$("dcform").hidden=false;$("dc-nom").focus()};
   if(d.reparation_id)$("dcontact").insertAdjacentHTML("beforeend",`<button class="btn g" type="button" id="dgorep">Voir la réparation</button>`);
   if($("dgorep"))$("dgorep").onclick=()=>ouvrir(d.reparation_id)}
 $("dback").onclick=()=>{compteurs().catch(()=>{});demandes().then(()=>show("dem")).catch(err=>flash(err.message,false))};
 document.querySelectorAll("#vdfiche [data-st]").forEach(b=>b.onclick=async()=>{try{const j=await api("demande_maj",{id:DEM.id,statut:b.dataset.st,note_interne:$("dnote").value});rendreDemande(j.demande);flash("Demande « "+(STATUT[j.demande.statut]||"")+" ».");compteurs().catch(()=>{})}catch(err){flash(err.message,false)}});
 $("dnsave").onclick=async()=>{try{const j=await api("demande_maj",{id:DEM.id,note_interne:$("dnote").value});rendreDemande(j.demande);flash("Note enregistrée.")}catch(err){flash(err.message,false)}};
 $("dmkrep").onclick=()=>{const d=DEM,x=d.details,app=[x["Appareil"],x["Marque et modèle"]&&x["Marque et modèle"]!=="-"?x["Marque et modèle"]:""].filter(Boolean).join(" ")||"";
-  formulaire(null);DEMSRC=d.id;$("ftitle").textContent="Réparation depuis "+d.ref;$("f-nom").value=d.nom;$("f-tel").value=d.telephone;$("f-mail").value=d.email;
+  formulaire(null);DEMSRC=d.id;$("ftitle").textContent="Réparation depuis "+d.ref;$("f-nom").value=d.nom;$("f-tel").value=d.telephone;$("f-mail").value=d.email;$("f-adr").value=d.adresse||"";
   $("f-avis").checked=/oui/i.test(x["Suivi par e-mail"]||"")||d.type==="devis";$("f-app").value=app;$("f-panne").value=[x["Besoin"],x["Détail"],x["Panne"]].filter(v=>v&&v!=="-").join(" · ")};
+$("dcno").onclick=()=>{$("dcform").hidden=true};
+$("dcform").addEventListener("submit",async e=>{e.preventDefault();try{const j=await api("demande_contact",{id:DEM.id,nom:$("dc-nom").value,telephone:$("dc-tel").value,email:$("dc-mail").value,adresse:$("dc-adr").value});rendreDemande(j.demande);flash("Coordonnées enregistrées.")}catch(err){flash(err.message,false)}});
 $("ddel").onclick=()=>{$("ddelc").hidden=false;$("ddel").hidden=true};$("ddel0").onclick=()=>{$("ddelc").hidden=true;$("ddel").hidden=false};
 $("ddel2").onclick=async()=>{try{await api("demande_supprimer",{id:DEM.id});await compteurs();await demandes();show("dem");flash("Demande supprimée.")}catch(err){flash(err.message,false)}};
 $("notif").onchange=async()=>{try{const j=await api("reglages",{notif:$("notif").value});flash(j.notif==="jamais"?"Plus d’e-mails : pensez à ouvrir cette page.":j.notif==="regroupe"?"Au plus un e-mail toutes les 3 heures.":"Un e-mail court à chaque nouvelle demande.")}catch(err){flash(err.message,false)}};

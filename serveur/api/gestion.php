@@ -49,9 +49,29 @@ function adresse_de(array $x): string {
   return '';
 }
 function adresse_reparation(int $id): string {
+  $s = db()->prepare('SELECT adresse, email, telephone FROM gt_reparations WHERE id = ?'); $s->execute([$id]); $r = $s->fetch() ?: [];
+  if (trim((string)($r['adresse'] ?? '')) !== '') return trim($r['adresse']);
   $s = db()->prepare('SELECT details FROM gt_demandes WHERE reparation_id = ? ORDER BY id DESC LIMIT 1');
   $s->execute([$id]);
-  return adresse_de(json_decode((string)$s->fetchColumn(), true) ?: []);
+  $a = adresse_de(json_decode((string)$s->fetchColumn(), true) ?: []);
+  if ($a !== '') return $a;
+  /* réparation créée à la main : on reprend l'adresse laissée dans la dernière demande du même e-mail ou téléphone */
+  $mail = strtolower(trim((string)($r['email'] ?? ''))); $tel = preg_replace('/\D/', '', (string)($r['telephone'] ?? ''));
+  if ($mail === '' && strlen($tel) < 9) return '';
+  $q = db()->prepare('SELECT details, email, telephone FROM gt_demandes ORDER BY id DESC LIMIT 300'); $q->execute();
+  foreach ($q->fetchAll() as $d) {
+    if (!(($mail !== '' && strtolower((string)$d['email']) === $mail) || (strlen($tel) >= 9 && preg_replace('/\D/', '', (string)$d['telephone']) === $tel))) continue;
+    $a = adresse_de(json_decode((string)$d['details'], true) ?: []);
+    if ($a !== '') return $a;
+  }
+  return '';
+}
+
+/* Coordonnées dans le JSON « details » d'une demande ; l'adresse remplace aussi la commune d'origine */
+function details_contact(array $det, string $nom, string $tel, string $mail, ?string $adr): array {
+  foreach (['Nom' => $nom, 'Téléphone' => $tel, 'E-mail' => $mail] as $k => $v) if (array_key_exists($k, $det) || $v !== '') $det[$k] = $v !== '' ? $v : '-';
+  if ($adr !== null && ($adr !== '' || isset($det['Adresse']))) { $det['Adresse'] = $adr !== '' ? $adr : '-'; if (isset($det['Commune'])) $det['Commune'] = '-'; }
+  return $det;
 }
 
 /* Photos de l'état de l'appareil (réservées à l'atelier) */
@@ -94,7 +114,7 @@ function champs(array $d): array {
     'nom' => txt($d['nom'] ?? '', 120), 'telephone' => txt($d['telephone'] ?? '', 40), 'email' => $email,
     'avis_email' => !empty($d['avis_email']) && $email !== '' ? 1 : 0, 'appareil' => txt($d['appareil'] ?? '', 160),
     'panne' => txt($d['panne'] ?? '', 2000), 'prix' => txt($d['prix'] ?? '', 60), 'note_interne' => txt($d['note_interne'] ?? '', 2000),
-    'garantie_mois' => max(0, min(120, (int)($d['garantie_mois'] ?? 0))),
+    'garantie_mois' => max(0, min(120, (int)($d['garantie_mois'] ?? 0))), 'adresse' => txt($d['adresse'] ?? '', 250),
   ];
   if ($f['nom'] === '' || $f['appareil'] === '') fail('Le nom du client et l’appareil sont obligatoires.');
   if (!empty($d['avis_email']) && $email === '') fail('Indiquez l’e-mail du client pour lui envoyer le suivi.');
@@ -405,6 +425,18 @@ switch ($action) {
     $pdo->prepare('UPDATE gt_demandes SET statut = ?, note_interne = ?, maj_le = ? WHERE id = ?')->execute([$statut, $note, now(), $dm['id']]);
     out(['ok' => true, 'demande' => vue_demande(demande((int)$dm['id']), true)]);
 
+  case 'demande_contact':  /* corriger nom, téléphone, e-mail, adresse d'une demande (devis, etc.) */
+    $dm = demande((int)($d['id'] ?? 0));
+    $nom = txt($d['nom'] ?? '', 120); $tel = txt($d['telephone'] ?? '', 40); $mail = strtolower(txt($d['email'] ?? '', 190));
+    if ($mail !== '' && !filter_var($mail, FILTER_VALIDATE_EMAIL)) fail('Adresse e-mail invalide.');
+    if ($nom === '' && $tel === '' && $mail === '') fail('Indiquez au moins un nom, un téléphone ou un e-mail.');
+    $adr = array_key_exists('adresse', $d) ? txt($d['adresse'], 250) : null;
+    $det = details_contact(json_decode((string)$dm['details'], true) ?: [], $nom, $tel, $mail, $adr);
+    $pdo->prepare('UPDATE gt_demandes SET nom = ?, telephone = ?, email = ?, details = ?, maj_le = ? WHERE id = ?')->execute([$nom, $tel, $mail, json_encode($det, JSON_UNESCAPED_UNICODE), now(), $dm['id']]);
+    if ((int)$dm['reparation_id']) $pdo->prepare("UPDATE gt_reparations SET nom = ?, telephone = ?, email = ?, avis_email = CASE WHEN ? = '' THEN 0 ELSE avis_email END, adresse = COALESCE(?, adresse), maj_le = ? WHERE id = ?")
+      ->execute([$nom !== '' ? $nom : $dm['nom'], $tel, $mail, $mail, $adr, now(), (int)$dm['reparation_id']]);
+    out(['ok' => true, 'demande' => vue_demande(demande((int)$dm['id']), true)]);
+
   case 'demande_supprimer':
     $dm = demande((int)($d['id'] ?? 0));
     foreach (json_decode((string)$dm['pj'], true) ?: [] as $f) { $p = prive_dir() . '/pj/' . basename($f['fichier']); if (is_file($p)) @unlink($p); }
@@ -422,6 +454,7 @@ switch ($action) {
 
   case 'creer':
     $f = champs($d);
+    if ($f['adresse'] === '' && !empty($d['demande_id'])) { $q = $pdo->prepare('SELECT details FROM gt_demandes WHERE id = ?'); $q->execute([(int)$d['demande_id']]); $f['adresse'] = adresse_de(json_decode((string)$q->fetchColumn(), true) ?: []); }
     $photos = recevoir_pj(12, true);  /* photos de l'état de l'appareil, prises au dépôt */
     $mois = date('ym');
     $s = $pdo->prepare('SELECT COUNT(*) FROM gt_reparations WHERE numero LIKE ?');
@@ -431,9 +464,9 @@ switch ($action) {
     for ($i = 0; $i < 20 && !$id; $i++, $n++) {
       $numero = sprintf('GT-%s-%03d', $mois, $n);
       try {
-        $pdo->prepare('INSERT INTO gt_reparations (numero, code, nom, telephone, email, avis_email, stop_token, appareil, panne, prix, note_interne, garantie_mois, etape, cree_le, maj_le)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute([$numero, code_aleatoire(), $f['nom'], $f['telephone'], strtolower($f['email']), $f['avis_email'],
-          bin2hex(random_bytes(24)), $f['appareil'], $f['panne'], $f['prix'], $f['note_interne'], $f['garantie_mois'], 'recu', now(), now()]);
+        $pdo->prepare('INSERT INTO gt_reparations (numero, code, nom, telephone, email, avis_email, stop_token, appareil, panne, prix, note_interne, garantie_mois, adresse, etape, cree_le, maj_le)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute([$numero, code_aleatoire(), $f['nom'], $f['telephone'], strtolower($f['email']), $f['avis_email'],
+          bin2hex(random_bytes(24)), $f['appareil'], $f['panne'], $f['prix'], $f['note_interne'], $f['garantie_mois'], $f['adresse'], 'recu', now(), now()]);
         $id = (int)$pdo->lastInsertId();
       } catch (PDOException $e) {
         if (!str_contains($e->getMessage(), 'UNIQUE') && !str_contains($e->getMessage(), 'Duplicate')) throw $e;
@@ -540,8 +573,13 @@ switch ($action) {
   case 'modifier':
     $r = fiche((int)($d['id'] ?? 0));
     $f = champs($d);
-    $pdo->prepare('UPDATE gt_reparations SET nom = ?, telephone = ?, email = ?, avis_email = ?, appareil = ?, panne = ?, prix = ?, note_interne = ?, garantie_mois = ?, maj_le = ? WHERE id = ?')
-      ->execute([$f['nom'], $f['telephone'], strtolower($f['email']), $f['avis_email'], $f['appareil'], $f['panne'], json_decode((string)($r['travaux'] ?? ''), true) ? $r['prix'] : $f['prix'], $f['note_interne'], $f['garantie_mois'], now(), $r['id']]);
+    $pdo->prepare('UPDATE gt_reparations SET nom = ?, telephone = ?, email = ?, avis_email = ?, appareil = ?, panne = ?, prix = ?, note_interne = ?, garantie_mois = ?, adresse = ?, maj_le = ? WHERE id = ?')
+      ->execute([$f['nom'], $f['telephone'], strtolower($f['email']), $f['avis_email'], $f['appareil'], $f['panne'], json_decode((string)($r['travaux'] ?? ''), true) ? $r['prix'] : $f['prix'], $f['note_interne'], $f['garantie_mois'], $f['adresse'], now(), $r['id']]);
+    /* coordonnées à jour aussi dans les demandes rattachées à cette réparation */
+    $dq = $pdo->prepare('SELECT id, details FROM gt_demandes WHERE reparation_id = ?'); $dq->execute([$r['id']]);
+    foreach ($dq->fetchAll() as $dx)
+      $pdo->prepare('UPDATE gt_demandes SET nom = ?, telephone = ?, email = ?, details = ? WHERE id = ?')->execute([$f['nom'], $f['telephone'], strtolower($f['email']),
+        json_encode(details_contact(json_decode((string)$dx['details'], true) ?: [], $f['nom'], $f['telephone'], strtolower($f['email']), $f['adresse'] !== '' ? $f['adresse'] : null), JSON_UNESCAPED_UNICODE), $dx['id']]);
     $r2 = fiche((int)$r['id']);
     $mail = (!(int)$r['avis_email'] || $r['email'] !== $r2['email']) && (int)$r2['avis_email'] ? mail_bienvenue($r2) : false;
     out(['ok' => true, 'fiche' => vue($r2, true), 'mail' => $mail]);

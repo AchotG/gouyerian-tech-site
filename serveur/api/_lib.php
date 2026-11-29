@@ -146,6 +146,7 @@ function schema(PDO $pdo): void {
   ajouter_colonne($pdo, 'gt_reparations', 'devis_etat', "VARCHAR(10) NOT NULL DEFAULT ''");
   ajouter_colonne($pdo, 'gt_reparations', 'devis_le', 'DATETIME NULL');
   ajouter_colonne($pdo, 'gt_reparations', 'garantie_mois', 'INT NOT NULL DEFAULT 0');
+  ajouter_colonne($pdo, 'gt_reparations', 'adresse', "VARCHAR(250) NOT NULL DEFAULT ''");  // adresse du client, modifiable à tout stade
   $pdo->exec('CREATE TABLE IF NOT EXISTS gt_meta (cle VARCHAR(40) NOT NULL PRIMARY KEY, val VARCHAR(190) NOT NULL)' . $opt);
   /* v3 : demandes centralisées (formulaires du site, espace client), pièces jointes, devis vus */
   $pdo->exec("CREATE TABLE IF NOT EXISTS gt_demandes (
