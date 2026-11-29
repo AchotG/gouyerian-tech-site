@@ -24,6 +24,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-appl
 h1{font-size:1.35rem;margin:0}h2{font-size:1.08rem;margin:0}
 p{margin:0}
 .muted{color:var(--muted)}
+.ced{all:unset;cursor:pointer;display:inline-grid;place-items:center;min-width:30px;min-height:30px;margin-left:4px;border-radius:8px;color:var(--muted);font-size:1rem}.ced:hover,.ced:focus-visible{color:var(--acc);background:rgba(127,127,127,.15)}.ced.ok{color:#22c55e}.ced:disabled{opacity:.4}
+.cin{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}.cin input{flex:1;min-width:0;padding:8px 10px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--elev);display:grid;gap:12px;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:var(--on-acc);font:600 .95rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
@@ -247,7 +249,7 @@ a{color:var(--acc)}
     <div class="card" style="margin-top:14px">
       <div><span class="muted" style="font:600 .85rem ui-monospace,monospace" id="dref"></span><h1 id="dsujet"></h1><p class="muted" id="ddate"></p></div>
       <div class="row" id="dcontact"></div>
-      <form id="dcform" class="grid2" hidden style="margin-top:10px"><label>Nom<input id="dc-nom" maxlength="120" autocomplete="off"></label><label>Téléphone<input id="dc-tel" type="tel" maxlength="40" autocomplete="off"></label><label>E-mail<input id="dc-mail" type="email" maxlength="190" autocomplete="off"></label><label>Adresse<input id="dc-adr" maxlength="250" autocomplete="off"></label><div class="row"><button class="btn" type="submit">Enregistrer</button><button class="btn g" type="button" id="dcno">Annuler</button></div></form>
+      <dl class="kv" id="dcoord"></dl>
       <dl class="kv" id="ddet"></dl>
       <div id="dgps"></div>
       <div id="dpj"></div>
@@ -465,9 +467,22 @@ $("fph").onclick=async e=>{const b=e.target.closest("[data-i]");if(!b||!FICHE)re
 /* Fiche */
 async function ouvrir(id){try{const j=await api("fiche",{id});rendre(j.fiche);show("fiche")}catch(err){flash(err.message,false)}}
 function prixNum(p){const m=String(p||"").replace(/\s/g,"").match(/(\d+(?:[.,]\d{1,2})?)/);return m?m[1].replace(",","."):""}
+/* Coordonnées du client : chaque ligne a son petit bouton ✎ (modification sur place, enregistrée tout de suite) */
+const COORD={nom:["Client","text",120],telephone:["Téléphone","tel",40],email:["E-mail","email",190],adresse:["Adresse","text",250]};
+function coord(o,k){const [l,,]=COORD[k],v=o[k]||"";let h;
+  if(k==="telephone"&&v)h=`<a href="tel:${esc(v.replace(/[^\d+]/g,""))}">${esc(v)}</a>`;
+  else if(k==="email"&&v)h=esc(v)+(o.avis_email!==undefined?(o.avis_email?" · suivi par e-mail ✓":" · pas d’e-mails"):"");
+  else h=v?esc(v):`<span class="muted">Non renseigné</span>`;
+  return `<dt>${l}</dt><dd data-ck="${k}"><span class="cv">${h}</span> <button type="button" class="ced" data-ce="${k}" aria-label="${v?"Modifier":"Ajouter"} : ${l.toLowerCase()}" title="${v?"Modifier":"Ajouter"}">✎</button></dd>`}
+function coordClic(box,get,save){box.addEventListener("click",e=>{const b=e.target.closest("[data-ce],[data-cok],[data-cno]");if(!b)return;const dd=b.closest("dd");const k=dd.dataset.ck,o=get();
+  if(b.dataset.cno!==undefined){box.dispatchEvent(new CustomEvent("coordredraw"));return}
+  if(b.dataset.ce){const [l,t,m]=COORD[k];dd.innerHTML=`<span class="cin"><input type="${t}" maxlength="${m}" value="${esc(o[k]||"")}" aria-label="${l}" autocomplete="off"><button type="button" class="ced ok" data-cok aria-label="Enregistrer">✓</button><button type="button" class="ced" data-cno aria-label="Annuler">✕</button></span>`;const i=dd.querySelector("input");i.focus();i.select();
+    i.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();dd.querySelector("[data-cok]").click()}else if(ev.key==="Escape")dd.querySelector("[data-cno]").click()};return}
+  const v=dd.querySelector("input").value.trim();dd.querySelector("[data-cok]").disabled=true;
+  save(k,v).catch(err=>{flash(err.message,false);const x=dd.querySelector("[data-cok]");if(x)x.disabled=false})})}
 function rendre(f){
   FICHE=f;SEL=null;$("fnum").textContent=f.numero;$("fapp").textContent=f.appareil;$("ftag").className="tag "+f.etape;$("ftag").textContent=f.libelle;
-  $("finfo").innerHTML=`<dt>Client</dt><dd>${esc(f.nom)}</dd>${f.telephone?`<dt>Téléphone</dt><dd><a href="tel:${esc(f.telephone.replace(/[^\d+]/g,""))}">${esc(f.telephone)}</a></dd>`:""}${f.email?`<dt>E-mail</dt><dd>${esc(f.email)}${f.avis_email?" · suivi par e-mail ✓":" · pas d’e-mails"}</dd>`:""}${f.prix?`<dt>Prix</dt><dd>${esc(f.prix)}</dd>`:""}${f.etape==="devis"?`<dt>Devis</dt><dd>${f.devis_etat==="accepte"?"<b style='color:var(--ok)'>✓ Accepté par le client</b>":f.devis_etat==="refuse"?"<b style='color:var(--bad)'>✗ Refusé par le client</b>":"En attente de la réponse du client"}</dd>`:""}${f.garantie_mois?`<dt>Garantie</dt><dd>${f.garantie_mois} mois${f.garantie_fin?" · jusqu’au "+new Date(f.garantie_fin+"T12:00").toLocaleDateString("fr-FR"):""}</dd>`:""}${f.panne?`<dt>Panne</dt><dd>${esc(f.panne)}</dd>`:""}${f.note_interne?`<dt>Note interne</dt><dd>${esc(f.note_interne)}</dd>`:""}<dt>Code client</dt><dd class="code">${esc(f.code)}</dd><dt>Créée</dt><dd>${dt(f.cree_le)}</dd>`;
+  $("finfo").innerHTML=coord(f,"nom")+coord(f,"telephone")+coord(f,"email")+coord(f,"adresse")+`${f.prix?`<dt>Prix</dt><dd>${esc(f.prix)}</dd>`:""}${f.etape==="devis"?`<dt>Devis</dt><dd>${f.devis_etat==="accepte"?"<b style='color:var(--ok)'>✓ Accepté par le client</b>":f.devis_etat==="refuse"?"<b style='color:var(--bad)'>✗ Refusé par le client</b>":"En attente de la réponse du client"}</dd>`:""}${f.garantie_mois?`<dt>Garantie</dt><dd>${f.garantie_mois} mois${f.garantie_fin?" · jusqu’au "+new Date(f.garantie_fin+"T12:00").toLocaleDateString("fr-FR"):""}</dd>`:""}${f.panne?`<dt>Panne</dt><dd>${esc(f.panne)}</dd>`:""}${f.note_interne?`<dt>Note interne</dt><dd>${esc(f.note_interne)}</dd>`:""}<dt>Code client</dt><dd class="code">${esc(f.code)}</dd><dt>Créée</dt><dd>${dt(f.cree_le)}</dd>`;
   $("bresend").hidden=!f.avis_email;gps($("fgps"),f.adresse);tvInit(f);drawPh(f);
   payPanel($("fpay"),"r:"+f.id,f.paiements||[],f.email,prixNum(f.prix),"Réparation "+f.appareil+" ("+f.numero+")",()=>ouvrir(f.id));
   $("steps").innerHTML=PARCOURS.map(k=>{const e=ETAPES.find(x=>x.etape===k);return `<button type="button" data-e="${k}" aria-pressed="false" class="${k===f.etape?"cur":""}">${esc(e?e.libelle:k)}</button>`}).join("");
@@ -623,6 +638,13 @@ $("msend").onclick=async()=>{if(!FICHE)return;const t=$("mtxt").value.trim(),fs=
   catch(err){flash(err.message,false)}finally{$("msend").disabled=false}};
 $("bback").onclick=()=>{show("liste");liste().catch(err=>flash(err.message,false))};
 $("bedit").onclick=()=>formulaire(FICHE);
+coordClic($("finfo"),()=>FICHE,async(k,v)=>{const f=FICHE,d={id:f.id,nom:f.nom,telephone:f.telephone||"",email:f.email||"",avis_email:!!f.avis_email,appareil:f.appareil,panne:f.panne||"",prix:f.prix||"",note_interne:f.note_interne||"",garantie_mois:f.garantie_mois||0,adresse:f.adresse||""};
+  d[k]=v;if(k==="email"&&!v)d.avis_email=false;if(k==="nom"&&!v)throw new Error("Le nom du client est obligatoire.");
+  const j=await api("modifier",d);rendre(j.fiche);flash(COORD[k][0]+(k==="adresse"?" enregistrée":" enregistré")+"."+(j.mail?" E-mail de suivi envoyé.":""))});
+$("finfo").addEventListener("coordredraw",()=>rendre(FICHE));
+coordClic($("dcoord"),()=>DEM,async(k,v)=>{if(k==="email"&&v&&!/\S+@\S+\.\S+/.test(v))throw new Error("Adresse e-mail invalide.");const d={id:DEM.id,nom:DEM.nom,telephone:DEM.telephone,email:DEM.email,adresse:DEM.adresse};d[k]=v;
+  const j=await api("demande_contact",d);rendreDemande(j.demande);flash(COORD[k][0]+(k==="adresse"?" enregistrée.":" enregistré."))});
+$("dcoord").addEventListener("coordredraw",()=>rendreDemande(DEM));
 $("bprint").onclick=()=>window.print();
 $("bcopy").onclick=async()=>{try{await navigator.clipboard.writeText(FICHE.lien);flash("Lien de suivi copié : vous pouvez le coller dans un SMS au client.")}catch(e){prompt("Lien de suivi :",FICHE.lien)}};
 $("bresend").onclick=async()=>{try{const j=await api("renvoyer",{id:FICHE.id});flash(j.mail?"E-mail de suivi renvoyé.":"L’e-mail n’a pas pu partir.",j.mail)}catch(err){flash(err.message,false)}};
@@ -652,11 +674,9 @@ function rendreDemande(d){DEM=d;$("dref").textContent=d.ref+" · "+(TYPES[d.type
   $("dtag").className="tag "+d.statut;$("dtag").textContent=STATUT[d.statut]||d.statut;
   const tel=d.telephone.replace(/[^\d+]/g,"");
   $("dcontact").innerHTML=(tel?`<a class="btn" href="tel:${esc(tel)}">Appeler ${esc(d.telephone)}</a><a class="btn g" href="sms:${esc(tel)}">SMS</a>`:"")+(d.email?`<a class="btn g" href="mailto:${esc(d.email)}?subject=${encodeURIComponent("Votre demande "+d.ref+" · Gouyerian Tech")}">Répondre par e-mail</a>`:"");
-  gps($("dgps"),d.adresse);$("ddet").innerHTML=Object.entries(d.details).filter(([k,v])=>v&&v!=="-").map(([k,v])=>`<dt>${esc(k)}</dt><dd style="white-space:pre-line">${esc(v)}</dd>`).join("");
+  $("dcoord").innerHTML=coord(d,"nom")+coord(d,"telephone")+coord(d,"email")+coord(d,"adresse");gps($("dgps"),d.adresse);$("ddet").innerHTML=Object.entries(d.details).filter(([k,v])=>v&&v!=="-"&&!["Nom","Téléphone","E-mail","Adresse"].includes(k)&&!(k==="Commune"&&d.adresse)).map(([k,v])=>`<dt>${esc(k)}</dt><dd style="white-space:pre-line">${esc(v)}</dd>`).join("");
   $("dpj").innerHTML=d.pj.length?`<h2 style="margin:8px 0">Pièces jointes</h2><div class="pjs">${d.pj.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${f.type.startsWith("image/")?`<img src="${esc(f.url)}" alt="" loading="lazy">`:f.type.startsWith("video/")?`<video src="${esc(f.url)}#t=0.1" preload="metadata" controls playsinline onclick="event.preventDefault()"></video>`:`<span class="file">PDF</span>`}<span>${esc(f.nom)} · ${Math.max(1,Math.round(f.taille/1024))} Ko</span></a>`).join("")}</div>`:"";
   $("dnote").value=d.note_interne||"";$("dmkrep").hidden=!!d.reparation_id;$("ddelc").hidden=true;$("ddel").hidden=false;
-  $("dcontact").insertAdjacentHTML("beforeend",`<button class="btn g" type="button" id="dcedit">Modifier les coordonnées</button>`);$("dcform").hidden=true;
-  $("dcedit").onclick=()=>{$("dc-nom").value=d.nom||"";$("dc-tel").value=d.telephone||"";$("dc-mail").value=d.email||"";$("dc-adr").value=d.adresse||"";$("dcform").hidden=false;$("dc-nom").focus()};
   if(d.reparation_id)$("dcontact").insertAdjacentHTML("beforeend",`<button class="btn g" type="button" id="dgorep">Voir la réparation</button>`);
   if($("dgorep"))$("dgorep").onclick=()=>ouvrir(d.reparation_id)}
 $("dback").onclick=()=>{compteurs().catch(()=>{});demandes().then(()=>show("dem")).catch(err=>flash(err.message,false))};
@@ -665,8 +685,6 @@ $("dnsave").onclick=async()=>{try{const j=await api("demande_maj",{id:DEM.id,not
 $("dmkrep").onclick=()=>{const d=DEM,x=d.details,app=[x["Appareil"],x["Marque et modèle"]&&x["Marque et modèle"]!=="-"?x["Marque et modèle"]:""].filter(Boolean).join(" ")||"";
   formulaire(null);DEMSRC=d.id;$("ftitle").textContent="Réparation depuis "+d.ref;$("f-nom").value=d.nom;$("f-tel").value=d.telephone;$("f-mail").value=d.email;$("f-adr").value=d.adresse||"";
   $("f-avis").checked=/oui/i.test(x["Suivi par e-mail"]||"")||d.type==="devis";$("f-app").value=app;$("f-panne").value=[x["Besoin"],x["Détail"],x["Panne"]].filter(v=>v&&v!=="-").join(" · ")};
-$("dcno").onclick=()=>{$("dcform").hidden=true};
-$("dcform").addEventListener("submit",async e=>{e.preventDefault();try{const j=await api("demande_contact",{id:DEM.id,nom:$("dc-nom").value,telephone:$("dc-tel").value,email:$("dc-mail").value,adresse:$("dc-adr").value});rendreDemande(j.demande);flash("Coordonnées enregistrées.")}catch(err){flash(err.message,false)}});
 $("ddel").onclick=()=>{$("ddelc").hidden=false;$("ddel").hidden=true};$("ddel0").onclick=()=>{$("ddelc").hidden=true;$("ddel").hidden=false};
 $("ddel2").onclick=async()=>{try{await api("demande_supprimer",{id:DEM.id});await compteurs();await demandes();show("dem");flash("Demande supprimée.")}catch(err){flash(err.message,false)}};
 $("notif").onchange=async()=>{try{const j=await api("reglages",{notif:$("notif").value});flash(j.notif==="jamais"?"Plus d’e-mails : pensez à ouvrir cette page.":j.notif==="regroupe"?"Au plus un e-mail toutes les 3 heures.":"Un e-mail court à chaque nouvelle demande.")}catch(err){flash(err.message,false)}};

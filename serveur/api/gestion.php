@@ -579,7 +579,7 @@ switch ($action) {
     $dq = $pdo->prepare('SELECT id, details FROM gt_demandes WHERE reparation_id = ?'); $dq->execute([$r['id']]);
     foreach ($dq->fetchAll() as $dx)
       $pdo->prepare('UPDATE gt_demandes SET nom = ?, telephone = ?, email = ?, details = ? WHERE id = ?')->execute([$f['nom'], $f['telephone'], strtolower($f['email']),
-        json_encode(details_contact(json_decode((string)$dx['details'], true) ?: [], $f['nom'], $f['telephone'], strtolower($f['email']), $f['adresse'] !== '' ? $f['adresse'] : null), JSON_UNESCAPED_UNICODE), $dx['id']]);
+        json_encode(details_contact(json_decode((string)$dx['details'], true) ?: [], $f['nom'], $f['telephone'], strtolower($f['email']), $f['adresse']), JSON_UNESCAPED_UNICODE), $dx['id']]);
     $r2 = fiche((int)$r['id']);
     $mail = (!(int)$r['avis_email'] || $r['email'] !== $r2['email']) && (int)$r2['avis_email'] ? mail_bienvenue($r2) : false;
     out(['ok' => true, 'fiche' => vue($r2, true), 'mail' => $mail]);

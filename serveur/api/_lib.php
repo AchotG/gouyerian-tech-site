@@ -79,7 +79,7 @@ function db(): PDO {
   return $pdo;
 }
 
-const SCHEMA_VERSION = 12;
+const SCHEMA_VERSION = 13;  // v13 : gt_reparations.adresse
 
 function schema(PDO $pdo): void {
   /* La structure n'est vérifiée qu'une fois par version (table gt_meta), pas à chaque visite. */
@@ -146,7 +146,6 @@ function schema(PDO $pdo): void {
   ajouter_colonne($pdo, 'gt_reparations', 'devis_etat', "VARCHAR(10) NOT NULL DEFAULT ''");
   ajouter_colonne($pdo, 'gt_reparations', 'devis_le', 'DATETIME NULL');
   ajouter_colonne($pdo, 'gt_reparations', 'garantie_mois', 'INT NOT NULL DEFAULT 0');
-  ajouter_colonne($pdo, 'gt_reparations', 'adresse', "VARCHAR(250) NOT NULL DEFAULT ''");  // adresse du client, modifiable à tout stade
   $pdo->exec('CREATE TABLE IF NOT EXISTS gt_meta (cle VARCHAR(40) NOT NULL PRIMARY KEY, val VARCHAR(190) NOT NULL)' . $opt);
   /* v3 : demandes centralisées (formulaires du site, espace client), pièces jointes, devis vus */
   $pdo->exec("CREATE TABLE IF NOT EXISTS gt_demandes (
@@ -222,6 +221,7 @@ function schema(PDO $pdo): void {
     $pdo->prepare('UPDATE gt_messages SET reparation_id = ?, demande_id = 0 WHERE reparation_id = 0 AND demande_id = ?')->execute([(int)$x['reparation_id'], (int)$x['id']]);
   }
   $pdo->prepare('DELETE FROM gt_meta WHERE cle = ?')->execute(['schema']);
+  ajouter_colonne($pdo, 'gt_reparations', 'adresse', "VARCHAR(250) NOT NULL DEFAULT ''");  // v13 : adresse du client, modifiable à tout stade
   $pdo->prepare('INSERT INTO gt_meta (cle, val) VALUES (?, ?)')->execute(['schema', (string)SCHEMA_VERSION]);
 }
 

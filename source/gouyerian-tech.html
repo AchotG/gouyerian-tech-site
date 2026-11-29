@@ -5248,6 +5248,7 @@ function accDraw(){const p=ACC;if(!p)return;const c=p.client,rs=p.reparations,co
        <div class="fld full"><label for="adq-p">Panne ou besoin</label><textarea id="adq-p" maxlength="2000" placeholder="Ex. : écran fissuré après une chute, l’appareil fonctionne encore."></textarea></div>
        <div class="fld"><label for="adq-l">Où ?</label><select id="adq-l"><option>À l’atelier (Saint-Fort-sur-le-Né)</option><option>À domicile</option><option>Je ne sais pas encore</option></select></div>
        <div class="fld"><label for="adq-c">Commune <span class="opt-l">(si à domicile)</span></label><input id="adq-c" maxlength="80" placeholder="Ex. : Cognac"></div>
+       <div class="fld"><label for="adq-ad">Adresse <span class="opt-l">(si à domicile)</span></label><input id="adq-ad" maxlength="160" autocomplete="street-address" placeholder="Ex. : 12 rue des Vignes"></div>
        <div class="fld"><label for="adq-n">Nom</label><input id="adq-n" autocomplete="name" maxlength="120" value="${esc(c.nom)}"></div>
        <div class="fld"><label for="adq-t">Téléphone</label><input id="adq-t" type="tel" autocomplete="tel" maxlength="40" value="${esc(c.telephone)}"></div>
        <div class="fld full"><label for="adq-f">Photos ou vidéo <span class="opt-l">(facultatif, 6 au plus)</span></label><input id="adq-f" type="file" accept="image/*,video/*" multiple></div>
@@ -5263,7 +5264,7 @@ function accDraw(){const p=ACC;if(!p)return;const c=p.client,rs=p.reparations,co
     if(!telOk(tel)){m.textContent=TELMSG;$("adq-t").focus();return}
     if(!pan){m.textContent="Décrivez la panne ou votre besoin.";$("adq-p").focus();return}
     if(fs.some(f=>f.size>30*1048576)){m.textContent="Un fichier dépasse 30 Mo : choisissez une photo plus légère.";return}
-    const ap=$("adq-a").value,data={_subject:"Demande de devis (espace client) : "+ap+($("adq-m").value.trim()?" "+$("adq-m").value.trim():""),Nom:nom,"Téléphone":tel,"E-mail":ACC.client.email,Appareil:ap,"Marque et modèle":$("adq-m").value.trim()||"-","Panne":pan,"Lieu":$("adq-l").value,"Commune":$("adq-c").value.trim()||"-"};
+    const ap=$("adq-a").value,data={_subject:"Demande de devis (espace client) : "+ap+($("adq-m").value.trim()?" "+$("adq-m").value.trim():""),Nom:nom,"Téléphone":tel,"E-mail":ACC.client.email,Appareil:ap,"Marque et modèle":$("adq-m").value.trim()||"-","Panne":pan,"Lieu":$("adq-l").value,"Commune":$("adq-c").value.trim()||"-","Adresse":$("adq-ad").value.trim()||"-"};
     b.disabled=true;b.textContent=fs.length?"Envoi des fichiers…":"Envoi…";
     try{const fd=new FormData();fd.append("data",JSON.stringify(data));fs.forEach(f=>fd.append("f[]",f,f.name));
       const r=await fetch("/api/demande.php",{method:"POST",body:fd,credentials:"same-origin",headers:{"X-GT":"1"}});const j=await r.json().catch(()=>({ok:false,erreur:"Envoi impossible, réessayez ou appelez le 06 05 79 48 94."}));
