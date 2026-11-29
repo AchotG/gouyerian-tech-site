@@ -393,6 +393,14 @@ S["appareil-enfant-noel"] = frame(
     + clock(1040, 200, 56), 640, 360)
 
 
+S["changer-de-telephone"] = frame(
+    # ancien téléphone -> nouveau téléphone : transfert sans fil, données sauvegardées, nouveau prêt
+    phone(400, 380, 190, 380, -6, screen="#14306a")
+    + phone(880, 380, 210, 420, 4, screen="#14306a", extra=check(880, 380, 50))
+    + link(500, 260, 780, 260, -90) + arrow(570, 400, 720, 400, CY)
+    + cloud(640, 120, .42, "none", CY), 640, 360)
+
+
 MARGE = 28          # marge minimale (px) au bord de l'image ; l'aperçu de partage coupe aussi ~22 px en haut et en bas
 CONTROLE_JS = """(m) => {
   const W = 1280, H = 720, g = document.querySelector('svg').lastElementChild, pb = [];
