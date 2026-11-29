@@ -17,5 +17,297 @@
   "verif": "Une seule source lue (Échos du Net) : les montants viennent d’un courrier aux abonnés, sans page publique d’Orange trouvée. Seule la date du 16 novembre est donnée pour les 10 €.",
   "prevu": "2026-11-29T08:00",
   "ajoute_le": "2026-11-22"
+ },
+ {
+  "prevu": "2026-11-30T08:00",
+  "d": "2026-11-27",
+  "dl": "27 novembre 2026",
+  "sc": "Monde",
+  "th": "Sécurité",
+  "tag": "iPhone",
+  "t": "Telegram alerte les possesseurs d’iPhone : mettez iOS à jour",
+  "s": "Le 27 novembre, Pavel Durov, patron de Telegram, a affirmé sur X que des iPhone sont « piratés à grande échelle » et que les données sont en danger si iOS n’est pas à jour ; selon lui, la simple visite d’un site web peut suffire. Telegram affiche depuis une alerte aux utilisateurs dont l’iPhone n’est pas à jour. Aucun détail n’a été donné sur les failles ni sur le nombre d’appareils touchés, et Apple n’a pas indiqué que ses derniers correctifs visaient des failles exploitées. Les versions à jour sont iOS 27.2.1, iOS 26.7.3 ou iOS 18.7.12 selon le modèle.",
+  "tip": "Allez dans Réglages > Général > Mise à jour logicielle et activez les mises à jour automatiques. Si votre iPhone ne peut plus installer aucune de ces versions, il ne reçoit plus de correctifs : évitez d’y garder des données sensibles. Gouyerian Tech peut faire la mise à jour avec vous, sauvegarder vos données ou vous conseiller un appareil plus récent.",
+  "src": [
+   [
+    "iPhonote (28 novembre 2026)",
+    "https://www.iphonote.com/actu/388361/iphone-telegram-alerte-piratage-ios"
+   ],
+   [
+    "20 Minutes via Yahoo Actualités (28 novembre 2026)",
+    "https://fr.news.yahoo.com/sport/telegram-avertit-utilisateurs-d-iphone-121619770.html"
+   ]
+  ],
+  "verif": "Deux sources lues (iPhonote, 20 Minutes/Yahoo) : message de Durov du 27 novembre, alerte dans l’appli, versions iOS 27.2.1 / 26.7.3 / 18.7.12 (iPhonote). Aucune source ne précise les failles ; formulé au conditionnel « selon lui ». 9to5Mac non lu (refus d’accès).",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-11-30T16:00",
+  "d": "2026-11-30",
+  "dl": "30 novembre 2026",
+  "sc": "France",
+  "th": "Internet",
+  "tag": "Freebox",
+  "t": "Freebox : Warner TV et Science & Vie TV ne sont plus offertes après le 30 novembre",
+  "s": "Depuis le 2 novembre, tous les abonnés Freebox recevaient gratuitement Warner TV (canal 170) et Science & Vie TV (canal 560), aussi dans l’appli Free TV. Cette mise en clair temporaire s’arrête après le 30 novembre. Pour garder Warner TV, il faut le pack WB Family à 5,99 € par mois ; Science & Vie TV est proposée en option à 1,49 € par mois. Rien n’est souscrit automatiquement.",
+  "tip": "Si vous n’avez rien demandé, vous n’avez rien à faire : ces chaînes disparaîtront simplement. Vérifiez quand même dans votre espace abonné que vous ne payez pas d’options inutiles. Gouyerian Tech peut régler votre box et votre décodeur TV à domicile.",
+  "src": [
+   [
+    "Univers Freebox (3 novembre 2026)",
+    "https://www.universfreebox.com/article/598960/free-fait-un-nouveau-cadeau-a-ses-abonnes-freebox-deux-chaines-tv-de-qualite-deviennent-gratuites-pendant-1-mois"
+   ],
+   [
+    "Journal du Geek (4 novembre 2026)",
+    "https://www.journaldugeek.com/2026/11/04/free-offre-deux-chaines-tv-tous-abonnes-maintenant/"
+   ],
+   [
+    "Selectra (28 novembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/ce-qui-change-decembre-2026-free-2g-box"
+   ]
+  ],
+  "verif": "Dates (2 au 30 novembre), canaux 170 et 560, prix 5,99 € (WB Family, 3 sources) et 1,49 € (Univers Freebox, Journal du Geek), absence d’abonnement automatique (Selectra).",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-01T08:00",
+  "d": "2026-11-25",
+  "dl": "25 novembre 2026",
+  "sc": "Monde",
+  "th": "Sécurité",
+  "tag": "1Password",
+  "t": "1Password piraté : les coffres de mots de passe ne sont pas touchés, mais prudence",
+  "s": "Le 25 novembre, le gestionnaire de mots de passe 1Password a annoncé un incident découvert le 19 novembre : le compte GitHub professionnel d’un salarié a été compromis. Des noms, adresses e-mail, identifiants de compte, dates de connexion et certains jetons de liens d’invitation ou de récupération ont été exposés, pour un nombre de clients non communiqué. Selon l’éditeur, les coffres et leur contenu, les mots de passe principaux, les clés secrètes et les clés de récupération ne sont pas concernés, et aucun changement n’est nécessaire.",
+  "tip": "Méfiez-vous des faux e-mails, SMS ou appels « 1Password » parlant de récupération de compte ou d’alerte de sécurité : l’éditeur ne demande jamais votre mot de passe principal ni votre clé secrète. En cas de doute, ouvrez l’application vous-même plutôt que de cliquer sur un lien. Nous pouvons vous aider à choisir et à installer un gestionnaire de mots de passe.",
+  "src": [
+   [
+    "FrenchBreaches (25 novembre 2026)",
+    "https://frenchbreaches.com/blog/cyberattaque-1password-fuite-donnees-clients"
+   ],
+   [
+    "Cyberattaque.org (25 novembre 2026)",
+    "https://www.cyberattaque.org/1password-un-hacker-infiltre-ses-systemes-internes-et-vole-des-donnees-clients/"
+   ]
+  ],
+  "verif": "Deux sources lues concordantes (dates 19 et 25 novembre, données exposées, coffres/clés non touchés, aucun changement requis). Le communiqué de 1Password lui-même n’a pas pu être lu (accès refusé).",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-01T16:00",
+  "d": "2026-11-27",
+  "dl": "27 novembre 2026",
+  "sc": "Monde",
+  "th": "IA",
+  "tag": "ChatGPT",
+  "t": "ChatGPT : les GPT personnalisés disparaissent le 11 décembre, pensez à les sauvegarder",
+  "s": "OpenAI retire les GPT personnalisés de ChatGPT le 11 décembre 2026, pour toutes les offres. Après cette date, les GPT et leurs pages ne seront plus accessibles, mais les anciennes conversations restent consultables. Ils sont remplacés par des « plugins » : le créateur d’un GPT peut le migrer depuis « Mes GPT », ce qui reprend les instructions et les fichiers, mais pas les actions personnalisées, le modèle choisi ni le partage.",
+  "tip": "Si vous avez créé des GPT pour votre travail, copiez dès maintenant leurs instructions et gardez leurs fichiers, puis testez la version migrée avec vos demandes habituelles. Un « projet » ChatGPT peut aussi faire l’affaire. Gouyerian Tech peut vous accompagner dans vos outils d’IA.",
+  "src": [
+   [
+    "Centre d’aide OpenAI (FAQ, consultée le 29 novembre 2026)",
+    "https://help.openai.com/fr-fr/articles/20001519-custom-gpt-retirement-and-migration-faq"
+   ],
+   [
+    "Selectra (27 novembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/ce-qui-change-en-decembre-2026-telephone"
+   ],
+   [
+    "TechRepublic (27 octobre 2026)",
+    "https://www.techrepublic.com/article/news-chatgpt-custom-gpt-retirement-migration/"
+   ]
+  ],
+  "verif": "Date du 11 décembre, toutes offres, conversations conservées, migration vers plugins et éléments non transférés : FAQ OpenAI, confirmé par Selectra et TechRepublic. Exception Enterprise (février 2027) volontairement omise car la date diverge entre sources.",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-02T08:00",
+  "d": "2026-11-24",
+  "dl": "24 novembre 2026",
+  "sc": "France",
+  "th": "Sécurité",
+  "tag": "Fuite de données",
+  "t": "Snipes : noms, adresses et factures de clients dérobés",
+  "s": "La boutique en ligne Snipes (SNIPES SAS, groupe Deichmann) a confirmé une fuite de données de clients, avec une page d’information mise à jour le 24 novembre. Sont concernés les noms, prénoms, adresses de facturation et de livraison, e-mails, numéros de téléphone, factures d’achats en ligne et le mode de paiement choisi (carte ou PayPal). Selon Snipes, les mots de passe, identifiants et données de paiement ne sont pas touchés ; une plainte a été déposée et les clients sont prévenus par e-mail.",
+  "tip": "Avec vos factures, un escroc peut vous écrire de façon très crédible (faux remboursement, faux colis). Ne vous connectez jamais depuis un lien reçu et ne donnez aucun code SMS ni coordonnées bancaires. Un doute sur un message reçu ? Montrez-le à Gouyerian Tech.",
+  "src": [
+   [
+    "Fuites Infos (25 novembre 2026)",
+    "https://fuitesinfos.fr/article/2026-11-24-snipes"
+   ],
+   [
+    "Cyberattaque.org (25 novembre 2026)",
+    "https://www.cyberattaque.org/snipes-victime-dune-cyberattaque-les-factures-des-clients-en-fuite/"
+   ]
+  ],
+  "verif": "Deux sources lues concordantes (liste des données, non-touchés, plainte). Nombre de clients et date d’intrusion non communiqués, non indiqués.",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-02T16:00",
+  "d": "2026-12-01",
+  "dl": "décembre 2026",
+  "sc": "Monde",
+  "th": "Ordinateurs",
+  "tag": "Microsoft 365",
+  "t": "Word, Excel, Outlook installés depuis le Microsoft Store : plus de correctifs de sécurité en décembre",
+  "s": "Microsoft arrête en décembre 2026 les mises à jour de sécurité des applications Microsoft 365 (Word, Excel, PowerPoint, Outlook…) installées depuis le Microsoft Store ; leurs nouveautés étaient déjà arrêtées depuis octobre 2025. Les versions classiques « Démarrer en un clic » (Click-to-Run) ne sont pas concernées. Passer à cette version ne demande pas de nouvelle licence.",
+  "tip": "Pour vérifier : dans Word, Fichier > Compte > À propos de Word ; si « Microsoft Store » apparaît après le numéro de version, réinstallez Microsoft 365 avec l’installateur du site de Microsoft (il remplace la version Store). Sauvegardez vos documents avant. Gouyerian Tech peut faire ce changement sur vos PC.",
+  "src": [
+   [
+    "Support Microsoft (mis à jour le 26 septembre 2026)",
+    "https://support.microsoft.com/en-us/office/end-of-support-for-the-microsoft-store-installation-type-of-microsoft-365-apps-81e9fa8d-e903-4a27-9399-b69155267228"
+   ],
+   [
+    "Microsoft Learn",
+    "https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/microsoft-store-install-type-support"
+   ]
+  ],
+  "verif": "Deux pages officielles Microsoft lues : fin de la sécurité en décembre 2026 (jour exact non donné, d fixé au 1er décembre), fonctionnalités arrêtées en octobre 2025, vérification via Fichier > Compte, pas de nouvelle licence (Learn).",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-03T08:00",
+  "d": "2026-11-28",
+  "dl": "28 novembre 2026",
+  "sc": "France",
+  "th": "Sécurité",
+  "tag": "Fuite de données",
+  "t": "Frichti : comptes et historiques de commandes de clients exposés",
+  "s": "Frichti, service de livraison de repas et de courses en Île-de-France, a prévenu ses clients fin novembre qu’un tiers avait accédé en novembre au compte d’un collaborateur. Ce compte donnait accès à des données de comptes clients et à l’historique des commandes ; le détail exact n’a pas été communiqué, ni le nombre de personnes touchées. Selon l’entreprise, les coordonnées bancaires et les mots de passe ne sont pas concernés ; la CNIL et les forces de l’ordre ont été informées.",
+  "tip": "Méfiez-vous des messages « Frichti » ou « Frichti Market » qui parlent de remboursement, de problème de livraison ou de mise à jour du moyen de paiement : ne payez rien depuis un lien, vérifiez directement dans votre compte. Nous pouvons vérifier avec vous un message suspect.",
+  "src": [
+   [
+    "FrenchBreaches (28 novembre 2026)",
+    "https://frenchbreaches.com/alertes/frichti-cyberattaque-fuite-donnees-clients-mx0eboysm3pxw3ypry"
+   ],
+   [
+    "Fuites Infos (29 novembre 2026)",
+    "https://fuitesinfos.fr/article/2026-11-29-frichti"
+   ]
+  ],
+  "verif": "Deux sources lues (spécialisées, qui résument le courriel de Frichti) : compte d’un collaborateur, données de compte et historique de commandes, banque et mots de passe non touchés, CNIL informée. World Is Small non lisible.",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-03T16:00",
+  "d": "2026-11-27",
+  "dl": "27 novembre 2026",
+  "sc": "Monde",
+  "th": "Jeux",
+  "tag": "PlayStation",
+  "t": "Jouer aux jeux PlayStation sur PC : l’application PS Plus s’arrête le 11 décembre",
+  "s": "Sony arrête l’application PlayStation Plus pour PC, qui permettait de jouer en streaming à des jeux PlayStation sur un ordinateur, à compter du 11 décembre 2026. Selon PlayStation, moins de 0,4 % des abonnés Premium éligibles l’utilisaient. Le streaming dans le cloud sur PS5 et PS4 et l’accès avec le PlayStation Portal ne changent pas ; les abonnés concernés sont prévenus par e-mail.",
+  "tip": "Si vous jouiez à des jeux PlayStation sur votre PC, pensez à revoir votre abonnement PS Plus. Pour jouer sur PC, regardez plutôt les versions PC des jeux. Gouyerian Tech peut vérifier si votre ordinateur est assez puissant ou le faire évoluer.",
+  "src": [
+   [
+    "PlayStation, page d’information officielle",
+    "https://www.playstation.com/fr-be/support/important-notice/"
+   ],
+   [
+    "KultureGeek (10 novembre 2026)",
+    "https://kulturegeek.fr/?p=363767"
+   ],
+   [
+    "Selectra (27 novembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/ce-qui-change-en-decembre-2026-telephone"
+   ]
+  ],
+  "verif": "Date du 11 décembre selon la page officielle PlayStation et Selectra (certains médias disent le 10) ; 0,4 % (KultureGeek citant PlayStation) ; PS5/PS4/Portal non touchés (page officielle).",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-04T08:00",
+  "d": "2026-11-18",
+  "dl": "18 novembre 2026",
+  "sc": "Monde",
+  "th": "Smartphones",
+  "tag": "One UI 9.5",
+  "t": "Samsung One UI 9.5 en bêta : verrouillage des applis et appareil photo amélioré",
+  "s": "Samsung a lancé le 18 novembre la bêta de One UI 9.5 pour les Galaxy S26, S26+ et S26 Ultra, dans six pays (Allemagne, Inde, Pologne, Corée du Sud, Royaume-Uni et États-Unis), sans la France. Parmi les nouveautés : App Lock pour verrouiller une application par empreinte ou code et masquer ses notifications, des réglages photo Pro plus précis et des ajouts dans Samsung Health. Aucune date n’est donnée pour la version finale ni pour les autres Galaxy.",
+  "tip": "Inutile de chercher à installer la bêta en France : attendez la version finale, proposée automatiquement dans Paramètres > Mise à jour logicielle. Un Galaxy qui rame ou qui ne se met plus à jour ? Passez chez Gouyerian Tech.",
+  "src": [
+   [
+    "Samsung Mobile Press (18 novembre 2026)",
+    "https://samsungmobilepress.com/articles/samsung-one-ui-9-point-5-beta-program"
+   ],
+   [
+    "SamMobile (18 novembre 2026)",
+    "https://www.sammobile.com/2026/11/18/samsung-one-ui-9-5-beta-eligible-galaxy-devices/"
+   ],
+   [
+    "Journal du Geek (19 novembre 2026)",
+    "https://www.journaldugeek.com/2026/11/19/one-ui-9-5-samsung-prepare-une-grosse-mise-a-jour-pour-ses-galaxy-voici-ce-qui-va-changer/"
+   ]
+  ],
+  "verif": "Date, modèles, six pays (France absente), App Lock et nouveautés : communiqué Samsung, SamMobile et Journal du Geek concordants ; pas de date de version finale.",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-04T16:00",
+  "d": "2026-11-24",
+  "dl": "24 novembre 2026",
+  "sc": "Monde",
+  "th": "IA",
+  "tag": "ChatGPT",
+  "t": "ChatGPT : GPT-6.2 arrive pour les abonnés, GPT-5.6 Sol partira le 23 décembre",
+  "s": "Depuis le 24 novembre, GPT-6.2 est proposé dans la partie Chat de ChatGPT aux abonnés Plus, Pro, Business et Entreprise, après ChatGPT Work et Codex. Les utilisateurs gratuits restent sur GPT-6. Selon Gate News, qui cite les notes de version d’OpenAI, l’ancien modèle GPT-5.6 Sol sera retiré de ChatGPT le 23 décembre 2026.",
+  "tip": "Si vous utilisez l’offre gratuite, rien ne change pour vous. Si vous avez de longues conversations ou des réglages qui dépendent de GPT-5.6, vérifiez avant le 23 décembre que tout marche avec le nouveau modèle. Gouyerian Tech peut vous former à l’usage de ces outils.",
+  "src": [
+   [
+    "MacGeneration (24 novembre 2026)",
+    "https://www.macg.co/intelligence-artificielle/2026/11/gpt-62-poursuit-son-deploiement-et-arrive-dans-le-chatgpt-historique-pour-les-abonnes-312623"
+   ],
+   [
+    "Gate News (25 novembre 2026)",
+    "https://www.gate.com/fr/news/detail/openai-retires-gpt-56-on-december-23-2026-gpt-62-sol-rolling-out-25852582"
+   ]
+  ],
+  "verif": "Déploiement et offres concernées : MacGeneration et Gate News concordants. Date du 23 décembre pour GPT-5.6 Sol : seulement Gate News (citant OpenAI), d’où l’attribution explicite.",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-05T08:00",
+  "d": "2026-11-19",
+  "dl": "19 novembre 2026",
+  "sc": "Monde",
+  "th": "Jeux",
+  "tag": "Game Awards",
+  "t": "Game Awards le 10 décembre : GTA 6 en tête avec 8 nominations",
+  "s": "Les nominations des Game Awards 2026 ont été annoncées le 17 novembre : GTA 6 est le jeu le plus nommé, avec 8 nominations. Pour le jeu de l’année, il affronte 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem et le remake de Zelda: Ocarina of Time. La cérémonie aura lieu le jeudi 10 décembre à Los Angeles, avec diffusion gratuite en ligne ; le vote du public est ouvert jusqu’au 9 décembre.",
+  "tip": "La cérémonie américaine se tient la nuit en France : elle est visible ensuite en replay. Pour suivre ce genre d’événement ou jouer en ligne dans de bonnes conditions, Gouyerian Tech peut optimiser votre Wi-Fi et votre console.",
+  "src": [
+   [
+    "Video Games Chronicle (17 novembre 2026)",
+    "https://www.videogameschronicle.com/news/the-game-awards-2026-nominations/"
+   ],
+   [
+    "WDBJ7 / Gray News (19 novembre 2026)",
+    "https://www.wdbj7.com/2026/11/19/grand-theft-auto-vi-could-outsell-taylor-swifts-entire-eras-tour-its-first-week-report-says/?outputType=amp"
+   ]
+  ],
+  "verif": "8 nominations et cérémonie le 10 décembre : VGC et WDBJ7 concordants. Liste du jeu de l’année et vote jusqu’au 9 décembre : VGC (qui écrit par erreur « 2025 » pour l’année de la cérémonie). Heure non donnée : formulé « la nuit en France » sans heure précise.",
+  "ajoute_le": "2026-11-29"
+ },
+ {
+  "prevu": "2026-12-06T08:00",
+  "d": "2026-11-27",
+  "dl": "27 novembre 2026",
+  "sc": "France",
+  "th": "Sécurité",
+  "tag": "17Cyber",
+  "t": "Arnaques des fêtes : le 17Cyber aide gratuitement les victimes, 24h/24",
+  "s": "Le 27 novembre, jour du Black Friday, le ministère de l’Intérieur a publié une vidéo de prévention avec Cybermalveillance.gouv.fr, qui rappelle que les arnaques en ligne augmentent pendant les grandes périodes d’achats. En cas de problème, le 17Cyber, guichet en ligne gratuit de la Police, de la Gendarmerie et de Cybermalveillance.gouv.fr, fait un diagnostic 24h/24 (compte bancaire piraté, arnaque au proche en urgence, rançongiciel, chantage) et donne la marche à suivre. Près de 500 000 victimes ont été accompagnées l’an passé.",
+  "tip": "Notez le réflexe : le 17Cyber (accessible depuis Cybermalveillance.gouv.fr) en cas d’arnaque ou de piratage, et internet-signalement.gouv.fr pour signaler une escroquerie. Si votre ordinateur ou votre téléphone a été piraté, Gouyerian Tech peut le nettoyer et sécuriser vos comptes.",
+  "src": [
+   [
+    "Cybermalveillance.gouv.fr (19 novembre 2026)",
+    "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/17cyber-mairies-oise"
+   ],
+   [
+    "La Nouvelle Tribune (27 novembre 2026)",
+    "https://lanouvelletribune.info/2026/11/black-friday-le-ministere-francais-de-linterieur-met-en-garde-contre-les-cybercriminels-dans-une-video/"
+   ]
+  ],
+  "verif": "Vidéo du ministère du 27 novembre et internet-signalement.gouv.fr : La Nouvelle Tribune. Fonctionnement du 17Cyber, partenaires, 24h/24, chiffre de près de 500 000 victimes : page Cybermalveillance.gouv.fr.",
+  "ajoute_le": "2026-11-29"
  }
 ]
