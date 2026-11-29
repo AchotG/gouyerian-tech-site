@@ -79,7 +79,7 @@ function db(): PDO {
   return $pdo;
 }
 
-const SCHEMA_VERSION = 13;  // v13 : gt_reparations.adresse
+const SCHEMA_VERSION = 14;  // v13 : gt_reparations.adresse ; v14 : gt_clients.adresse
 
 function schema(PDO $pdo): void {
   /* La structure n'est vérifiée qu'une fois par version (table gt_meta), pas à chaque visite. */
@@ -222,7 +222,45 @@ function schema(PDO $pdo): void {
   }
   $pdo->prepare('DELETE FROM gt_meta WHERE cle = ?')->execute(['schema']);
   ajouter_colonne($pdo, 'gt_reparations', 'adresse', "VARCHAR(250) NOT NULL DEFAULT ''");  // v13 : adresse du client, modifiable à tout stade
+  ajouter_colonne($pdo, 'gt_clients', 'adresse', "VARCHAR(250) NOT NULL DEFAULT ''");      // v14 : adresse dans l'espace client
   $pdo->prepare('INSERT INTO gt_meta (cle, val) VALUES (?, ?)')->execute(['schema', (string)SCHEMA_VERSION]);
+}
+
+/* Adresse exacte donnée par le client (rendez-vous à domicile, livraison), pour le bouton « S'y rendre » ; vide si seulement la commune */
+function adresse_de(array $x): string {
+  $ok = fn($v) => is_string($v) && trim($v) !== '' && trim($v) !== '-';
+  if ($ok($x['Adresse'] ?? '')) return trim($x['Adresse']) . ($ok($x['Commune'] ?? '') && stripos($x['Adresse'], trim($x['Commune'])) === false ? ', ' . trim($x['Commune']) : '');
+  $r = (string)($x['Retrait'] ?? '');
+  if (preg_match('/^Livraison à domicile : (.+?)(?: \(environ|, livraison|$)/u', $r, $m)) return trim($m[1]);
+  return '';
+}
+/* Coordonnées d'un client identiques partout (espace client, réparations en cours, demandes), d'où que vienne le changement.
+   $champs : sous-ensemble de nom, telephone, adresse. L'e-mail sert d'identifiant : il n'est pas changé ici. */
+function synchro_coordonnees(string $email, array $champs, ?int $sauf_rep = null, ?int $sauf_dem = null): void {
+  $email = strtolower(trim($email));
+  if ($email === '' || !$champs) return;
+  $pdo = db();
+  $cols = array_intersect_key($champs, ['nom' => 1, 'telephone' => 1, 'adresse' => 1]);
+  /* un nom ou un téléphone vide ne vide jamais les autres fiches (l'adresse, elle, peut être effacée) */
+  $cols = array_filter($cols, fn($v, $k) => $k === 'adresse' || trim((string)$v) !== '', ARRAY_FILTER_USE_BOTH);
+  if (!$cols) return;
+  $set = implode(', ', array_map(fn($k) => "$k = ?", array_keys($cols)));
+  $pdo->prepare("UPDATE gt_clients SET $set WHERE LOWER(email) = ?")->execute([...array_values($cols), $email]);
+  $q = $pdo->prepare("UPDATE gt_reparations SET $set WHERE LOWER(email) = ? AND etape NOT IN ('rendu', 'annule') AND id <> ?");
+  $q->execute([...array_values($cols), $email, $sauf_rep ?? 0]);
+  $d = $pdo->prepare("SELECT id, details FROM gt_demandes WHERE LOWER(email) = ? AND id <> ? AND statut NOT IN ('archivee')"); $d->execute([$email, $sauf_dem ?? 0]);
+  $map = ['nom' => 'Nom', 'telephone' => 'Téléphone', 'adresse' => 'Adresse'];
+  foreach ($d->fetchAll() as $x) {
+    $det = json_decode((string)$x['details'], true) ?: [];
+    foreach ($cols as $k => $v) {
+      if ($k === 'adresse') { if ($v === '' && !isset($det['Adresse'])) continue; if (isset($det['Commune'])) $det['Commune'] = '-'; }
+      $det[$map[$k]] = $v !== '' ? $v : '-';
+    }
+    $up = ['details = ?']; $vals = [json_encode($det, JSON_UNESCAPED_UNICODE)];
+    if (isset($cols['nom']) && $cols['nom'] !== '') { $up[] = 'nom = ?'; $vals[] = $cols['nom']; }
+    if (isset($cols['telephone'])) { $up[] = 'telephone = ?'; $vals[] = $cols['telephone']; }
+    $pdo->prepare('UPDATE gt_demandes SET ' . implode(', ', $up) . ' WHERE id = ?')->execute([...$vals, $x['id']]);
+  }
 }
 
 function ajouter_colonne(PDO $pdo, string $table, string $col, string $def): void {

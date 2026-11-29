@@ -38,6 +38,16 @@ function email_ok(string $e): string {
   return $e;
 }
 
+/* Adresse du client : celle de son espace, sinon la dernière connue (réparation ou demande avec le même e-mail) */
+function adresse_client(array $c): string {
+  if (trim((string)($c['adresse'] ?? '')) !== '') return trim($c['adresse']);
+  $e = strtolower((string)$c['email']);
+  $s = db()->prepare("SELECT adresse FROM gt_reparations WHERE LOWER(email) = ? AND adresse <> '' ORDER BY id DESC LIMIT 1"); $s->execute([$e]);
+  $a = (string)$s->fetchColumn(); if ($a !== '') return $a;
+  $s = db()->prepare('SELECT details FROM gt_demandes WHERE LOWER(email) = ? ORDER BY id DESC LIMIT 20'); $s->execute([$e]);
+  foreach ($s->fetchAll() as $x) { $a = adresse_de(json_decode((string)$x['details'], true) ?: []); if ($a !== '') return $a; }
+  return '';
+}
 function profil(array $c): array {
   $pdo = db();
   $s = $pdo->prepare('SELECT * FROM gt_reparations WHERE LOWER(email) = ? ORDER BY cree_le DESC LIMIT 50');
@@ -67,7 +77,7 @@ function profil(array $c): array {
     'ok' => true,
     'demandes' => $dem,
     'messages_general' => messages_fil(['c', (int)$c['id']], 'client'),
-    'client' => ['email' => $c['email'], 'nom' => $c['nom'], 'telephone' => $c['telephone'], 'cree_le' => $c['cree_le']],
+    'client' => ['email' => $c['email'], 'nom' => $c['nom'], 'telephone' => $c['telephone'], 'adresse' => adresse_client($c), 'cree_le' => $c['cree_le']],
     'reparations' => $reps,
     'panier' => $pan ? (json_decode($pan['contenu'], true) ?: []) : [],
     'panier_maj' => $pan['maj_le'] ?? null,
@@ -145,11 +155,18 @@ switch ($action) {
     out(profil($c) + ['connecte' => true]);
 
   case 'profil':
-    $nom = txt($d['nom'] ?? '', 120);
-    $tel = txt($d['telephone'] ?? '', 40);
-    $pdo->prepare('UPDATE gt_clients SET nom = ?, telephone = ? WHERE id = ?')->execute([$nom, $tel, $c['id']]);
-    $c['nom'] = $nom;
-    $c['telephone'] = $tel;
+    /* chaque champ envoyé est mis à jour, ici et côté atelier (réparations en cours, demandes) */
+    $ch = [];
+    if (array_key_exists('nom', $d)) $ch['nom'] = txt($d['nom'], 120);
+    if (array_key_exists('telephone', $d)) $ch['telephone'] = txt($d['telephone'], 40);
+    if (array_key_exists('adresse', $d)) $ch['adresse'] = txt($d['adresse'], 250);
+    if (isset($ch['telephone']) && $ch['telephone'] !== '' && strlen(preg_replace('/\D/', '', $ch['telephone'])) < 9) fail('Numéro de téléphone incomplet.');
+    if (isset($ch['nom']) && $ch['nom'] === '') fail('Indiquez votre nom.');
+    if ($ch) {
+      $pdo->prepare('UPDATE gt_clients SET ' . implode(', ', array_map(fn($k) => "$k = ?", array_keys($ch))) . ' WHERE id = ?')->execute([...array_values($ch), $c['id']]);
+      synchro_coordonnees($c['email'], $ch);
+      $c = $ch + $c;
+    }
     out(profil($c) + ['connecte' => true]);
 
   case 'panier':

@@ -1665,6 +1665,8 @@ details>.msgs{margin-top:10px}
 .acc-r details summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--acc)}
 .acc-r details .trk-h{margin-top:10px}
 .acc-pf{display:grid;gap:12px}
+.acc-co{display:grid;gap:0;margin:0}.acc-cr{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.acc-cr:first-child{border-top:0}.acc-cr dt{color:var(--muted);font-size:.9rem}.acc-cr dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between;min-width:0}.acc-cr dd>span{min-width:0;overflow-wrap:anywhere}.acc-cr dd>small{flex-basis:100%;font-size:.8rem}.acc-cr input{flex:1 1 180px;min-width:0}.acc-cb{display:flex;gap:8px}
+@media (max-width:520px){.acc-cr{grid-template-columns:1fr}}
 .acc-del{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--warn-bg);color:var(--warn)}
 .trk-dv{display:grid;gap:10px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line))}
 @media (max-width:480px){.hdr-act{gap:4px}.hdr-act .icon-btn{width:40px;height:40px}.acc-dot{right:5px;top:5px}}
@@ -5248,14 +5250,14 @@ function accDraw(){const p=ACC;if(!p)return;const c=p.client,rs=p.reparations,co
        <div class="fld full"><label for="adq-p">Panne ou besoin</label><textarea id="adq-p" maxlength="2000" placeholder="Ex. : écran fissuré après une chute, l’appareil fonctionne encore."></textarea></div>
        <div class="fld"><label for="adq-l">Où ?</label><select id="adq-l"><option>À l’atelier (Saint-Fort-sur-le-Né)</option><option>À domicile</option><option>Je ne sais pas encore</option></select></div>
        <div class="fld"><label for="adq-c">Commune <span class="opt-l">(si à domicile)</span></label><input id="adq-c" maxlength="80" placeholder="Ex. : Cognac"></div>
-       <div class="fld"><label for="adq-ad">Adresse <span class="opt-l">(si à domicile)</span></label><input id="adq-ad" maxlength="160" autocomplete="street-address" placeholder="Ex. : 12 rue des Vignes"></div>
+       <div class="fld"><label for="adq-ad">Adresse <span class="opt-l">(si à domicile)</span></label><input id="adq-ad" maxlength="250" autocomplete="street-address" placeholder="Ex. : 12 rue des Vignes" value="${esc(c.adresse||"")}"></div>
        <div class="fld"><label for="adq-n">Nom</label><input id="adq-n" autocomplete="name" maxlength="120" value="${esc(c.nom)}"></div>
        <div class="fld"><label for="adq-t">Téléphone</label><input id="adq-t" type="tel" autocomplete="tel" maxlength="40" value="${esc(c.telephone)}"></div>
        <div class="fld full"><label for="adq-f">Photos ou vidéo <span class="opt-l">(facultatif, 6 au plus)</span></label><input id="adq-f" type="file" accept="image/*,video/*" multiple></div>
      </div><p class="msg" id="adq-m2" role="alert"></p><div class="row2"><button class="btn" type="submit" id="adq-go">Envoyer ma demande</button></div></form></div></section></div>`
    /* 3. Compte : panier et coordonnées */
    +`<div class="acc-cols" id="acc-moi"><section class="wcard acc-sec"><h3>Mon panier</h3><p>${CART.length?`${cartCount()} article${cartCount()>1?"s":""} : votre panier est enregistré dans votre espace, vous le retrouvez sur tous vos appareils.`:"Votre panier est vide. Les articles ajoutés depuis la boutique sont gardés dans votre espace."}</p><div class="row2">${CART.length?`<button type="button" class="btn sm" id="acccart">Voir mon panier</button>`:`<a class="btn sm ghost" href="${link("#boutique")}">Voir la boutique</a>`}</div></section>`
-   +`<section class="wcard acc-sec"><form class="acc-pf" id="accpf"><h3>Mes coordonnées</h3><p class="note">Elles sont remplies automatiquement dans les demandes de rendez-vous et le panier.</p><div class="fgrid"><div class="fld"><label for="accn">Nom</label><input id="accn" autocomplete="name" value="${esc(c.nom)}" maxlength="120"></div><div class="fld"><label for="acct">Téléphone</label><input id="acct" type="tel" autocomplete="tel" value="${esc(c.telephone)}" maxlength="40"></div></div><div class="row2"><button class="btn sm" type="submit">Enregistrer</button><span class="note" id="accpm" role="status"></span></div></form></section></div>`
+   +`<section class="wcard acc-sec"><div class="acc-pf" id="accpf"><h3>Mes coordonnées</h3><p class="note">Elles sont transmises à l’atelier et remplies automatiquement dans vos demandes. Une modification met aussi à jour vos réparations en cours.</p><dl class="acc-co" id="accco"></dl><p class="note" id="accpm" role="status"></p></div></section></div>`
    +`<details class="acc-x"><summary>Supprimer mon espace</summary><p class="note">Votre espace, votre panier enregistré et vos coordonnées sont effacés. Les fiches de réparation restent à l’atelier pour la garantie (24 mois).</p><div class="row2"><button type="button" class="btn sm ghost" id="accdel">Supprimer mon espace</button></div><div class="acc-del" id="accdelc" hidden><b>Supprimer définitivement votre espace ?</b><div class="row2"><button type="button" class="btn sm" id="accdel2">Oui, supprimer</button><button type="button" class="btn sm ghost" id="accdel0">Non</button></div></div></details>`;
   $("accf").hidden=true;$("accin").hidden=false;
   $("accdf").onsubmit=async e=>{e.preventDefault();const m=$("adq-m2"),b=$("adq-go");m.textContent="";
@@ -5274,7 +5276,7 @@ function accDraw(){const p=ACC;if(!p)return;const c=p.client,rs=p.reparations,co
     catch(err){m.textContent=err.message;b.disabled=false;b.textContent="Envoyer ma demande"}};
   $("accout").onclick=async()=>{try{await accApi("deconnexion")}catch(e){}accSet(null);accView()};
   if($("acccart"))$("acccart").onclick=()=>$("cartb").click();
-  $("accpf").onsubmit=async e=>{e.preventDefault();if(!telOk($("acct").value)){$("accpm").textContent=TELMSG;$("acct").focus();return}try{const j=await accApi("profil",{nom:$("accn").value,telephone:$("acct").value});ACC.client=j.client;S.nom=CF.nom=j.client.nom;S.tel=CF.tel=j.client.telephone;$("accpm").textContent="Enregistré."}catch(err){$("accpm").textContent=err.message}};
+  accCo();
   $("accdel").onclick=()=>{$("accdelc").hidden=false;$("accdel").hidden=true};$("accdel0").onclick=()=>{$("accdelc").hidden=true;$("accdel").hidden=false};
   $("accdel2").onclick=async()=>{try{await accApi("supprimer");accSet(null);accView()}catch(err){$("accdelc").querySelector("b").textContent=err.message}};
   $("accin").querySelectorAll("[data-conv]").forEach(b=>b.onclick=()=>accConvOpen(b.dataset.conv));
@@ -5284,6 +5286,20 @@ function accDraw(){const p=ACC;if(!p)return;const c=p.client,rs=p.reparations,co
   if(location.hash==="#messages"){const t=$("acc-msg");if(t)setTimeout(()=>t.scrollIntoView({block:"start"}),100)}
   if($("acccta"))$("acccta").onclick=()=>{const r=$("acc-rep").querySelector(".acc-r");if(!r)return;r.querySelectorAll("details.acc-hi").forEach(d=>d.open=true);r.scrollIntoView({behavior:"smooth",block:"start"});r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash")};
   $("accin").querySelectorAll("[data-adv]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{const j=await accApi("devis",{numero:b.dataset.n,reponse:b.dataset.adv});accSet(j);accDraw()}catch(err){b.disabled=false;$("accdm").textContent=err.message}})}
+/* Mes coordonnées : une ligne par information, avec son bouton « Modifier » (mise à jour immédiate, côté client et côté atelier) */
+const ACO={nom:["Nom","text","name",120],telephone:["Téléphone","tel","tel",40],adresse:["Adresse","text","street-address",250]};
+function accCo(){const c=ACC.client,box=$("accco");if(!box)return;
+  box.innerHTML=Object.keys(ACO).map(k=>`<div class="acc-cr" data-k="${k}"><dt>${ACO[k][0]}</dt><dd><span>${c[k]?esc(c[k]):'<i class="muted">Non renseigné</i>'}</span><button type="button" class="btn sm ghost" data-ed="${k}">${c[k]?"Modifier":"Ajouter"}</button></dd></div>`).join("")
+   +`<div class="acc-cr"><dt>E-mail</dt><dd><span>${esc(c.email)}</span><small class="muted">Sert à vous connecter : pour le changer, écrivez-nous.</small></dd></div>`;
+  box.onclick=async e=>{const b=e.target.closest("[data-ed],[data-ok],[data-no]");if(!b)return;const row=b.closest(".acc-cr"),k=row.dataset.k,dd=row.querySelector("dd");
+    if(b.dataset.no!==undefined){$("accpm").textContent="";accCo();return}
+    if(b.dataset.ed){const [l,t,ac,m]=ACO[k];dd.innerHTML=`<input type="${t}" autocomplete="${ac}" maxlength="${m}" value="${esc(c[k]||"")}" aria-label="${l}"><span class="acc-cb"><button type="button" class="btn sm" data-ok>Enregistrer</button><button type="button" class="btn sm ghost" data-no>Annuler</button></span>`;
+      const i=dd.querySelector("input");i.focus();i.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();dd.querySelector("[data-ok]").click()}else if(ev.key==="Escape")dd.querySelector("[data-no]").click()};return}
+    const v=dd.querySelector("input").value.trim();
+    if(k==="telephone"&&v&&!telOk(v)){$("accpm").textContent=TELMSG;return}
+    if(k==="nom"&&!v){$("accpm").textContent="Indiquez votre nom.";return}
+    b.disabled=true;try{const j=await accApi("profil",{[k]:v});ACC.client=j.client;S.nom=CF.nom=j.client.nom;S.tel=CF.tel=j.client.telephone;{const f={nom:"adq-n",telephone:"adq-t",adresse:"adq-ad"}[k];if(f&&$(f))$(f).value=j.client[k]||""}accCo();$("accpm").textContent=ACO[k][0]+" enregistré"+(k==="adresse"?"e":"")+"."}
+    catch(err){$("accpm").textContent=err.message;b.disabled=false}}}
 function accView(){if(!$("accf"))return;$("v-compte").classList.toggle("acc-on",!!ACC);if(ACC){accDraw();return}
   $("accin").hidden=true;$("accf").hidden=false;$("accm").textContent="";
   const step2=!!accMail;$("accew").hidden=step2;$("acccw").hidden=!step2;$("accgo").textContent=step2?"Me connecter":"Recevoir mon code";if(step2)$("accto").textContent=accMail}

@@ -40,14 +40,6 @@ function fiche(int $id): array {
   return $r;
 }
 
-/* Adresse exacte donnée par le client (rendez-vous à domicile, livraison), pour le bouton « S'y rendre » ; vide si seulement la commune */
-function adresse_de(array $x): string {
-  $ok = fn($v) => is_string($v) && trim($v) !== '' && trim($v) !== '-';
-  if ($ok($x['Adresse'] ?? '')) return trim($x['Adresse']) . ($ok($x['Commune'] ?? '') && stripos($x['Adresse'], trim($x['Commune'])) === false ? ', ' . trim($x['Commune']) : '');
-  $r = (string)($x['Retrait'] ?? '');
-  if (preg_match('/^Livraison à domicile : (.+?)(?: \(environ|, livraison|$)/u', $r, $m)) return trim($m[1]);
-  return '';
-}
 function adresse_reparation(int $id): string {
   $s = db()->prepare('SELECT adresse, email, telephone FROM gt_reparations WHERE id = ?'); $s->execute([$id]); $r = $s->fetch() ?: [];
   if (trim((string)($r['adresse'] ?? '')) !== '') return trim($r['adresse']);
@@ -435,6 +427,7 @@ switch ($action) {
     $pdo->prepare('UPDATE gt_demandes SET nom = ?, telephone = ?, email = ?, details = ?, maj_le = ? WHERE id = ?')->execute([$nom, $tel, $mail, json_encode($det, JSON_UNESCAPED_UNICODE), now(), $dm['id']]);
     if ((int)$dm['reparation_id']) $pdo->prepare("UPDATE gt_reparations SET nom = ?, telephone = ?, email = ?, avis_email = CASE WHEN ? = '' THEN 0 ELSE avis_email END, adresse = COALESCE(?, adresse), maj_le = ? WHERE id = ?")
       ->execute([$nom !== '' ? $nom : $dm['nom'], $tel, $mail, $mail, $adr, now(), (int)$dm['reparation_id']]);
+    synchro_coordonnees($mail, array_filter(['nom' => $nom, 'telephone' => $tel, 'adresse' => $adr], fn($v) => $v !== null), (int)$dm['reparation_id'], (int)$dm['id']);
     out(['ok' => true, 'demande' => vue_demande(demande((int)$dm['id']), true)]);
 
   case 'demande_supprimer':
@@ -580,6 +573,7 @@ switch ($action) {
     foreach ($dq->fetchAll() as $dx)
       $pdo->prepare('UPDATE gt_demandes SET nom = ?, telephone = ?, email = ?, details = ? WHERE id = ?')->execute([$f['nom'], $f['telephone'], strtolower($f['email']),
         json_encode(details_contact(json_decode((string)$dx['details'], true) ?: [], $f['nom'], $f['telephone'], strtolower($f['email']), $f['adresse']), JSON_UNESCAPED_UNICODE), $dx['id']]);
+    synchro_coordonnees($f['email'], ['nom' => $f['nom'], 'telephone' => $f['telephone'], 'adresse' => $f['adresse']], (int)$r['id']);
     $r2 = fiche((int)$r['id']);
     $mail = (!(int)$r['avis_email'] || $r['email'] !== $r2['email']) && (int)$r2['avis_email'] ? mail_bienvenue($r2) : false;
     out(['ok' => true, 'fiche' => vue($r2, true), 'mail' => $mail]);
