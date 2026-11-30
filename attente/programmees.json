@@ -1,32 +1,5 @@
 [
  {
-  "prevu": "2026-11-30T16:00",
-  "d": "2026-11-30",
-  "dl": "30 novembre 2026",
-  "sc": "France",
-  "th": "Internet",
-  "tag": "Freebox",
-  "t": "Freebox : Warner TV et Science & Vie TV ne sont plus offertes après le 30 novembre",
-  "s": "Depuis le 2 novembre, tous les abonnés Freebox recevaient gratuitement Warner TV (canal 170) et Science & Vie TV (canal 560), aussi dans l’appli Free TV. Cette mise en clair temporaire s’arrête après le 30 novembre. Pour garder Warner TV, il faut le pack WB Family à 5,99 € par mois ; Science & Vie TV est proposée en option à 1,49 € par mois. Rien n’est souscrit automatiquement.",
-  "tip": "Si vous n’avez rien demandé, vous n’avez rien à faire : ces chaînes disparaîtront simplement. Vérifiez quand même dans votre espace abonné que vous ne payez pas d’options inutiles. Gouyerian Tech peut régler votre box et votre décodeur TV à domicile.",
-  "src": [
-   [
-    "Univers Freebox (3 novembre 2026)",
-    "https://www.universfreebox.com/article/598960/free-fait-un-nouveau-cadeau-a-ses-abonnes-freebox-deux-chaines-tv-de-qualite-deviennent-gratuites-pendant-1-mois"
-   ],
-   [
-    "Journal du Geek (4 novembre 2026)",
-    "https://www.journaldugeek.com/2026/11/04/free-offre-deux-chaines-tv-tous-abonnes-maintenant/"
-   ],
-   [
-    "Selectra (28 novembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/ce-qui-change-decembre-2026-free-2g-box"
-   ]
-  ],
-  "verif": "Dates (2 au 30 novembre), canaux 170 et 560, prix 5,99 € (WB Family, 3 sources) et 1,49 € (Univers Freebox, Journal du Geek), absence d’abonnement automatique (Selectra).",
-  "ajoute_le": "2026-11-29"
- },
- {
   "prevu": "2026-12-01T08:00",
   "d": "2026-11-25",
   "dl": "25 novembre 2026",
