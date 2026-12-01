@@ -1,32 +1,5 @@
 [
  {
-  "prevu": "2026-12-01T16:00",
-  "d": "2026-11-27",
-  "dl": "27 novembre 2026",
-  "sc": "Monde",
-  "th": "IA",
-  "tag": "ChatGPT",
-  "t": "ChatGPT : les GPT personnalisés disparaissent le 11 décembre, pensez à les sauvegarder",
-  "s": "OpenAI retire les GPT personnalisés de ChatGPT le 11 décembre 2026, pour toutes les offres. Après cette date, les GPT et leurs pages ne seront plus accessibles, mais les anciennes conversations restent consultables. Ils sont remplacés par des « plugins » : le créateur d’un GPT peut le migrer depuis « Mes GPT », ce qui reprend les instructions et les fichiers, mais pas les actions personnalisées, le modèle choisi ni le partage.",
-  "tip": "Si vous avez créé des GPT pour votre travail, copiez dès maintenant leurs instructions et gardez leurs fichiers, puis testez la version migrée avec vos demandes habituelles. Un « projet » ChatGPT peut aussi faire l’affaire. Gouyerian Tech peut vous accompagner dans vos outils d’IA.",
-  "src": [
-   [
-    "Centre d’aide OpenAI (FAQ, consultée le 29 novembre 2026)",
-    "https://help.openai.com/fr-fr/articles/20001519-custom-gpt-retirement-and-migration-faq"
-   ],
-   [
-    "Selectra (27 novembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/ce-qui-change-en-decembre-2026-telephone"
-   ],
-   [
-    "TechRepublic (27 octobre 2026)",
-    "https://www.techrepublic.com/article/news-chatgpt-custom-gpt-retirement-migration/"
-   ]
-  ],
-  "verif": "Date du 11 décembre, toutes offres, conversations conservées, migration vers plugins et éléments non transférés : FAQ OpenAI, confirmé par Selectra et TechRepublic. Exception Enterprise (février 2027) volontairement omise car la date diverge entre sources.",
-  "ajoute_le": "2026-11-29"
- },
- {
   "prevu": "2026-12-02T08:00",
   "d": "2026-11-24",
   "dl": "24 novembre 2026",
