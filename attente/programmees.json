@@ -1,28 +1,5 @@
 [
  {
-  "prevu": "2026-12-01T08:00",
-  "d": "2026-11-25",
-  "dl": "25 novembre 2026",
-  "sc": "Monde",
-  "th": "Sécurité",
-  "tag": "1Password",
-  "t": "1Password piraté : les coffres de mots de passe ne sont pas touchés, mais prudence",
-  "s": "Le 25 novembre, le gestionnaire de mots de passe 1Password a annoncé un incident découvert le 19 novembre : le compte GitHub professionnel d’un salarié a été compromis. Des noms, adresses e-mail, identifiants de compte, dates de connexion et certains jetons de liens d’invitation ou de récupération ont été exposés, pour un nombre de clients non communiqué. Selon l’éditeur, les coffres et leur contenu, les mots de passe principaux, les clés secrètes et les clés de récupération ne sont pas concernés, et aucun changement n’est nécessaire.",
-  "tip": "Méfiez-vous des faux e-mails, SMS ou appels « 1Password » parlant de récupération de compte ou d’alerte de sécurité : l’éditeur ne demande jamais votre mot de passe principal ni votre clé secrète. En cas de doute, ouvrez l’application vous-même plutôt que de cliquer sur un lien. Nous pouvons vous aider à choisir et à installer un gestionnaire de mots de passe.",
-  "src": [
-   [
-    "FrenchBreaches (25 novembre 2026)",
-    "https://frenchbreaches.com/blog/cyberattaque-1password-fuite-donnees-clients"
-   ],
-   [
-    "Cyberattaque.org (25 novembre 2026)",
-    "https://www.cyberattaque.org/1password-un-hacker-infiltre-ses-systemes-internes-et-vole-des-donnees-clients/"
-   ]
-  ],
-  "verif": "Deux sources lues concordantes (dates 19 et 25 novembre, données exposées, coffres/clés non touchés, aucun changement requis). Le communiqué de 1Password lui-même n’a pas pu être lu (accès refusé).",
-  "ajoute_le": "2026-11-29"
- },
- {
   "prevu": "2026-12-01T16:00",
   "d": "2026-11-27",
   "dl": "27 novembre 2026",
