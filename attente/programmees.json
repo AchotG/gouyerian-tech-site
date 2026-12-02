@@ -1,28 +1,5 @@
 [
  {
-  "prevu": "2026-12-02T08:00",
-  "d": "2026-11-24",
-  "dl": "24 novembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Fuite de données",
-  "t": "Snipes : noms, adresses et factures de clients dérobés",
-  "s": "La boutique en ligne Snipes (SNIPES SAS, groupe Deichmann) a confirmé une fuite de données de clients, avec une page d’information mise à jour le 24 novembre. Sont concernés les noms, prénoms, adresses de facturation et de livraison, e-mails, numéros de téléphone, factures d’achats en ligne et le mode de paiement choisi (carte ou PayPal). Selon Snipes, les mots de passe, identifiants et données de paiement ne sont pas touchés ; une plainte a été déposée et les clients sont prévenus par e-mail.",
-  "tip": "Avec vos factures, un escroc peut vous écrire de façon très crédible (faux remboursement, faux colis). Ne vous connectez jamais depuis un lien reçu et ne donnez aucun code SMS ni coordonnées bancaires. Un doute sur un message reçu ? Montrez-le à Gouyerian Tech.",
-  "src": [
-   [
-    "Fuites Infos (25 novembre 2026)",
-    "https://fuitesinfos.fr/article/2026-11-24-snipes"
-   ],
-   [
-    "Cyberattaque.org (25 novembre 2026)",
-    "https://www.cyberattaque.org/snipes-victime-dune-cyberattaque-les-factures-des-clients-en-fuite/"
-   ]
-  ],
-  "verif": "Deux sources lues concordantes (liste des données, non-touchés, plainte). Nombre de clients et date d’intrusion non communiqués, non indiqués.",
-  "ajoute_le": "2026-11-29"
- },
- {
   "prevu": "2026-12-02T16:00",
   "d": "2026-12-01",
   "dl": "décembre 2026",
