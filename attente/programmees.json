@@ -1,28 +1,5 @@
 [
  {
-  "prevu": "2026-12-02T16:00",
-  "d": "2026-12-01",
-  "dl": "décembre 2026",
-  "sc": "Monde",
-  "th": "Ordinateurs",
-  "tag": "Microsoft 365",
-  "t": "Word, Excel, Outlook installés depuis le Microsoft Store : plus de correctifs de sécurité en décembre",
-  "s": "Microsoft arrête en décembre 2026 les mises à jour de sécurité des applications Microsoft 365 (Word, Excel, PowerPoint, Outlook…) installées depuis le Microsoft Store ; leurs nouveautés étaient déjà arrêtées depuis octobre 2025. Les versions classiques « Démarrer en un clic » (Click-to-Run) ne sont pas concernées. Passer à cette version ne demande pas de nouvelle licence.",
-  "tip": "Pour vérifier : dans Word, Fichier > Compte > À propos de Word ; si « Microsoft Store » apparaît après le numéro de version, réinstallez Microsoft 365 avec l’installateur du site de Microsoft (il remplace la version Store). Sauvegardez vos documents avant. Gouyerian Tech peut faire ce changement sur vos PC.",
-  "src": [
-   [
-    "Support Microsoft (mis à jour le 26 septembre 2026)",
-    "https://support.microsoft.com/en-us/office/end-of-support-for-the-microsoft-store-installation-type-of-microsoft-365-apps-81e9fa8d-e903-4a27-9399-b69155267228"
-   ],
-   [
-    "Microsoft Learn",
-    "https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/microsoft-store-install-type-support"
-   ]
-  ],
-  "verif": "Deux pages officielles Microsoft lues : fin de la sécurité en décembre 2026 (jour exact non donné, d fixé au 1er décembre), fonctionnalités arrêtées en octobre 2025, vérification via Fichier > Compte, pas de nouvelle licence (Learn).",
-  "ajoute_le": "2026-11-29"
- },
- {
   "prevu": "2026-12-03T08:00",
   "d": "2026-11-28",
   "dl": "28 novembre 2026",
