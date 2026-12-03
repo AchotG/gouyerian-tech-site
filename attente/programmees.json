@@ -1,28 +1,5 @@
 [
  {
-  "prevu": "2026-12-03T08:00",
-  "d": "2026-11-28",
-  "dl": "28 novembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Fuite de données",
-  "t": "Frichti : comptes et historiques de commandes de clients exposés",
-  "s": "Frichti, service de livraison de repas et de courses en Île-de-France, a prévenu ses clients fin novembre qu’un tiers avait accédé en novembre au compte d’un collaborateur. Ce compte donnait accès à des données de comptes clients et à l’historique des commandes ; le détail exact n’a pas été communiqué, ni le nombre de personnes touchées. Selon l’entreprise, les coordonnées bancaires et les mots de passe ne sont pas concernés ; la CNIL et les forces de l’ordre ont été informées.",
-  "tip": "Méfiez-vous des messages « Frichti » ou « Frichti Market » qui parlent de remboursement, de problème de livraison ou de mise à jour du moyen de paiement : ne payez rien depuis un lien, vérifiez directement dans votre compte. Nous pouvons vérifier avec vous un message suspect.",
-  "src": [
-   [
-    "FrenchBreaches (28 novembre 2026)",
-    "https://frenchbreaches.com/alertes/frichti-cyberattaque-fuite-donnees-clients-mx0eboysm3pxw3ypry"
-   ],
-   [
-    "Fuites Infos (29 novembre 2026)",
-    "https://fuitesinfos.fr/article/2026-11-29-frichti"
-   ]
-  ],
-  "verif": "Deux sources lues (spécialisées, qui résument le courriel de Frichti) : compte d’un collaborateur, données de compte et historique de commandes, banque et mots de passe non touchés, CNIL informée. World Is Small non lisible.",
-  "ajoute_le": "2026-11-29"
- },
- {
   "prevu": "2026-12-03T16:00",
   "d": "2026-11-27",
   "dl": "27 novembre 2026",
