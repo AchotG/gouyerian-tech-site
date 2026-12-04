@@ -1,59 +1,5 @@
 [
  {
-  "prevu": "2026-12-03T16:00",
-  "d": "2026-11-27",
-  "dl": "27 novembre 2026",
-  "sc": "Monde",
-  "th": "Jeux",
-  "tag": "PlayStation",
-  "t": "Jouer aux jeux PlayStation sur PC : l’application PS Plus s’arrête le 11 décembre",
-  "s": "Sony arrête l’application PlayStation Plus pour PC, qui permettait de jouer en streaming à des jeux PlayStation sur un ordinateur, à compter du 11 décembre 2026. Selon PlayStation, moins de 0,4 % des abonnés Premium éligibles l’utilisaient. Le streaming dans le cloud sur PS5 et PS4 et l’accès avec le PlayStation Portal ne changent pas ; les abonnés concernés sont prévenus par e-mail.",
-  "tip": "Si vous jouiez à des jeux PlayStation sur votre PC, pensez à revoir votre abonnement PS Plus. Pour jouer sur PC, regardez plutôt les versions PC des jeux. Gouyerian Tech peut vérifier si votre ordinateur est assez puissant ou le faire évoluer.",
-  "src": [
-   [
-    "PlayStation, page d’information officielle",
-    "https://www.playstation.com/fr-be/support/important-notice/"
-   ],
-   [
-    "KultureGeek (10 novembre 2026)",
-    "https://kulturegeek.fr/?p=363767"
-   ],
-   [
-    "Selectra (27 novembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/ce-qui-change-en-decembre-2026-telephone"
-   ]
-  ],
-  "verif": "Date du 11 décembre selon la page officielle PlayStation et Selectra (certains médias disent le 10) ; 0,4 % (KultureGeek citant PlayStation) ; PS5/PS4/Portal non touchés (page officielle).",
-  "ajoute_le": "2026-11-29"
- },
- {
-  "prevu": "2026-12-04T08:00",
-  "d": "2026-11-18",
-  "dl": "18 novembre 2026",
-  "sc": "Monde",
-  "th": "Smartphones",
-  "tag": "One UI 9.5",
-  "t": "Samsung One UI 9.5 en bêta : verrouillage des applis et appareil photo amélioré",
-  "s": "Samsung a lancé le 18 novembre la bêta de One UI 9.5 pour les Galaxy S26, S26+ et S26 Ultra, dans six pays (Allemagne, Inde, Pologne, Corée du Sud, Royaume-Uni et États-Unis), sans la France. Parmi les nouveautés : App Lock pour verrouiller une application par empreinte ou code et masquer ses notifications, des réglages photo Pro plus précis et des ajouts dans Samsung Health. Aucune date n’est donnée pour la version finale ni pour les autres Galaxy.",
-  "tip": "Inutile de chercher à installer la bêta en France : attendez la version finale, proposée automatiquement dans Paramètres > Mise à jour logicielle. Un Galaxy qui rame ou qui ne se met plus à jour ? Passez chez Gouyerian Tech.",
-  "src": [
-   [
-    "Samsung Mobile Press (18 novembre 2026)",
-    "https://samsungmobilepress.com/articles/samsung-one-ui-9-point-5-beta-program"
-   ],
-   [
-    "SamMobile (18 novembre 2026)",
-    "https://www.sammobile.com/2026/11/18/samsung-one-ui-9-5-beta-eligible-galaxy-devices/"
-   ],
-   [
-    "Journal du Geek (19 novembre 2026)",
-    "https://www.journaldugeek.com/2026/11/19/one-ui-9-5-samsung-prepare-une-grosse-mise-a-jour-pour-ses-galaxy-voici-ce-qui-va-changer/"
-   ]
-  ],
-  "verif": "Date, modèles, six pays (France absente), App Lock et nouveautés : communiqué Samsung, SamMobile et Journal du Geek concordants ; pas de date de version finale.",
-  "ajoute_le": "2026-11-29"
- },
- {
   "prevu": "2026-12-04T16:00",
   "d": "2026-11-24",
   "dl": "24 novembre 2026",
