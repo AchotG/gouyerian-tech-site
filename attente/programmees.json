@@ -1,28 +1,5 @@
 [
  {
-  "prevu": "2026-12-04T16:00",
-  "d": "2026-11-24",
-  "dl": "24 novembre 2026",
-  "sc": "Monde",
-  "th": "IA",
-  "tag": "ChatGPT",
-  "t": "ChatGPT : GPT-6.2 arrive pour les abonnés, GPT-5.6 Sol partira le 23 décembre",
-  "s": "Depuis le 24 novembre, GPT-6.2 est proposé dans la partie Chat de ChatGPT aux abonnés Plus, Pro, Business et Entreprise, après ChatGPT Work et Codex. Les utilisateurs gratuits restent sur GPT-6. Selon Gate News, qui cite les notes de version d’OpenAI, l’ancien modèle GPT-5.6 Sol sera retiré de ChatGPT le 23 décembre 2026.",
-  "tip": "Si vous utilisez l’offre gratuite, rien ne change pour vous. Si vous avez de longues conversations ou des réglages qui dépendent de GPT-5.6, vérifiez avant le 23 décembre que tout marche avec le nouveau modèle. Gouyerian Tech peut vous former à l’usage de ces outils.",
-  "src": [
-   [
-    "MacGeneration (24 novembre 2026)",
-    "https://www.macg.co/intelligence-artificielle/2026/11/gpt-62-poursuit-son-deploiement-et-arrive-dans-le-chatgpt-historique-pour-les-abonnes-312623"
-   ],
-   [
-    "Gate News (25 novembre 2026)",
-    "https://www.gate.com/fr/news/detail/openai-retires-gpt-56-on-december-23-2026-gpt-62-sol-rolling-out-25852582"
-   ]
-  ],
-  "verif": "Déploiement et offres concernées : MacGeneration et Gate News concordants. Date du 23 décembre pour GPT-5.6 Sol : seulement Gate News (citant OpenAI), d’où l’attribution explicite.",
-  "ajoute_le": "2026-11-29"
- },
- {
   "prevu": "2026-12-05T08:00",
   "d": "2026-11-19",
   "dl": "19 novembre 2026",
