@@ -77,6 +77,12 @@ input:focus,textarea:focus,select:focus,.rich:focus{outline:none;border-color:va
 .prix input{text-align:right}
 details.grp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}details.grp>summary{cursor:pointer;font-weight:700}details.grp[open]>summary{margin-bottom:10px}
 .thumb{width:100%;max-width:320px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--sunk)}
+/* réactivité tactile et indicateur de chargement */
+a,button,[role=button],summary,label,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (hover:none){button:active,a:active{opacity:.75;transition:opacity .05s}}
+#gt-busy{position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(90deg,transparent,#2563eb,#22d3ee,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:gtb 1s linear infinite}
+html.busy #gt-busy{opacity:1}html.busy,html.busy *{cursor:progress}
+@keyframes gtb{from{background-position:-50% 0}to{background-position:150% 0}}
 </style>
 </head>
 <body>
@@ -511,6 +517,10 @@ $("hall").onclick=async()=>{if(!HALL){HALL=1;$("hall").textContent="Confirmer : 
   $("vload").hidden=true;$("app").hidden=false;lPages();
   const v=(location.hash.slice(1)||"live");vue(["live","sv","shop","news","arts","pics","hist"].includes(v)?v:"live");lLoad("/")}
   catch(err){$("vload").hidden=true;if($("vlogin").hidden)flash(err.message,false)}})();
+</script>
+<script>(function(){if(window.__gtBusy)return;window.__gtBusy=1;const bar=document.createElement("div");bar.id="gt-busy";(document.body||document.documentElement).appendChild(bar);
+let n=0,t;const on=()=>{n++;clearTimeout(t);t=setTimeout(()=>{if(n>0)document.documentElement.classList.add("busy")},120)},off=()=>{n=Math.max(0,n-1);if(!n){clearTimeout(t);document.documentElement.classList.remove("busy")}};
+const f=window.fetch;if(f)window.fetch=function(){on();return f.apply(this,arguments).then(r=>{off();return r},e=>{off();throw e})};})();
 </script>
 </body>
 </html>
