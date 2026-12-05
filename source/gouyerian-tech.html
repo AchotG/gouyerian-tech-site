@@ -3501,6 +3501,16 @@ tick();setInterval(tick,60000);
 let OVL_IGN=0,OVL_SKIP=0,NAV_T=0;const OVL=[];
 addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank")return;let u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search!==location.pathname+location.search)NAV_T=Date.now()});
 addEventListener("pagehide",()=>{NAV_T=Date.now()});
+/* iPhone : si Safari « avale » un appui sur un lien (premier appui pris pour un survol), on ouvre la page nous-mêmes */
+if(matchMedia("(hover:none)").matches){let T0=null,CLK=0;
+  document.addEventListener("click",()=>{CLK=Date.now()},true);
+  addEventListener("touchstart",e=>{if(e.touches.length!==1){T0=null;return}const a=e.target.closest&&e.target.closest("a[href]");T0=a?{a,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),sy:scrollY}:null},{passive:true,capture:true});
+  addEventListener("touchmove",e=>{if(T0){const q=e.touches[0];if(Math.abs(q.clientX-T0.x)>10||Math.abs(q.clientY-T0.y)>10)T0=null}},{passive:true,capture:true});
+  addEventListener("touchend",()=>{const t=T0;T0=null;if(!t||Date.now()-t.t>800||Math.abs(scrollY-t.sy)>4)return;const a=t.a;
+    if(a.target==="_blank"||a.hasAttribute("download")||a.closest(".backb,[data-back],[data-copy]"))return;
+    let u;try{u=new URL(a.href,location.href)}catch(x){return}
+    if(u.origin!==location.origin||u.pathname+u.search===location.pathname+location.search||/^\/(api|gestion)\//.test(u.pathname))return;
+    const t1=Date.now();setTimeout(()=>{if(CLK>=t1-50||Date.now()-NAV_T<1500)return;NAV_T=Date.now();location.href=u.href},350)},{passive:true,capture:true})}
 function ovlOpen(k,close){if(OVL.some(o=>o.k===k))return;OVL.push({k,close,u:location.href});const st=history.state||{},dang=st.ovl&&!OVL.some(o=>o.k===st.ovl);
   try{history[dang?"replaceState":"pushState"](Object.assign({},st,{ovl:k}),"")}catch(e){}}
 function ovlDone(k){const i=OVL.findIndex(o=>o.k===k);if(i<0)return;const L=OVL.splice(i),top=L[L.length-1];if(OVL_SKIP){OVL_SKIP=0;return}
