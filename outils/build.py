@@ -433,7 +433,7 @@ def head(pd):
 <meta name="robots" content="{robots}">
 {canon}<meta name="author" content="Gouyerian Tech">
 <meta name="theme-color" content="#f4f5f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#080b12" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">

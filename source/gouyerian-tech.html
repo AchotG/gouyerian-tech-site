@@ -19,12 +19,12 @@
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --r:14px;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-gt="light"]){
-  --bg:#0b0c0e;--surface:#131518;--sunk:#1b1e22;--fg:#eff1f3;--muted:#9aa1a9;--line:#2a2e34;
-  --inv:#eff1f3;--on-inv:#0b0c0e;--live:#3fd282;--ok:#5bd08f;--ok-bg:#11281b;--warn:#e3ae58;--warn-bg:#2a2112;
+  --bg:#080b12;--surface:#0f141d;--sunk:#161c27;--fg:#eef2f8;--muted:#9ba6b7;--line:#232b38;
+  --inv:#eef2f8;--on-inv:#080b12;--live:#3fd282;--ok:#5bd08f;--ok-bg:#11281b;--warn:#e3ae58;--warn-bg:#2a2112;
   --lg:brightness(0) invert(1);--shadow:0 24px 48px -24px rgba(0,0,0,.85);color-scheme:dark}}
 :root[data-gt="dark"]{
-  --bg:#0b0c0e;--surface:#131518;--sunk:#1b1e22;--fg:#eff1f3;--muted:#9aa1a9;--line:#2a2e34;
-  --inv:#eff1f3;--on-inv:#0b0c0e;--live:#3fd282;--ok:#5bd08f;--ok-bg:#11281b;--warn:#e3ae58;--warn-bg:#2a2112;
+  --bg:#080b12;--surface:#0f141d;--sunk:#161c27;--fg:#eef2f8;--muted:#9ba6b7;--line:#232b38;
+  --inv:#eef2f8;--on-inv:#080b12;--live:#3fd282;--ok:#5bd08f;--ok-bg:#11281b;--warn:#e3ae58;--warn-bg:#2a2112;
   --lg:brightness(0) invert(1);--shadow:0 24px 48px -24px rgba(0,0,0,.85);color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -1479,12 +1479,12 @@ body.lock .cookie:not(#insth),body.insth-on .cookie:not(#insth){display:none!imp
   --hdr:color-mix(in srgb,#ffffff 86%,transparent);--ghost:var(--surface);--hero-w1:17%;--hero-w2:13%;--hero-p2:0% 45%;
   --band-bg:linear-gradient(180deg,#ffffff 0%,#f9fbfe 100%)}
 @media (prefers-color-scheme:dark){:root:not([data-gt="light"]){
-  --bg:#0b0c0e;--surface:#131518;--sunk:#1b1e22;--fg:#eff1f3;--muted:#9aa1a9;--line:#2a2e34;
-  --inv:#eff1f3;--on-inv:#0b0c0e;--shadow:0 24px 48px -24px rgba(0,0,0,.85);
+  --bg:#080b12;--surface:#0f141d;--sunk:#161c27;--fg:#eef2f8;--muted:#9ba6b7;--line:#232b38;
+  --inv:#eef2f8;--on-inv:#080b12;--shadow:0 24px 48px -24px rgba(0,0,0,.85);
   --elev:none;--hdr:color-mix(in srgb,var(--bg) 88%,transparent);--ghost:transparent;--hero-w1:12%;--hero-w2:9%;--hero-p2:0% 100%;--band-bg:var(--surface)}}
 :root[data-gt="dark"]{
-  --bg:#0b0c0e;--surface:#131518;--sunk:#1b1e22;--fg:#eff1f3;--muted:#9aa1a9;--line:#2a2e34;
-  --inv:#eff1f3;--on-inv:#0b0c0e;--shadow:0 24px 48px -24px rgba(0,0,0,.85);
+  --bg:#080b12;--surface:#0f141d;--sunk:#161c27;--fg:#eef2f8;--muted:#9ba6b7;--line:#232b38;
+  --inv:#eef2f8;--on-inv:#080b12;--shadow:0 24px 48px -24px rgba(0,0,0,.85);
   --elev:none;--hdr:color-mix(in srgb,var(--bg) 88%,transparent);--ghost:transparent;--hero-w1:12%;--hero-w2:9%;--hero-p2:0% 100%;--band-bg:var(--surface)}
 .hdr::before{background:var(--hdr)}
 .hero,.phead{background:radial-gradient(55% 70% at 88% 0%,color-mix(in srgb,var(--acc) var(--hero-w1),transparent),transparent 70%),radial-gradient(40% 60% at var(--hero-p2),color-mix(in srgb,var(--acc2) var(--hero-w2),transparent),transparent 70%)}
@@ -1866,6 +1866,16 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
 /* Menus façon Apple : ouverture en fondu, léger flou */
 @media (min-width:1080px){.has.open>.dd{animation:ddIn .32s cubic-bezier(.2,.7,.2,1)}@keyframes ddIn{from{opacity:0;transform:translateY(-10px) scale(.98);filter:blur(6px)}}.dd .mi{transition:background .2s,transform .2s}.dd .mi:hover{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.psl-t{scroll-behavior:auto}.psl-dots i.on::after{animation:none;transform:none}.has.open>.dd{animation:none}}
+/* Ajustements couleurs et cartes (clair / sombre) */
+.webcard .pro-svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:560px){.webcard .pro-svc{grid-template-columns:minmax(0,1fr)}}
+.pro-for>a.webl{padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:transform .25s,box-shadow .25s,border-color .25s}
+@media (hover:hover){.pro-for>a.webl:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--acc)}}
+.websub{margin-top:clamp(14px,2vw,22px)}
+.psl-c{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-gt="light"]) .psl-c{box-shadow:inset 0 0 0 1px rgba(148,180,255,.16),0 18px 40px -26px rgba(37,99,235,.55)}}
+:root[data-gt="dark"] .psl-c{box-shadow:inset 0 0 0 1px rgba(148,180,255,.16),0 18px 40px -26px rgba(37,99,235,.55)}
+.pro-for:has(>a.webl){grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:820px){.pro-for:has(>a.webl){grid-template-columns:minmax(0,1fr)}}.webl .lnk .i{width:16px;height:16px}
 </style>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -2558,12 +2568,12 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
     <p class="lead">Particuliers, artisans, commerces, associations : un site clair et rapide, qui s’affiche parfaitement sur mobile, tablette et ordinateur, créé près de chez vous par l’atelier Gouyerian Tech. Un site vitrine de quelques pages à prix annoncé d’avance, puis des options à la carte, sur devis, selon vos besoins.</p>
     <div class="cta"><a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander mon devis gratuit</a><button type="button" class="btn ghost" data-scroll="web-opts">Voir les options</button></div>
   </div></header>
+  <div class="wrap"><nav class="websub" aria-label="Création de site internet"><a href="#web" aria-current="page">Présentation</a><a href="#webv">Site vitrine</a><a href="#webb">Boutique en ligne</a><a href="#webm">Maintenance</a></nav></div>
   <section class="psl" aria-label="Trois formules pour votre site"><div class="wrap">
     <div class="psl-h"><h2>Trois formules pour votre site</h2><div class="psl-nav"><button type="button" class="psl-b" data-d="-1" aria-label="Précédent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="psl-p" aria-label="Mettre en pause"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button type="button" class="psl-b" data-d="1" aria-label="Suivant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="psl-t"><a class="psl-c t1" href="#webv"><span class="psl-ic" data-ic="laptop"></span><span class="eyebrow">Site vitrine</span><h3>Dès 199 € TTC</h3><p>Quelques pages, parfaites sur mobile, tablette et ordinateur.</p><span class="psl-l">Voir le site vitrine <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t2" href="#webb"><span class="psl-ic" data-ic="store"></span><span class="eyebrow">Boutique en ligne</span><h3>Vendez 24 h sur 24</h3><p>Catalogue, panier et paiement en ligne sécurisé, sur devis.</p><span class="psl-l">Voir la boutique en ligne <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t3" href="#webm"><span class="psl-ic" data-ic="shield"></span><span class="eyebrow">Maintenance</span><h3>6, 12 ou 24 mois</h3><p>Mises à jour, sécurité et sauvegardes, sur la durée de votre choix.</p><span class="psl-l">Voir la maintenance <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t4" href="#demande" data-shopneed="Demander un conseil"><span class="psl-ic" data-ic="doc"></span><span class="eyebrow">Devis gratuit</span><h3>Parlez-nous de votre projet</h3><p>Le prix et les options sont annoncés avant de commencer.</p><span class="psl-l">Demander un devis <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     <div class="psl-dots" aria-hidden="true"></div>
   </div></section>
-  <div class="wrap"><nav class="websub" aria-label="Création de site internet"><a href="#web" aria-current="page">Présentation</a><a href="#webv">Site vitrine</a><a href="#webb">Boutique en ligne</a><a href="#webm">Maintenance</a></nav></div>
   <section class="sec tight"><div class="wrap">
     <div class="sec-h"><div><span class="eyebrow">Nos formules</span><h2>Choisissez le site qui vous ressemble</h2></div></div>
     <div class="pro-for">
@@ -2627,12 +2637,12 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
     <p class="lead">Présentez votre activité, vos services et vos coordonnées en quelques pages claires, qui s’affichent parfaitement sur mobile, tablette et ordinateur. Idéal pour les artisans, indépendants, associations et particuliers.</p>
     <div class="cta"><a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander mon devis gratuit</a></div>
   </div></header>
+  <div class="wrap"><nav class="websub" aria-label="Création de site internet"><a href="#web">Présentation</a><a href="#webv" aria-current="page">Site vitrine</a><a href="#webb">Boutique en ligne</a><a href="#webm">Maintenance</a></nav></div>
   <section class="psl" aria-label="Le site vitrine, en détail"><div class="wrap">
     <div class="psl-h"><h2>Le site vitrine, en détail</h2><div class="psl-nav"><button type="button" class="psl-b" data-d="-1" aria-label="Précédent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="psl-p" aria-label="Mettre en pause"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button type="button" class="psl-b" data-d="1" aria-label="Suivant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="psl-t"><a class="psl-c t1" href="#webv"><span class="psl-ic" data-ic="laptop"></span><span class="eyebrow">Présentation</span><h3>Votre activité en quelques pages</h3><p>Accueil, services, présentation et contact.</p><span class="psl-l">Voir l’offre <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t3" href="#web"><span class="psl-ic" data-ic="mobile"></span><span class="eyebrow">Mobile</span><h3>Parfait sur téléphone</h3><p>Lisible sur mobile, tablette et ordinateur.</p><span class="psl-l">Toutes les options <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t2" href="#webb"><span class="psl-ic" data-ic="store"></span><span class="eyebrow">Évolution</span><h3>Ajoutez une boutique plus tard</h3><p>Paiement en ligne et boutique en option.</p><span class="psl-l">Boutique en ligne <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t4" href="#demande" data-shopneed="Demander un conseil"><span class="psl-ic" data-ic="doc"></span><span class="eyebrow">Devis</span><h3>Devis gratuit</h3><p>Le contenu exact est confirmé avant de commencer.</p><span class="psl-l">Demander un devis <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     <div class="psl-dots" aria-hidden="true"></div>
   </div></section>
-  <div class="wrap"><nav class="websub" aria-label="Création de site internet"><a href="#web">Présentation</a><a href="#webv" aria-current="page">Site vitrine</a><a href="#webb">Boutique en ligne</a><a href="#webm">Maintenance</a></nav></div>
   <section class="sec tight"><div class="wrap">
     <div class="webgrid"><article class="webcard main"><span class="eyebrow">Site vitrine · quelques pages</span><div class="webprice"><span>à partir de</span><b>199 €</b><span>TTC</span></div>
       <ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Quelques pages : accueil, services, présentation, contact</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Lisible sur téléphone, tablette et ordinateur</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Vos coordonnées, vos horaires et un bouton d’appel</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Un formulaire pour être contacté</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Mise en ligne et prise en main</li></ul><a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander mon devis gratuit</a><p class="plan-note">Prix net, TVA non applicable (art. 293 B du CGI). Les options sont chiffrées à part dans le devis gratuit.</p></article>
@@ -2656,12 +2666,12 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
     <p class="lead">Vendez vos produits ou vos services sur Internet, 24 h sur 24 : catalogue, panier, paiement en ligne et suivi des commandes. Sur devis, selon le nombre de produits et vos besoins.</p>
     <div class="cta"><a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander mon devis gratuit</a></div>
   </div></header>
+  <div class="wrap"><nav class="websub" aria-label="Création de site internet"><a href="#web">Présentation</a><a href="#webv">Site vitrine</a><a href="#webb" aria-current="page">Boutique en ligne</a><a href="#webm">Maintenance</a></nav></div>
   <section class="psl" aria-label="Vendre en ligne"><div class="wrap">
     <div class="psl-h"><h2>Vendre en ligne</h2><div class="psl-nav"><button type="button" class="psl-b" data-d="-1" aria-label="Précédent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="psl-p" aria-label="Mettre en pause"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button type="button" class="psl-b" data-d="1" aria-label="Suivant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="psl-t"><a class="psl-c t2" href="#webb"><span class="psl-ic" data-ic="store"></span><span class="eyebrow">Catalogue</span><h3>Vos produits en vitrine</h3><p>Photos, prix et descriptions, faciles à parcourir.</p><span class="psl-l">Voir l’offre <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t1" href="#webb"><span class="psl-ic" data-ic="card"></span><span class="eyebrow">Paiement</span><h3>Paiement en ligne sécurisé</h3><p>Acomptes, commandes ou réservations payés en ligne.</p><span class="psl-l">En savoir plus <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t3" href="#webm"><span class="psl-ic" data-ic="shield"></span><span class="eyebrow">Maintenance</span><h3>Une boutique toujours à jour</h3><p>Sécurité et sauvegardes sur 6, 12 ou 24 mois.</p><span class="psl-l">Voir la maintenance <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t4" href="#demande" data-shopneed="Demander un conseil"><span class="psl-ic" data-ic="doc"></span><span class="eyebrow">Devis</span><h3>Prix selon votre projet</h3><p>Devis gratuit, prix annoncé avant de commencer.</p><span class="psl-l">Demander un devis <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     <div class="psl-dots" aria-hidden="true"></div>
   </div></section>
-  <div class="wrap"><nav class="websub" aria-label="Création de site internet"><a href="#web">Présentation</a><a href="#webv">Site vitrine</a><a href="#webb" aria-current="page">Boutique en ligne</a><a href="#webm">Maintenance</a></nav></div>
   <section class="sec tight"><div class="wrap">
     <div class="webgrid"><article class="webcard main"><span class="eyebrow">Boutique en ligne · sur devis</span><h2>Votre boutique, prête à encaisser</h2>
       <ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Catalogue de produits avec photos, prix et descriptions</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Panier et commande simples, sur mobile comme sur ordinateur</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Paiement en ligne sécurisé</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>E-mails automatiques de confirmation</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Suivi des commandes et des livraisons</li></ul><a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander mon devis gratuit</a><p class="plan-note">Sur devis gratuit. Un site vitrine peut être transformé en boutique plus tard. TVA non applicable (art. 293 B du CGI).</p></article>
@@ -2682,12 +2692,12 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
     <p class="lead">Votre site reste à jour, sécurisé et sauvegardé, et vous savez à qui vous adresser en cas de besoin. Choisissez la durée qui vous convient : 6, 12 ou 24 mois.</p>
     <div class="cta"><a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander mon devis gratuit</a></div>
   </div></header>
+  <div class="wrap"><nav class="websub" aria-label="Création de site internet"><a href="#web">Présentation</a><a href="#webv">Site vitrine</a><a href="#webb">Boutique en ligne</a><a href="#webm" aria-current="page">Maintenance</a></nav></div>
   <section class="psl" aria-label="Un site entretenu"><div class="wrap">
     <div class="psl-h"><h2>Un site entretenu</h2><div class="psl-nav"><button type="button" class="psl-b" data-d="-1" aria-label="Précédent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="psl-p" aria-label="Mettre en pause"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button type="button" class="psl-b" data-d="1" aria-label="Suivant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="psl-t"><a class="psl-c t1" href="#webm"><span class="psl-ic" data-ic="shield"></span><span class="eyebrow">Sécurité</span><h3>Mises à jour et sécurité</h3><p>Votre site reste protégé et à jour.</p><span class="psl-l">Voir l’offre <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t3" href="#webm"><span class="psl-ic" data-ic="cloud"></span><span class="eyebrow">Sauvegardes</span><h3>Sauvegardes régulières</h3><p>Rien ne se perd en cas de problème.</p><span class="psl-l">En savoir plus <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t2" href="#webm"><span class="psl-ic" data-ic="doc"></span><span class="eyebrow">Contenu</span><h3>Modifications de contenu</h3><p>Textes, photos et horaires mis à jour pour vous.</p><span class="psl-l">En savoir plus <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="psl-c t4" href="#webv"><span class="psl-ic" data-ic="laptop"></span><span class="eyebrow">Pas encore de site ?</span><h3>Site vitrine dès 199 € TTC</h3><p>Quelques pages, mobile et ordinateur.</p><span class="psl-l">Voir le site vitrine <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     <div class="psl-dots" aria-hidden="true"></div>
   </div></section>
-  <div class="wrap"><nav class="websub" aria-label="Création de site internet"><a href="#web">Présentation</a><a href="#webv">Site vitrine</a><a href="#webb">Boutique en ligne</a><a href="#webm" aria-current="page">Maintenance</a></nav></div>
   <section class="sec tight"><div class="wrap">
     <div class="sec-h"><div><span class="eyebrow">Durée au choix</span><h2>6, 12 ou 24 mois</h2></div></div>
     <div class="trio-w"><div class="webcard"><span class="eyebrow">6 mois</span><h3>Maintenance 6 mois</h3><p>Tout est inclus, sur la durée choisie.</p><b class="mprice">Sur devis</b></div><div class="webcard"><span class="eyebrow">12 mois</span><h3>Maintenance 12 mois</h3><p>Tout est inclus, sur la durée choisie.</p><b class="mprice">Sur devis</b></div><div class="webcard"><span class="eyebrow">24 mois</span><h3>Maintenance 24 mois</h3><p>Tout est inclus, sur la durée choisie.</p><b class="mprice">Sur devis</b></div></div>

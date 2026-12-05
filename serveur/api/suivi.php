@@ -14,7 +14,7 @@ if (isset($_GET['stop']) || isset($_POST['stop'])) {
       . '<title>' . htmlspecialchars($titre) . ' · Gouyerian Tech</title><style>body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f7fc;color:#0b1426}'
       . 'main{max-width:520px;margin:12vh auto;padding:28px 24px;background:#fff;border:1px solid #d9e1ec;border-radius:16px}h1{font-size:1.4rem;margin:0 0 12px}'
       . 'button,a.b{display:inline-block;margin-top:16px;padding:12px 20px;border:0;border-radius:999px;background:#2563eb;color:#fff;font:600 1rem system-ui;text-decoration:none;cursor:pointer}'
-      . '@media (prefers-color-scheme:dark){body{background:#0b0c0e;color:#eff1f3}main{background:#131518;border-color:#2a2e34}button,a.b{background:#60a5fa;color:#06101f}}</style></head><body><main>'
+      . '@media (prefers-color-scheme:dark){body{background:#080b12;color:#eef2f8}main{background:#0f141d;border-color:#232b38}button,a.b{background:#60a5fa;color:#06101f}}</style></head><body><main>'
       . '<h1>' . htmlspecialchars($titre) . '</h1>' . $html . '</main></body></html>';
     exit;
   };
