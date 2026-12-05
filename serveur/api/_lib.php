@@ -417,7 +417,9 @@ function sumup(string $methode, string $chemin, ?array $corps = null): array {
     'content' => $corps !== null ? json_encode($corps, JSON_UNESCAPED_UNICODE) : '']]);
   $rep = @file_get_contents($url, false, $ctx);
   $code = 0;
-  foreach ($http_response_header ?? [] as $hd) if (preg_match('#^HTTP/\S+\s+(\d+)#', $hd, $m)) $code = (int)$m[1];
+  /* PHP 8.4+ : http_get_last_response_headers() remplace $http_response_header (déprécié en PHP 8.5) */
+  $entetes = function_exists('http_get_last_response_headers') ? (http_get_last_response_headers() ?? []) : ($http_response_header ?? []);
+  foreach ($entetes as $hd) if (preg_match('#^HTTP/\S+\s+(\d+)#', $hd, $m)) $code = (int)$m[1];
   $j = json_decode((string)$rep, true);
   return [$code, is_array($j) ? $j : []];
 }
