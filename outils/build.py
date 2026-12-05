@@ -385,6 +385,18 @@ add("/creation-site-internet/", "web", VIEW["web"], "Création de site internet 
     [HOME, ("Création de site internet", "/creation-site-internet/")],
     ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Création de site internet", "serviceType": "Création de site internet", "url": SITE + "/creation-site-internet/", "inLanguage": "fr-FR", "provider": {"@id": ORG_ID}, "areaServed": "Nouvelle-Aquitaine",
          "offers": {"@type": "Offer", "price": "199", "priceCurrency": "EUR", "description": "Site vitrine de quelques pages, options sur devis"}}], prio="0.7")
+add("/creation-site-internet/site-vitrine/", "webv", VIEW["webv"], "Site vitrine dès 199 € TTC · Gouyerian Tech",
+    "Site vitrine de quelques pages dès 199 € TTC près de Cognac : lisible sur mobile, tablette et ordinateur. Options sur devis.",
+    [HOME, ("Création de site internet", "/creation-site-internet/"), ("Site vitrine", "/creation-site-internet/site-vitrine/")],
+    ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Création de site vitrine", "serviceType": "Création de site vitrine", "url": SITE + "/creation-site-internet/site-vitrine/", "inLanguage": "fr-FR", "provider": {"@id": ORG_ID}, "areaServed": "Nouvelle-Aquitaine", "offers": {"@type": "Offer", "price": "199", "priceCurrency": "EUR", "description": "Site vitrine de quelques pages, options sur devis"}}], prio="0.6")
+add("/creation-site-internet/boutique-en-ligne/", "webb", VIEW["webb"], "Boutique en ligne et paiement en ligne · Gouyerian Tech",
+    "Création de boutique en ligne avec paiement en ligne sécurisé, panier et suivi des commandes, sur devis, près de Cognac.",
+    [HOME, ("Création de site internet", "/creation-site-internet/"), ("Boutique en ligne", "/creation-site-internet/boutique-en-ligne/")],
+    ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Création de boutique en ligne", "serviceType": "Création de boutique en ligne", "url": SITE + "/creation-site-internet/boutique-en-ligne/", "inLanguage": "fr-FR", "provider": {"@id": ORG_ID}, "areaServed": "Nouvelle-Aquitaine"}], prio="0.6")
+add("/creation-site-internet/maintenance/", "webm", VIEW["webm"], "Maintenance de site internet 6, 12 ou 24 mois · Gouyerian Tech",
+    "Maintenance de site internet sur 6, 12 ou 24 mois : mises à jour, sécurité, sauvegardes et modifications de contenu, sur devis.",
+    [HOME, ("Création de site internet", "/creation-site-internet/"), ("Maintenance", "/creation-site-internet/maintenance/")],
+    ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Maintenance de site internet", "serviceType": "Maintenance de site internet", "url": SITE + "/creation-site-internet/maintenance/", "inLanguage": "fr-FR", "provider": {"@id": ORG_ID}, "areaServed": "Nouvelle-Aquitaine"}], prio="0.6")
 add("/cgv/", "cgv", VIEW["cgv"], "Conditions générales de vente · Gouyerian Tech",
     "Conditions générales de vente de Gouyerian Tech (EI, TVA non applicable) : devis, prix, commandes, livraison, paiement, garanties, rétractation et médiation.",
     [HOME, ("Conditions générales de vente", "/cgv/")], prio="0.3")
