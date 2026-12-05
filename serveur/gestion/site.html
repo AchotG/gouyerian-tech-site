@@ -522,5 +522,13 @@ $("hall").onclick=async()=>{if(!HALL){HALL=1;$("hall").textContent="Confirmer : 
 let n=0,t;const on=()=>{n++;clearTimeout(t);t=setTimeout(()=>{if(n>0)document.documentElement.classList.add("busy")},120)},off=()=>{n=Math.max(0,n-1);if(!n){clearTimeout(t);document.documentElement.classList.remove("busy")}};
 const f=window.fetch;if(f)window.fetch=function(){on();return f.apply(this,arguments).then(r=>{off();return r},e=>{off();throw e})};})();
 </script>
+<script>/* iPhone : un appui avalé par Safari est rattrapé (hors formulaires) */
+(function(){if(!matchMedia("(hover:none)").matches)return;let T0=null,CLK=0;
+document.addEventListener("click",()=>{CLK=Date.now()},true);
+addEventListener("touchstart",e=>{if(e.touches.length!==1){T0=null;return}const a=e.target.closest&&e.target.closest("a[href],button,summary,[role=button]");T0=a?{a,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),sy:scrollY}:null},{passive:true,capture:true});
+addEventListener("touchmove",e=>{if(T0){const q=e.touches[0];if(Math.abs(q.clientX-T0.x)>10||Math.abs(q.clientY-T0.y)>10)T0=null}},{passive:true,capture:true});
+addEventListener("touchend",()=>{const t=T0;T0=null;if(!t||Date.now()-t.t>800||Math.abs(scrollY-t.sy)>4)return;const a=t.a;
+  if(a.closest("form,label")||a.disabled||a.target==="_blank"||a.hasAttribute("download"))return;const t1=Date.now();
+  setTimeout(()=>{if(CLK>=t1-50||!a.isConnected)return;a.click()},350)},{passive:true,capture:true})})();</script>
 </body>
 </html>
