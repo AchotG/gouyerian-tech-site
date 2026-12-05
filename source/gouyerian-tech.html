@@ -1893,7 +1893,7 @@ html.busy #gt-busy{opacity:1}html.busy,html.busy *{cursor:progress}
 .phead .backb{display:flex;width:max-content}
 /* défilement : apparition nette et rapide */
 .js-rv .rvl{transition:opacity .55s ease,transform .6s cubic-bezier(.2,.75,.25,1),filter .55s ease;transition-delay:var(--rd,0s)}
-@media (hover:none){.js-rv .rvl{transform:translateY(14px)}}
+@media (hover:none){.js-rv .rvl{transform:translateY(30px) scale(.98)}}
 </style>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -5175,7 +5175,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-back]");if
 route();fixLinks();gtAds();
 /* Contenu du site : relu sur le serveur ; s'il a changé depuis cette version, la page se recharge une fois (si le visiteur n'a encore rien fait) */
 window.GT_DATA={SV,SHOP,PRIX,TEL,GRID,ARTS,NEWS,CATS,BCATS,NTH,DEVS,IC:Object.keys(IC),IMGV:window.GT_IMGV||{},GTS};
-(()=>{if(GT_EDIT||window.GT_PRERENDER||!/^https?:$/.test(location.protocol))return;let act=false;["pointerdown","keydown","scroll"].forEach(e=>addEventListener(e,()=>{act=true},{once:true,passive:true}));
+(()=>{if(GT_EDIT||window.GT_PRERENDER||navigator.webdriver||!/^https?:$/.test(location.protocol))return;let act=false;["pointerdown","keydown","scroll"].forEach(e=>addEventListener(e,()=>{act=true},{once:true,passive:true}));
   fetch("/api/site.php?c=1",{cache:"no-cache"}).then(r=>r.ok&&/json/.test(r.headers.get("content-type")||"")?r.json():null).then(j=>{if(!j||typeof j.t!=="number")return;
     let ok=false;try{localStorage.setItem("gt-site",JSON.stringify(j));ok=true}catch(e){}
     if(ok&&j.t!==(+GTS.t||0)&&!act&&performance.now()<5000){try{if(sessionStorage.getItem("gt-site-r")==String(j.t))return;sessionStorage.setItem("gt-site-r",String(j.t))}catch(e){return}location.reload()}}).catch(()=>{})})();
@@ -5695,7 +5695,6 @@ document.querySelectorAll(".crumb").forEach(c=>{if(c.closest("#v-home")||c.previ
     if(d<2&&kids.length>=2&&!el.matches(WHOLE)){const ds=getComputedStyle(el).display;if(/grid|flex/.test(ds)){kids.forEach(x=>add(x,d+1));return}}
     if(!el.getClientRects().length)return;
     const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;
-    const r=el.getBoundingClientRect();if(r.top<innerHeight*0.94&&r.bottom>0&&!scan.done){return}
     el.classList.add("rvl");el.style.setProperty("--rd",Math.min(sib,3)*0.05+"s");io.observe(el)};
   const scan=()=>document.querySelectorAll(".view:not([hidden]) .sec .wrap,.view:not([hidden]) .psl .wrap,.view:not([hidden]) .band .wrap,footer .wrap,.ft .wrap").forEach(w=>[...w.children].forEach(x=>add(x,0)));
   scan();scan.done=1;let st;new MutationObserver(()=>{clearTimeout(st);st=setTimeout(scan,120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
