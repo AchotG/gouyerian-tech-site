@@ -1888,6 +1888,9 @@ a,button,[role=button],summary,label,select{touch-action:manipulation;-webkit-ta
 #gt-busy{position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(90deg,transparent,#2563eb,#22d3ee,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:gtb 1s linear infinite}
 html.busy #gt-busy{opacity:1}html.busy,html.busy *{cursor:progress}
 @keyframes gtb{from{background-position:-50% 0}to{background-position:150% 0}}
+.backb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px 0 12px;margin:0 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:600 .9rem var(--f-body);text-decoration:none;cursor:pointer;transition:border-color .2s,color .2s}
+.backb .i{width:18px;height:18px}.backb:hover{border-color:var(--acc);color:var(--acc)}
+.phead .backb{display:flex;width:max-content}
 </style>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -3393,6 +3396,7 @@ const IC={
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 track:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4M9 17h6"/>',
 handset:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+back:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
 pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -3666,7 +3670,8 @@ const svCards=L=>`<div class="tk-list">${L.map(s=>tk(s,reqA(s.fx?"Prendre rendez
 function svBc(){const D=DEVS[cat],it=[`<button type="button" data-go="0">${esc(cat)}</button>`];
   if(brand)it.push(model?`<button type="button" data-go="1">${esc(brand==="Autre marque"?"Autre marque":bShort(brand))}</button>`:`<span aria-current="page">${esc(brand==="Autre marque"?"Autre marque":bShort(brand))}</span>`);
   if(model)it.push(`<span aria-current="page">${esc(model==="*"?"Autre modèle":model)}</span>`);
-  return `<nav class="bc" aria-label="Étapes">${it.join(`<span class="bc-s" aria-hidden="true">›</span>`)}</nav>`}
+  const bk=brand?`<button type="button" class="backb" data-go="${model?1:0}">${svg("back")}Retour</button>`:"";
+  return bk+`<nav class="bc" aria-label="Étapes">${it.join(`<span class="bc-s" aria-hidden="true">›</span>`)}</nav>`}
 function gTab(){const G=GRID[cat];if(!G)return"";const B=Object.keys(G.b).filter(b=>G.b[b].some(r=>r[1]||r[2]));if(!B.length)return"";
   return `<details class="tel-t"><summary>${svg("card")}Tous les prix par modèle (${B.map(b=>esc(bShort(b))).join(", ")})</summary>${B.map(b=>`<div class="tbl"><table><caption>${esc(b)}</caption><thead><tr><th>Modèle</th>${G.cols.map(c=>`<th>${esc(cShort(c))}</th>`).join("")}</tr></thead><tbody>${G.b[b].filter(r=>r[1]||r[2]).map(r=>`<tr><td>${esc(r[0])}</td><td>${gEur(r[1])}</td><td>${gEur(r[2])}</td></tr>`).join("")}</tbody></table></div>`).join("")}<p>Prix pose comprise · TVA non applicable, art. 293 B du CGI. Modèle absent de la liste : sur devis gratuit.</p></details>`}
 function drawSv(){
@@ -5652,6 +5657,13 @@ document.querySelectorAll(".psl").forEach(sl=>{
   if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;arm()}).observe(sl);
   mark(0);
 });
+/* bouton Retour sur toutes les pages avec fil d’Ariane */
+document.querySelectorAll(".crumb").forEach(c=>{if(c.closest("#v-home")||c.previousElementSibling&&c.previousElementSibling.classList.contains("backb"))return;
+  const L=[...c.querySelectorAll("a")],par=L[L.length-1];if(!par)return;
+  const b=document.createElement("a");b.className="backb";b.href=par.getAttribute("href");b.innerHTML=svg("back")+"Retour";
+  b.addEventListener("click",e=>{let same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(x){}
+    if(PG&&same&&history.length>1){e.preventDefault();history.back()}else if(!PG){e.preventDefault();par.click()}else b.href=par.href});
+  c.parentNode.insertBefore(b,c)});
 /* v-ultra : apparitions au défilement et halo qui suit la souris */
 (function(){
   const SEL=".card,.pill2,.webl,.webcard,.pro-for>div,.prest,.webban";
