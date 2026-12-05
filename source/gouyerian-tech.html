@@ -1790,6 +1790,17 @@ html.gt-old .old-bar a{color:#1a4fd6;font-weight:600}
 html.gt-old .old-nav{display:block!important;padding:8px 16px;border-bottom:1px solid #ddd}
 html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:600;color:#1a4fd6}
 
+/* Création de site internet */
+.webgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);align-items:start}
+.webcard{display:grid;gap:14px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);min-width:0}
+.webcard.main{border-top:3px solid var(--acc);box-shadow:var(--shadow)}
+.webprice{display:flex;align-items:baseline;gap:8px}.webprice b{font:800 clamp(3rem,8vw,4.6rem)/1 var(--f-disp);color:var(--acc);letter-spacing:-.02em}.webprice span{font:600 1.1rem var(--f-body);color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ticks li{display:flex;gap:10px;align-items:flex-start}.ticks .i{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--ok);fill:none;stroke-width:2}
+.webban{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:clamp(22px,3.5vw,38px);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--r);background:var(--surface);color:var(--fg);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.webban:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--acc)}
+.webban-t{display:grid;gap:8px;min-width:0;flex:1 1 320px}.webban h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+.webban-r{display:grid;gap:8px;justify-items:end}.webban-r b{font:800 clamp(2.4rem,6vw,3.6rem)/1 var(--f-disp);color:var(--acc)}
+@media (max-width:820px){.webgrid{grid-template-columns:minmax(0,1fr)}.webban-r{justify-items:start}}
 </style>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -1855,6 +1866,7 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
           <a class="mi" href="#pro-virus"><span class="mi-ic" data-ic="shield"></span><span><b>Prévention et nettoyage des virus</b><small>Postes protégés, à jour et nettoyés</small></span></a>
           <a class="mi" href="#pro-reseau"><span class="mi-ic" data-ic="wifi"></span><span><b>Wi-Fi et réseau entre bâtiments</b><small>Répéteurs, bornes, câblage Ethernet</small></span></a>
           <a class="mi" href="#pro-depannage"><span class="mi-ic" data-ic="tool"></span><span><b>Problèmes informatiques courants</b><small>PC lent, imprimante, messagerie, Internet</small></span></a>
+          <a class="mi" href="#web"><span class="mi-ic" data-ic="net"></span><span><b>Création de site internet</b><small>Site vitrine dès 199 € TTC, options sur devis</small></span></a>
           <div class="dd-foot"><a class="btn sm" href="#pro-devis">Devis pro gratuit</a><a class="lnk" href="#pro">Toute l’offre pro <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
       </li>
@@ -2043,6 +2055,10 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
       <a class="pill2 shop" href="#boutique" data-bcat="Tout"><span class="eyebrow">Vente</span><h2>Vente d’appareils et d’accessoires</h2><p>Appareils neufs et reconditionnés, chargeurs, câbles, coques, protections d’écran, batteries externes et équipements. Rachat de votre appareil.</p><span class="lnk">Voir la boutique <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="pill2 pro" href="#pro"><span class="eyebrow">Professionnels</span><h2>Informatique des entreprises</h2><p>Prévention et nettoyage des virus, Wi-Fi et réseau entre bâtiments ou bureaux, dépannage des problèmes courants. Devis gratuit.</p><span class="lnk">Offre professionnels <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
+  </div></section>
+
+  <section class="sec tight" style="padding-bottom:0"><div class="wrap">
+    <a class="webban" href="#web"><span class="webban-t"><span class="eyebrow">Création de site internet</span><h2>Site vitrine dès 199 € TTC</h2><p>Quelques pages, pour les particuliers et les professionnels. Paiement en ligne, boutique, maintenance 6, 12 ou 24 mois et plus : en option, sur devis.</p></span><span class="webban-r"><b>199 €</b><span class="lnk">Découvrir l’offre <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -2426,6 +2442,61 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
 </div>
 
 <!-- ACTUALITÉS ET INFOS PRATIQUES -->
+<div class="view" id="v-web" hidden>
+  <header class="phead"><div class="wrap">
+    <span class="crumb"><a href="#home">Accueil</a> / Création de site internet</span>
+    <h1>Site vitrine de quelques pages, à partir de 199 € TTC</h1>
+    <p class="lead">Particuliers, artisans, commerces, associations : un site clair, rapide et facile à lire sur téléphone, créé près de chez vous par l’atelier Gouyerian Tech. Un site vitrine de quelques pages à prix annoncé d’avance, puis des options à la carte, sur devis, selon vos besoins.</p>
+    <div class="cta"><a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander mon devis gratuit</a><button type="button" class="btn ghost" data-scroll="web-opts">Voir les options</button></div>
+  </div></header>
+  <section class="sec tight"><div class="wrap">
+    <div class="webgrid">
+      <article class="webcard main"><span class="eyebrow">Site vitrine · quelques pages</span><div class="webprice"><span>à partir de</span><b>199 €</b><span>TTC</span></div><p>Un site vitrine de quelques pages pour exister sur Internet et être trouvé par vos clients.</p>
+        <ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Un site vitrine de quelques pages, sur mesure, lisible sur téléphone, tablette et ordinateur</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Votre présentation, vos services, vos photos et vos horaires</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Vos coordonnées, un bouton d’appel et un formulaire de contact</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Mise en ligne et accompagnement pour la prise en main</li></ul>
+        <a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander un devis gratuit</a>
+        <p class="plan-note">Prix net, TVA non applicable (art. 293 B du CGI). Le nombre de pages et le contenu exact sont confirmés dans le devis gratuit, avant tout engagement.</p></article>
+      <article class="webcard"><span class="eyebrow">Pourquoi nous</span><h2>Un site, et quelqu’un qui répond</h2>
+        <div class="pro-svc why"><div><span data-ic="check"></span><span><b>Prix annoncé d’avance</b><span>Pas de mauvaise surprise : tout est écrit dans le devis.</span></span></div><div><span data-ic="users"></span><span><b>Un seul interlocuteur</b><span>Vous parlez à la personne qui crée et entretient votre site.</span></span></div><div><span data-ic="map"></span><span><b>Près de chez vous</b><span>Saint-Fort-sur-le-Né, près de Cognac, rendez-vous à l’atelier ou chez vous.</span></span></div><div><span data-ic="tool"></span><span><b>Une base solide</b><span>Le même savoir-faire que le site que vous consultez en ce moment.</span></span></div></div></article>
+    </div>
+  </div></section>
+  <section class="sec tight" id="web-opts"><div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">En option, sur devis</span><h2>Allez plus loin, selon votre projet</h2><p>Le site vitrine suffit à beaucoup de projets. Tout le reste est en option, chiffré à part dans votre devis : voici ce que nous pouvons réaliser pour vous.</p></div></div>
+    <div class="pro-for">
+      <div><span data-ic="card"></span><h3>Paiement en ligne</h3><p>Acomptes, commandes ou réservations payés directement depuis votre site.</p></div>
+      <div><span data-ic="store"></span><h3>Boutique en ligne</h3><p>Catalogue de produits, panier, commandes et suivi des livraisons.</p></div>
+      <div><span data-ic="shield"></span><h3>Maintenance 6, 12 ou 24 mois</h3><p>Mises à jour, sécurité, sauvegardes et modifications de contenu, sur la durée de votre choix.</p></div>
+      <div><span data-ic="users"></span><h3>Espace client et base de données</h3><p>Comptes clients, historique, suivi de dossiers ou de commandes, données enregistrées en sécurité.</p></div>
+      <div><span data-ic="cal"></span><h3>Prise de rendez-vous et formulaires</h3><p>Demandes de devis, réservations et formulaires qui arrivent directement chez vous, avec e-mails automatiques.</p></div>
+      <div><span data-ic="doc"></span><h3>Devis, factures et PDF</h3><p>Documents générés automatiquement et envoyés par e-mail à vos clients.</p></div>
+      <div><span data-ic="locate"></span><h3>Visible sur Google</h3><p>Référencement local, fiche de page soignée et pages dédiées à vos services et à vos villes.</p></div>
+      <div><span data-ic="net"></span><h3>Nom de domaine et e-mail pro</h3><p>Une adresse à votre nom, comme contact@votre-entreprise.fr, et l’hébergement du site.</p></div>
+      <div><span data-ic="mobile"></span><h3>Application installable</h3><p>Votre site installable sur le téléphone comme une application, avec notifications possibles.</p></div>
+      <div><span data-ic="chat"></span><h3>Assistant et actualités</h3><p>Assistant de réponse aux questions fréquentes, actualités ou blog mis à jour automatiquement.</p></div>
+      <div><span data-ic="bolt"></span><h3>Design et animations avancés</h3><p>Une identité visuelle sur mesure, des animations fluides et un thème clair ou sombre.</p></div>
+      <div><span data-ic="tool"></span><h3>Sur mesure</h3><p>Une fonction qui n’existe pas encore ? Décrivez-la, nous la chiffrons.</p></div>
+    </div>
+  </div></section>
+  <section class="sec tight"><div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">Pour qui</span><h2>Pour les particuliers comme pour les pros</h2></div></div>
+    <div class="pro-for"><div><span data-ic="users"></span><h3>Particuliers</h3><p>Un site pour votre activité, votre association, un projet ou vos réalisations.</p></div><div><span data-ic="tool"></span><h3>Artisans et indépendants</h3><p>Présentez votre savoir-faire et soyez joignable en un clic.</p></div><div><span data-ic="store"></span><h3>Commerces et entreprises</h3><p>Une vitrine soignée, avec paiement en ligne ou boutique si besoin.</p></div></div>
+    <ol class="steps" style="margin-top:clamp(28px,4vw,44px)">
+      <li><span class="n">Étape 1</span><h3>Vous décrivez votre projet</h3><p>Par téléphone ou avec le formulaire : votre activité, ce que vous voulez montrer.</p></li>
+      <li><span class="n">Étape 2</span><h3>Un devis clair et gratuit</h3><p>Le prix et les options retenues sont annoncés avant de commencer.</p></li>
+      <li><span class="n">Étape 3</span><h3>Création et mise en ligne</h3><p>Vous validez le site, puis il est mis en ligne et vous savez comment le faire vivre.</p></li>
+    </ol>
+  </div></section>
+  <section class="sec tight"><div class="wrap">
+    <div class="sec-h"><div><span class="eyebrow">Questions fréquentes</span><h2>Avant de vous lancer</h2></div></div>
+    <div class="faq">
+      <details><summary>Que comprend le prix de 199 € TTC ?</summary><p>Un site vitrine de quelques pages : création sur mesure, lisible sur tous les écrans, avec votre présentation, vos coordonnées et un moyen de vous contacter. Le devis gratuit précise le nombre de pages et le contenu exact avant tout engagement.</p></details>
+      <details><summary>Le paiement en ligne est-il compris ?</summary><p>Non, c’est une option sur devis, comme la boutique en ligne. Dites-nous ce que vous voulez encaisser (acomptes, commandes, réservations) et nous chiffrons la solution adaptée.</p></details>
+      <details><summary>Comment fonctionne la maintenance ?</summary><p>Elle se choisit sur 6, 12 ou 24 mois : mises à jour, sécurité, sauvegardes et petites modifications. Elle est facultative et chiffrée dans le devis.</p></details>
+      <details><summary>Puis-je ajouter des options plus tard ?</summary><p>Oui. Le site vitrine peut évoluer : pages, paiement en ligne, maintenance ou référencement peuvent s’ajouter quand vous en avez besoin.</p></details>
+    </div>
+    <div class="cta" style="margin-top:clamp(24px,4vw,36px)"><a class="btn" href="#demande" data-shopneed="Demander un conseil">Demander mon devis gratuit</a><a class="btn ghost" href="tel:+33605794894">Appeler le 06 05 79 48 94</a></div>
+  </div></section>
+</div>
+
 <div class="view" id="v-conseils" hidden>
   <header class="phead"><div class="wrap">
     <span class="crumb"><a href="#home">Accueil</a> / Infos pratiques</span>
@@ -2652,7 +2723,7 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="#home"><img src="assets/logo.png" alt=""><span class="word">GOUYERIAN<b>TECH</b></span></a><p>Réparation de téléphones, tablettes, ordinateurs et consoles, vente d’appareils et d’accessoires, à Saint-Fort-sur-le-Né, près de Cognac.</p></div>
-    <div><h2 class="fh">Réparation</h2><ul><li><a href="#services" data-cat="Téléphones">Téléphones</a></li><li><a href="#services" data-cat="Tablettes">Tablettes</a></li><li><a href="#services" data-cat="Ordinateurs">Ordinateurs</a></li><li><a href="#services" data-cat="Consoles">Consoles de jeux</a></li><li><a href="#services" data-cat="Assistance">Assistance à domicile</a></li><li><a href="#pro">Professionnels</a></li></ul></div>
+    <div><h2 class="fh">Réparation</h2><ul><li><a href="#services" data-cat="Téléphones">Téléphones</a></li><li><a href="#services" data-cat="Tablettes">Tablettes</a></li><li><a href="#services" data-cat="Ordinateurs">Ordinateurs</a></li><li><a href="#services" data-cat="Consoles">Consoles de jeux</a></li><li><a href="#services" data-cat="Assistance">Assistance à domicile</a></li><li><a href="#pro">Professionnels</a></li><li><a href="#web">Création de site internet</a></li></ul></div>
     <div><h2 class="fh">Boutique</h2><ul><li><a href="#boutique" data-bcat="Appareils">Appareils neufs et reconditionnés</a></li><li><a href="#boutique" data-bcat="Chargeurs et câbles">Chargeurs et adaptateurs</a></li><li><a href="#boutique" data-bcat="Télévision">Télévision</a></li><li><a href="#boutique" data-bcat="Stockage">Stockage</a></li><li><a href="#boutique" data-bcat="Protection">Coques et protections</a></li><li><a href="#boutique" data-bcat="Équipements">Équipements</a></li><li><a href="#demande" data-shopneed="Vendre mon appareil">Rachat de votre appareil</a></li></ul></div>
     <div><h2 class="fh">Informations</h2><ul><li><a href="#demande">Rendez-vous</a></li><li><a href="#suivi">Suivre ma réparation</a></li><li><a href="#zone">Zone d’intervention</a></li><li><a href="#actus">Actualités tech</a></li><li><a href="#conseils">Infos pratiques</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#avis">Avis clients</a></li><li><a href="#apropos">À propos</a></li><li><a href="#cgv">Conditions générales de vente</a></li></ul></div>
     <div><h2 class="fh">Contact</h2><ul><li class="mono"><a href="tel:+33605794894">06 05 79 48 94</a></li><li>contact@gouyerian-tech.fr</li><li>1 route de Segonzac<br>16130 Saint-Fort-sur-le-Né</li><li style="color:var(--muted)">Lun–sam 9h–20h · dim 9h–13h</li><li><button class="fb-btn inst-btn" type="button" data-install hidden data-ic="download">Installer l’application</button></li></ul></div>
@@ -2749,7 +2820,7 @@ function gtAds(){if(!window.GT_PAGE)return;document.querySelectorAll(".gt-ad:emp
   b.innerHTML=`<span class="gt-ad-l">Publicité</span><ins class="adsbygoogle" style="display:block" data-ad-client="${GT_ADS.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
   try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}
 const PG=window.GT_PAGE||null,ASSETS=PG?"/assets/":"assets/",QP=new URLSearchParams(location.search);
-const ROUTES={home:"/",services:"/services/",boutique:"/boutique/",demande:"/rendez-vous/",zone:"/zone-intervention/",secteurs:"/communes/",contact:"/contact/",legal:"/mentions-legales/",suivi:"/suivi/",paiement:"/paiement/",compte:"/mon-espace/",faq:"/faq/",pro:"/professionnels/",conseils:"/infos-pratiques/",actus:"/actualites/",cgv:"/cgv/",apropos:"/a-propos/",avis:"/#avis-sec",atelier:"/contact/#atelier-sec","pro-virus":"/professionnels/#pro-virus","pro-reseau":"/professionnels/#pro-reseau","pro-depannage":"/professionnels/#pro-depannage","pro-devis":"/professionnels/#pro-devis"};
+const ROUTES={home:"/",services:"/services/",boutique:"/boutique/",demande:"/rendez-vous/",zone:"/zone-intervention/",secteurs:"/communes/",contact:"/contact/",legal:"/mentions-legales/",suivi:"/suivi/",paiement:"/paiement/",compte:"/mon-espace/",faq:"/faq/",pro:"/professionnels/",conseils:"/infos-pratiques/",actus:"/actualites/",cgv:"/cgv/",apropos:"/a-propos/",web:"/creation-site-internet/",avis:"/#avis-sec",atelier:"/contact/#atelier-sec","pro-virus":"/professionnels/#pro-virus","pro-reseau":"/professionnels/#pro-reseau","pro-depannage":"/professionnels/#pro-depannage","pro-devis":"/professionnels/#pro-devis"};
 const link=h=>{if(!PG)return h;const k=h.replace(/^#/,"");if(k.startsWith("actu-"))return "/actualites/"+k.slice(5)+"/";return ROUTES[k]||(ART_SLUGS.includes(k)?"/infos-pratiques/"+k+"/":"/communes/"+k+"/")};
 function fixLinks(){if(!PG)return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute("href");if(h.length<2||h==="#main"||h.startsWith("#acc-"))return;let u=link(h);if(a.dataset.cat&&a.dataset.cat!=="Tous"&&h==="#services")u="/services/"+norm(a.dataset.cat)+"/";if(a.dataset.bcat&&a.dataset.bcat!=="Tout")u+="?b="+norm(a.dataset.bcat);if(a.dataset.shopneed)u+="?besoin="+encodeURIComponent(a.dataset.shopneed);if(a.dataset.commune)u+="?commune="+encodeURIComponent(a.dataset.commune);a.setAttribute("href",u)})}
 /* Infos pratiques (articles). Pour ajouter un article : copier un bloc, changer « s » (adresse), le titre et le texte. */
@@ -3324,7 +3395,7 @@ const gSlug=x=>norm(String(x)).replace(/ /g,"-");
 /* nom court d’une colonne de prix */
 const cShort=c=>({"Remplacement d’écran":"Écran","Remplacement de batterie":"Batterie","Écran ou vitre tactile":"Écran","Écran d’ordinateur portable":"Écran","Batterie et alimentation":"Batterie","Port HDMI":"HDMI","Connecteur de charge":"Charge"})[c]||c;
 const phEx=D=>{const e=PHX[cat+"|"+brand]||PHB[brand];return e?"Ex. : "+e:D.ph};
-const CATS=["Tous","Téléphones","Tablettes","Ordinateurs","Consoles","Assistance"],CATL={Assistance:"Assistance et professionnels"},CATI={Assistance:"headset"},LISTC=["Assistance"];
+const CATS=["Tous","Téléphones","Tablettes","Ordinateurs","Consoles","Assistance"],CATL={Assistance:"Assistance et professionnels"},CATI={Assistance:"headset",Ordinateurs:"laptop"},LISTC=["Assistance","Ordinateurs"];
 let cat="Tous",brand="",model="";
 const tk=(s,a)=>`<div class="tk${a?" act":""}"><div class="tk-i"><div class="tk-n">${s.n}</div><p class="tk-d">${s.d}</p></div><span class="tk-t${s.t?"":" empty"}">${s.t?svg("clock")+s.t:"—"}</span><span class="tk-p">${s.p}</span>${a?`<span class="tk-a">${a}</span>`:""}</div>`;
 /* Lien vers la demande de rappel, pré-rempli avec l’appareil, la marque, le modèle et la réparation */
@@ -4651,7 +4722,7 @@ if($("prof"))$("prof").addEventListener("submit",async e=>{e.preventDefault();co
   finally{b.disabled=false;b.innerHTML=t0}});
 
 /* Routes */
-const VIEWS=["home","services","boutique","demande","zone","contact","legal","suivi","paiement","compte","secteurs","commune","faq","pro","conseils","article","actus","cgv","apropos","actu"],ALIAS={avis:["home","avis-sec"],atelier:["contact","atelier-sec"],"pro-virus":["pro","pro-virus"],"pro-reseau":["pro","pro-reseau"],"pro-depannage":["pro","pro-depannage"],"pro-devis":["pro","pro-devis"]};
+const VIEWS=["home","services","boutique","demande","zone","contact","legal","suivi","paiement","compte","secteurs","commune","faq","pro","conseils","article","actus","cgv","apropos","web","actu"],ALIAS={avis:["home","avis-sec"],atelier:["contact","atelier-sec"],"pro-virus":["pro","pro-virus"],"pro-reseau":["pro","pro-reseau"],"pro-depannage":["pro","pro-depannage"],"pro-devis":["pro","pro-devis"]};
 const TITLE={paiement:"Paiement en ligne · Gouyerian Tech",compte:"Mon espace · Gouyerian Tech",suivi:"Suivre ma réparation · Gouyerian Tech",home:"Gouyerian Tech · Réparation informatique à Saint-Fort-sur-le-Né",services:"Services et tarifs · Gouyerian Tech",boutique:"Boutique · Gouyerian Tech",demande:"Prendre rendez-vous · Gouyerian Tech",zone:"Zone d’intervention · Gouyerian Tech",secteurs:"Communes desservies · Gouyerian Tech",contact:"Contact · Gouyerian Tech",legal:"Mentions légales · Gouyerian Tech",faq:"Questions fréquentes · Gouyerian Tech",pro:"Professionnels : virus, réseau et dépannage · Gouyerian Tech",conseils:"Infos pratiques · Gouyerian Tech",actus:"Actualités tech · Gouyerian Tech",cgv:"Conditions générales de vente · Gouyerian Tech"};
 /* v99 : suivi des réparations (/suivi/) : numéro + code, réponse du serveur PHP (api/suivi.php, base MySQL chez IONOS) */
 var TRK_LAST=null,TRK_K="gt-suivi",TRK_P=["recu","diagnostic","devis","reparation","prete","rendu"];

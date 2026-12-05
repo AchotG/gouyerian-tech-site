@@ -380,6 +380,11 @@ add("/a-propos/", "apropos", VIEW["apropos"], "À propos de Gouyerian Tech · At
     "Gouyerian Tech, atelier indépendant de réparation informatique à Saint-Fort-sur-le-Né : devis gratuit, prix annoncé avant d’intervenir, garantie et suivi en ligne.",
     [HOME, ("À propos", "/a-propos/")],
     ld=[{"@context": "https://schema.org", "@type": "AboutPage", "name": "À propos de Gouyerian Tech", "url": SITE + "/a-propos/", "inLanguage": "fr-FR", "mainEntity": {"@id": ORG_ID}}], prio="0.6")
+add("/creation-site-internet/", "web", VIEW["web"], "Création de site internet dès 199 € TTC · Gouyerian Tech",
+    "Site vitrine de quelques pages dès 199 € TTC pour particuliers et professionnels, près de Cognac. Paiement en ligne, maintenance 6, 12 ou 24 mois et autres options sur devis.",
+    [HOME, ("Création de site internet", "/creation-site-internet/")],
+    ld=[{"@context": "https://schema.org", "@type": "Service", "name": "Création de site internet", "serviceType": "Création de site internet", "url": SITE + "/creation-site-internet/", "inLanguage": "fr-FR", "provider": {"@id": ORG_ID}, "areaServed": "Nouvelle-Aquitaine",
+         "offers": {"@type": "Offer", "price": "199", "priceCurrency": "EUR", "description": "Site vitrine de quelques pages, options sur devis"}}], prio="0.7")
 add("/cgv/", "cgv", VIEW["cgv"], "Conditions générales de vente · Gouyerian Tech",
     "Conditions générales de vente de Gouyerian Tech (EI, TVA non applicable) : devis, prix, commandes, livraison, paiement, garanties, rétractation et médiation.",
     [HOME, ("Conditions générales de vente", "/cgv/")], prio="0.3")
