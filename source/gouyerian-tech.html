@@ -1844,7 +1844,7 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
 .js-rv .rvl{transform:translateY(42px) scale(.97);filter:blur(4px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,.84,.3,1),filter .8s ease;transition-delay:var(--rd,0s)}
 .js-rv .rvl.in{filter:none}
 @supports (animation-timeline:scroll()){
-  @media (hover:hover) and (pointer:fine){.hero .slides{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 80vh}}
+  .hero .slides{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 80vh}
   @keyframes heroOut{to{opacity:.25;transform:translateY(60px) scale(.94);filter:blur(2px)}}
 }
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.hero .slides{animation:none}.slide>:last-child,.s-text>*{transition:opacity .3s}.slide:not(.on)>:last-child,.slide:not(.on) .s-text>*{transform:none;filter:none}.js-rv .rvl{filter:none}}
@@ -5678,7 +5678,7 @@ document.querySelectorAll(".crumb").forEach(c=>{if(c.closest("#v-home")||c.previ
 (function(){
   const SEL=".card,.pill2,.webl,.webcard,.pro-for>div,.prest,.webban";
   if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(SEL);if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
-  if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||!matchMedia("(hover:hover) and (pointer:fine)").matches||navigator.webdriver)return;
+  if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||navigator.webdriver)return;
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("in");else if(en.boundingClientRect.top>0)en.target.classList.remove("in")}),{rootMargin:"0px 0px -8% 0px"});
   document.documentElement.classList.add("js-rv");
   document.querySelectorAll(".sec-h,.duo2>*,.cards>*,.steps>li,.pro-for>*,.webban,.webgrid>*,.prests>*,.faq").forEach(el=>{
