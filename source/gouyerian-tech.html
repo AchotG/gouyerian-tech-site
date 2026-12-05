@@ -3177,10 +3177,10 @@ tick();setInterval(tick,60000);
 /* Navigation : menus déroulants et menu mobile */
 /* Bouton retour du téléphone : un panneau ouvert (menu, panier, assistant, conversation, aide…) ajoute une étape dans l’historique,
    et « retour » le referme au lieu de quitter la page. Fermé par son bouton, il retire lui-même son étape. */
-let OVL_IGN=0;const OVL=[];
+let OVL_IGN=0,OVL_SKIP=0;const OVL=[];
 function ovlOpen(k,close){if(OVL.some(o=>o.k===k))return;OVL.push({k,close,u:location.href});const st=history.state||{},dang=st.ovl&&!OVL.some(o=>o.k===st.ovl);
   try{history[dang?"replaceState":"pushState"](Object.assign({},st,{ovl:k}),"")}catch(e){}}
-function ovlDone(k){const i=OVL.findIndex(o=>o.k===k);if(i<0)return;const L=OVL.splice(i),top=L[L.length-1];
+function ovlDone(k){const i=OVL.findIndex(o=>o.k===k);if(i<0)return;const L=OVL.splice(i),top=L[L.length-1];if(OVL_SKIP){OVL_SKIP=0;return}
   setTimeout(()=>{if(location.href===L[0].u&&history.state&&history.state.ovl===top.k){OVL_IGN++;history.go(-L.length)}},0)}
 addEventListener("popstate",e=>{if(OVL_IGN){OVL_IGN--;return}const s=e.state&&e.state.ovl;while(OVL.length&&OVL[OVL.length-1].k!==s)OVL.pop().close()});
 const hdr=$("hdr"),burger=$("burger");
@@ -3190,7 +3190,7 @@ document.querySelectorAll(".has").forEach(li=>{
   const b=li.querySelector(".mb-t");let to;
   /* sur téléphone, chaque rubrique du menu ouvre directement sa page */
   const dd=li.querySelector(".dd"),GOTO={"dd-services":'[data-cat="Tous"]',"dd-shop":'[data-bcat="Tout"]',"dd-pro":".dd-foot .lnk","dd-infos":".mi","dd-contact":'.mi[href="#contact"],.mi[href="/contact/"]'},go=dd&&dd.querySelector(GOTO[dd.id]||".mi");
-  b.addEventListener("click",e=>{e.stopPropagation();if(!desk()&&go){closeDD();setDrawer(false);go.click();return}const o=desk()&&hov()&&Date.now()-(li._h||0)<700||!li.classList.contains("open");closeDD(li);li.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o))});
+  b.addEventListener("click",e=>{e.stopPropagation();if(!desk()&&go){closeDD();OVL_SKIP=1;setDrawer(false);OVL_SKIP=0;go.click();return}const o=desk()&&hov()&&Date.now()-(li._h||0)<700||!li.classList.contains("open");closeDD(li);li.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o))});
   li.addEventListener("mouseenter",()=>{if(!desk()||!hov())return;clearTimeout(to);if(!li.classList.contains("open"))li._h=Date.now();closeDD(li);li.classList.add("open");b.setAttribute("aria-expanded","true")});
   li.addEventListener("mouseleave",()=>{if(!desk()||!hov())return;to=setTimeout(()=>{li.classList.remove("open");b.setAttribute("aria-expanded","false")},200)});
 });
