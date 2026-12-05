@@ -1549,6 +1549,7 @@ body.lock .cookie:not(#insth),body.insth-on .cookie:not(#insth){display:none!imp
 .acc-hd{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .acc-hd h2{font-size:clamp(1.3rem,2.4vw,1.7rem)}
 .acc-sec{display:grid;gap:12px}
+.acc-hc{display:grid;gap:10px;align-content:start;min-width:0}.acc-hc>h4{margin:0;font-size:1rem}.acc-hc>h4 small{color:var(--muted);font-weight:500}
 #accin [id^="acc-"]{scroll-margin-top:88px}
 .acc-sec>h3{font-size:1.05rem;margin-top:6px}
 .acc-r{display:grid;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
@@ -1691,13 +1692,13 @@ details>.msgs{margin-top:10px}
 .acc-d-l dt{color:var(--muted)}.acc-d-l dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:480px){.acc-d-l div{grid-template-columns:minmax(0,1fr);gap:2px}.acc-d>summary{flex-wrap:wrap}.acc-d-t{flex-basis:calc(100% - 30px)}}
 /* Messagerie de l'espace client : liste des conversations et fenêtre de discussion */
-.acc-cl{display:grid;gap:8px}
+.acc-cl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .acc-cv,.acc-mb{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);text-align:left;font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s}
 .acc-cv:hover,.acc-mb:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--bg))}
 .acc-cv .msg-av,.acc-mb .msg-av{flex:none;width:40px;height:40px;border-radius:12px;font-size:.78rem}
 .acc-cv .msg-av::after,.acc-mb .msg-av::after{display:none}
-.acc-cv-b{flex:1;min-width:0;display:grid;gap:2px}
-.acc-cv-1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.acc-cv-1 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc-cv-1 small{flex:none;color:var(--muted);font:500 .72rem var(--f-mono)}
+.acc-cv-b{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.acc-cv-1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.acc-cv-1 b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc-cv-1 small{flex:none;color:var(--muted);font:500 .72rem var(--f-mono)}
 .acc-cv-s{color:var(--acc);font-size:.76rem;font-weight:600}
 .acc-cv-a{color:var(--muted);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acc-cv.nl{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}.acc-cv.nl .acc-cv-a{color:var(--fg);font-weight:600}
@@ -2624,7 +2625,7 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
     <p>Lorsque vous envoyez une demande de rendez-vous ou le contenu de votre panier, votre nom, votre téléphone, votre e-mail si vous l’indiquez, votre adresse ou commune et le détail de votre demande sont enregistrés dans la base de données de Gouyerian Tech hébergée par IONOS, avec les photos et vidéos que vous joignez (rangées hors du site, accessibles seulement à l’atelier). Si ce serveur ne répond pas, la demande est transmise par e-mail via le service d’envoi de formulaires FormSubmit (formsubmit.co). Les demandes sont effacées 24 mois après leur traitement. Les photos sont allégées sur votre appareil avant l’envoi, ce qui retire aussi leurs données de localisation. Ces informations servent uniquement à vous répondre et à établir un devis. Elles ne sont ni vendues ni transmises à des tiers, et sont conservées le temps nécessaire au suivi de votre demande.</p>
     <h3 id="conf-suivi">Suivi des réparations</h3>
     <p>Lorsque vous confiez un appareil à l’atelier, une fiche de réparation est créée : votre nom, votre téléphone, votre e-mail si vous le donnez, l’appareil, la panne, le prix annoncé et les étapes de la réparation. Elle est enregistrée dans une base de données hébergée par IONOS en Europe, et sert à suivre la réparation et à vous en informer. Sur la page « Suivre ma réparation », le numéro de suivi et le code affichent seulement l’appareil, les étapes et les messages de l’atelier, jamais vos coordonnées.</p>
-    <p>Les e-mails de suivi ne sont envoyés que si vous l’avez demandé (case à cocher lors de la demande ou à l’atelier). Chaque e-mail contient un lien pour ne plus les recevoir. Les fiches sont effacées automatiquement 24 mois après la fin de la réparation, durée utile pour la garantie et le service après-vente. Si vous cochez « Se souvenir de ce suivi », le numéro et le code sont gardés seulement sur votre appareil.</p>
+    <p>Les e-mails de suivi ne sont envoyés que si vous l’avez demandé (case à cocher lors de la demande ou à l’atelier). Chaque e-mail contient un lien pour ne plus les recevoir. Les fiches sont effacées automatiquement 24 mois après la fin de la réparation, durée utile pour la garantie et le service après-vente. Les factures remises à la fin d’une réparation (nom, adresse, montant, mode de paiement) sont conservées 10 ans, comme l’exige la loi (article L123-22 du Code de commerce). Si vous cochez « Se souvenir de ce suivi », le numéro et le code sont gardés seulement sur votre appareil.</p>
     <p>La messagerie de chaque réparation (sur la page de suivi et dans l’espace client) enregistre vos messages et les photos ou fichiers que vous joignez dans la même base de données et sur le même hébergement privé IONOS ; seul l’atelier peut les lire. Quand l’atelier vous écrit, un e-mail vous en prévient si votre adresse est connue. Les messages sont effacés avec la fiche de réparation.</p>
     <p><b>Paiement en ligne :</b> pour un paiement par carte, vos données bancaires sont saisies uniquement chez SumUp, notre prestataire de paiement, qui les traite selon sa propre politique de confidentialité. Le site ne conserve que le montant, l’objet, la date et la référence de la transaction, pour la comptabilité.</p>
     <h3 id="conf-compte">Espace client</h3>
@@ -2750,7 +2751,7 @@ function gtAds(){if(!window.GT_PAGE)return;document.querySelectorAll(".gt-ad:emp
 const PG=window.GT_PAGE||null,ASSETS=PG?"/assets/":"assets/",QP=new URLSearchParams(location.search);
 const ROUTES={home:"/",services:"/services/",boutique:"/boutique/",demande:"/rendez-vous/",zone:"/zone-intervention/",secteurs:"/communes/",contact:"/contact/",legal:"/mentions-legales/",suivi:"/suivi/",paiement:"/paiement/",compte:"/mon-espace/",faq:"/faq/",pro:"/professionnels/",conseils:"/infos-pratiques/",actus:"/actualites/",cgv:"/cgv/",apropos:"/a-propos/",avis:"/#avis-sec",atelier:"/contact/#atelier-sec","pro-virus":"/professionnels/#pro-virus","pro-reseau":"/professionnels/#pro-reseau","pro-depannage":"/professionnels/#pro-depannage","pro-devis":"/professionnels/#pro-devis"};
 const link=h=>{if(!PG)return h;const k=h.replace(/^#/,"");if(k.startsWith("actu-"))return "/actualites/"+k.slice(5)+"/";return ROUTES[k]||(ART_SLUGS.includes(k)?"/infos-pratiques/"+k+"/":"/communes/"+k+"/")};
-function fixLinks(){if(!PG)return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute("href");if(h.length<2||h==="#main")return;let u=link(h);if(a.dataset.cat&&a.dataset.cat!=="Tous"&&h==="#services")u="/services/"+norm(a.dataset.cat)+"/";if(a.dataset.bcat&&a.dataset.bcat!=="Tout")u+="?b="+norm(a.dataset.bcat);if(a.dataset.shopneed)u+="?besoin="+encodeURIComponent(a.dataset.shopneed);if(a.dataset.commune)u+="?commune="+encodeURIComponent(a.dataset.commune);a.setAttribute("href",u)})}
+function fixLinks(){if(!PG)return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute("href");if(h.length<2||h==="#main"||h.startsWith("#acc-"))return;let u=link(h);if(a.dataset.cat&&a.dataset.cat!=="Tous"&&h==="#services")u="/services/"+norm(a.dataset.cat)+"/";if(a.dataset.bcat&&a.dataset.bcat!=="Tout")u+="?b="+norm(a.dataset.bcat);if(a.dataset.shopneed)u+="?besoin="+encodeURIComponent(a.dataset.shopneed);if(a.dataset.commune)u+="?commune="+encodeURIComponent(a.dataset.commune);a.setAttribute("href",u)})}
 /* Infos pratiques (articles). Pour ajouter un article : copier un bloc, changer « s » (adresse), le titre et le texte. */
 const ARTS=[
 {s:"changer-de-telephone",t:"Nouveau téléphone : transférer vos données et préparer l’ancien",cat:"Téléphones",ic:"mobile",min:5,date:"2026-11-29",dl:"29 novembre 2026",
@@ -3174,6 +3175,14 @@ function tick(){try{const s=openState();$("status").classList.toggle("open",s.op
 tick();setInterval(tick,60000);
 
 /* Navigation : menus déroulants et menu mobile */
+/* Bouton retour du téléphone : un panneau ouvert (menu, panier, assistant, conversation, aide…) ajoute une étape dans l’historique,
+   et « retour » le referme au lieu de quitter la page. Fermé par son bouton, il retire lui-même son étape. */
+let OVL_IGN=0;const OVL=[];
+function ovlOpen(k,close){if(OVL.some(o=>o.k===k))return;OVL.push({k,close,u:location.href});const st=history.state||{},dang=st.ovl&&!OVL.some(o=>o.k===st.ovl);
+  try{history[dang?"replaceState":"pushState"](Object.assign({},st,{ovl:k}),"")}catch(e){}}
+function ovlDone(k){const i=OVL.findIndex(o=>o.k===k);if(i<0)return;const L=OVL.splice(i),top=L[L.length-1];
+  setTimeout(()=>{if(location.href===L[0].u&&history.state&&history.state.ovl===top.k){OVL_IGN++;history.go(-L.length)}},0)}
+addEventListener("popstate",e=>{if(OVL_IGN){OVL_IGN--;return}const s=e.state&&e.state.ovl;while(OVL.length&&OVL[OVL.length-1].k!==s)OVL.pop().close()});
 const hdr=$("hdr"),burger=$("burger");
 const desk=()=>matchMedia("(min-width:1080px)").matches,hov=()=>matchMedia("(hover:hover)").matches;
 function closeDD(except){document.querySelectorAll(".has.open").forEach(li=>{if(li!==except){li.classList.remove("open");li.querySelector(".mb-t").setAttribute("aria-expanded","false")}})}
@@ -3188,7 +3197,7 @@ document.querySelectorAll(".has").forEach(li=>{
 document.addEventListener("click",e=>{if(!e.target.closest(".has"))closeDD()});
 function setDrawer(o){
   hdr.classList.toggle("open",o);burger.setAttribute("aria-expanded",String(o));burger.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");burger.innerHTML=svg(o?"close":"menu");
-  document.body.classList.toggle("lock",o);if(o)$("mnav").style.paddingTop=(hdr.getBoundingClientRect().bottom+8)+"px";else closeDD();
+  document.body.classList.toggle("lock",o);if(o)$("mnav").style.paddingTop=(hdr.getBoundingClientRect().bottom+8)+"px";else closeDD();if(o)ovlOpen("menu",()=>setDrawer(false));else ovlDone("menu");
 }
 setDrawer(false);
 addEventListener("pageshow",e=>{if(e.persisted)setDrawer(false)});
@@ -3370,7 +3379,8 @@ function drawSv(){
   box.innerHTML=svBc()+`<div class="st-h"><h3>Réparation ${esc(nm)}</h3><p>${gModel()&&L.some(s=>s.fx)?"Prix pièce et pose comprises. Les autres réparations sont sur devis gratuit.":"Devis gratuit, prix annoncé avant les travaux."}</p></div>${svCards(L)}
 <p class="st-b"><button type="button" class="lnk2" data-go="${brand==="Autre marque"?0:1}">← ${brand==="Autre marque"?"Changer de marque":"Changer de modèle"}</button></p>`+other()}
 /* changement d’étape : nouvelle « page » (historique du navigateur, adresse partageable) */
-function svGo(b,m,push=true){brand=b;model=m;drawSv();
+function svGo(b,m,push=true){if(push&&!(history.state&&history.state.svc))try{history.replaceState(Object.assign({},history.state,{svc:[cat,brand,model]}),"")}catch(e){}
+  brand=b;model=m;drawSv();
   if(push){const st={svc:[cat,b,m]};let u=location.hash||"";if(PG){const q=new URLSearchParams();if(b)q.set("marque",gSlug(b));if(m)q.set("modele",m==="*"?"autre":gSlug(m));u=location.pathname+(q.toString()?"?"+q:"")}try{history.pushState(st,"",u||location.href)}catch(e){}}
   const s=$("svc");if(s){s.classList.remove("st-in");void s.offsetWidth;s.classList.add("st-in");const y=s.getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:y,behavior:"smooth"})}}
 function other(){const dev=DEVS[cat]?DEVS[cat].d.toLowerCase():"appareil";
@@ -3381,7 +3391,7 @@ if($("seg")){{const c=CATS.find(c=>norm(c)===(PG&&PG.cat||QP.get("cat")));if(c)c
 if(PG&&DEVS[cat]){const qb=QP.get("marque"),qm=QP.get("modele"),b=qb&&(qb==="autre-marque"?"Autre marque":DEVS[cat].b.find(x=>gSlug(x)===qb));
   if(b){brand=b;const R=GRID[cat]&&GRID[cat].b[b]||[];const r=qm==="autre"?["*"]:qm&&R.find(r=>gSlug(r[0])===qm);if(r)model=r[0]}}
 try{history.replaceState(Object.assign({},history.state||{},{svc:[cat,brand,model]}),"")}catch(e){}
-$("seg").onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;svGo("","")}};
+$("seg").onclick=e=>{const b=e.target.closest("button");if(b){const same=b.dataset.c===cat&&!brand;cat=b.dataset.c;svGo("","",!same)}};
 $("svc").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){svGo(b.dataset.b,"");return}
   const m=e.target.closest("[data-m]");if(m){svGo(brand,m.dataset.m);return}
   const g=e.target.closest("[data-go]");if(g)svGo(g.dataset.go==="0"?"":brand,"")});
@@ -4657,7 +4667,7 @@ async function trkLoad(n,c,auto){
   b.disabled=false;b.textContent="Voir l’avancée";
   if(!j||!j.ok){m.textContent=(j&&j.erreur)||"Erreur, réessayez.";$("trkres").hidden=true;$("trkf").hidden=false;return}
   try{if($("trkr").checked)localStorage.setItem(TRK_K,JSON.stringify({n,c}));else if(!auto)localStorage.removeItem(TRK_K)}catch(e){}
-  TRK_LAST={n,c};trkShow(j);TRK_SIG=trkSig(j);
+  TRK_LAST={n,c};trkShow(j);TRK_SIG=trkSig(j);if(!auto)ovlOpen("trk",()=>{$("trkres").hidden=true;$("trkf").hidden=false;TRK_LAST=null});
 }
 /* Suivi en direct : la page se met à jour toute seule (étape, devis, prix, historique) sans rien perdre de ce qu'on écrit */
 let TRK_SIG="";const trkSig=j=>[j.etape,j.maj_le,j.devis,j.prix,(j.historique||[]).length,(j.paiements||[]).map(p=>p.statut).join("")].join("/");
@@ -4746,7 +4756,7 @@ function trkShow(j){
   $("trkres").querySelectorAll("[data-dv]").forEach(b=>b.onclick=async()=>{if(!TRK_LAST)return;const rep=b.dataset.dv;b.disabled=true;let r=null;
     try{const x=await fetch("/api/suivi.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({numero:TRK_LAST.n,code:TRK_LAST.c,devis:rep})});r=await x.json()}catch(e){r={ok:false,erreur:"Connexion impossible, réessayez ou appelez le 06 05 79 48 94."}}
     if(r&&r.ok)trkShow(r);else{b.disabled=false;$("trkdm").textContent=(r&&r.erreur)||"Erreur."}});
-  $("trkx").onclick=()=>{try{localStorage.removeItem(TRK_K)}catch(e){}$("trkres").hidden=true;$("trkf").hidden=false;$("trkn").value="";$("trkc").value="";$("trkr").checked=false;$("trkn").focus()};
+  $("trkx").onclick=()=>{ovlDone("trk");try{localStorage.removeItem(TRK_K)}catch(e){}$("trkres").hidden=true;$("trkf").hidden=false;$("trkn").value="";$("trkc").value="";$("trkr").checked=false;$("trkn").focus()};
 }
 /* Paiement en ligne SumUp : /paiement/?t=JETON (le montant est fixé par l'atelier côté serveur) */
 const euros=n=>Number(n).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
@@ -4869,7 +4879,7 @@ function botFind(t){let n=t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""
 /* Une commune citée (« je suis à Jonzac, combien le déplacement ? ») : distance, déplacement et livraison pour elle */
 function botCom(t){const n=" "+norm(t)+" ";let best=null;for(const p of LOC){if(p.k.length<4)continue;if(n.includes(" "+p.k+" ")&&(!best||p.k.length>best.k.length))best=p}return best}
 function say(t,u){const d=document.createElement("div");d.className="mb"+(u?" u":"");d.textContent=t;cm.appendChild(d);cm.scrollTop=cm.scrollHeight}
-function closeBot(){cp.hidden=true;cb.setAttribute("aria-expanded","false")}
+function closeBot(){cp.hidden=true;cb.setAttribute("aria-expanded","false");ovlDone("bot")}
 function chips(act){cq.innerHTML="";
   if(act){const b=document.createElement("button");b.type="button";b.className="act";b.textContent=act[0];b.onclick=()=>{if(act[1]==="copy")copy(C.tel);else{if(act[2]&&!PG){cat=act[2];drawSv()}if(PG)location.href=link(act[1])+(act[2]?"?cat="+norm(act[2]):"");else location.hash=act[1];closeBot()}};cq.appendChild(b)}
   BOT.qs.forEach(q=>{const b=document.createElement("button");b.type="button";b.textContent=q[0];b.onclick=()=>ask(q[0],q[1]);cq.appendChild(b)})}
@@ -4878,7 +4888,7 @@ function ask(t,key){say(t,true);setTimeout(()=>{const k=key||botFind(t);
   if(c){say(`${c.n} est à environ ${c.km} km de l’atelier : ${c.km<=LIV.max?"déplacement et livraison gratuits":"déplacement et livraison sur devis"}. Le retrait à l’atelier est gratuit.`);chips(["Prendre rendez-vous","#demande"]);return}
   say(BOT.a[k]);chips(BOT.act[k])},300)}
 function send(){const v=$("ci").value.trim();if(!v)return;$("ci").value="";ask(v)}
-cb.onclick=()=>{const open=cp.hidden;cp.hidden=!open;cb.setAttribute("aria-expanded",String(open));if(open&&!cm.children.length){say(BOT.intro);chips()}if(open&&desk())$("ci").focus()};
+cb.onclick=()=>{const open=cp.hidden;if(!open){closeBot();return}cp.hidden=false;cb.setAttribute("aria-expanded","true");ovlOpen("bot",closeBot);if(open&&!cm.children.length){say(BOT.intro);chips()}if(open&&desk())$("ci").focus()};
 $("cx").onclick=closeBot;$("cs").onclick=send;
 $("ci").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 /* Panier : les articles de la Boutique, envoyés en une seule demande (pas de paiement en ligne).
@@ -4948,11 +4958,12 @@ function bandNote(f){if(cartStep!==2||!CB||CF.mode!=="domicile"||f.km==null||!CA
 function setStep(n){cartStep=n;$("cartbody").hidden=n!==1;$("cartinfo").hidden=n!==2;$("cartok").hidden=n!==3;
   $("cartgo").hidden=n!==1;$("carts").hidden=n!==2;$("cartm").textContent="";
   document.querySelectorAll("#cartsteps li").forEach(li=>{const k=+li.dataset.s;li.className=k<n?"done":k===n?"cur":"";if(k===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current")});
-  drawCart();const pane=n===1?$("cartbody"):n===2?$("cartinfo"):$("cartok");pane.scrollTop=0}
+  drawCart();const pane=n===1?$("cartbody"):n===2?$("cartinfo"):$("cartok");pane.scrollTop=0;
+  if(n===2&&!$("cart").hidden)ovlOpen("cart2",()=>setStep(1));else ovlDone("cart2")}
 function readCF(){CF.nom=$("cn").value;CF.tel=$("ct").value;CF.mail=$("cmail").value;CF.mode=(document.querySelector('input[name="cmode"]:checked')||{}).value||"atelier";CF.adr=$("cadr").value;CF.com=$("ccom").value;CF.msg=$("cmsg").value}
 function openCart(from){const c=$("cart");if(!c)return;cartFrom=from||null;setDrawer(false);closeBot();
-  setStep(1);c.hidden=false;$("cartov").hidden=false;document.body.classList.add("lock");$("cartb").setAttribute("aria-expanded","true");$("cartx").focus()}
-function closeCart(){const c=$("cart");if(!c||c.hidden)return;c.hidden=true;$("cartov").hidden=true;document.body.classList.remove("lock");$("cartb").setAttribute("aria-expanded","false");
+  setStep(1);c.hidden=false;$("cartov").hidden=false;document.body.classList.add("lock");$("cartb").setAttribute("aria-expanded","true");$("cartx").focus();ovlOpen("cart",closeCart)}
+function closeCart(){const c=$("cart");if(!c||c.hidden)return;ovlDone("cart");c.hidden=true;$("cartov").hidden=true;document.body.classList.remove("lock");$("cartb").setAttribute("aria-expanded","false");
   const f=cartFrom&&document.contains(cartFrom)?cartFrom:$("cartb");f.focus({preventScroll:true})}
 let caT=0,CAS=[];
 function caShow(L){CAS=L;const box=$("sg-ca");if(!box)return;box.innerHTML=L.map((it,i)=>`<button type="button" class="sg" role="option" data-ca="${i}"><span>${esc(it.label)}</span><small>${it.km} km</small></button>`).join("");box.hidden=!L.length;$("cadr").setAttribute("aria-expanded",String(!!L.length))}
@@ -5083,8 +5094,8 @@ function noGeo(remember){document.documentElement.classList.add("no-geo");if(rem
   try{navigator.permissions&&navigator.permissions.query({name:"geolocation"}).then(p=>{const f=()=>{if(p.state==="denied")noGeo();else document.documentElement.classList.remove("no-geo")};f();p.onchange=f}).catch(()=>{})}catch(x){}})();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-geo]");if(b){e.preventDefault();geoFill(b.dataset.geo,b)}});
 /* Fenêtre « Votre commune » */
-function openLocP(){const p=$("locp");if(!p)return;closeDD();applyLoc();p.hidden=false;$("locb").setAttribute("aria-expanded","true");$("locq").value="";$("sg-loc").hidden=true;$("locq").focus()}
-function closeLocP(){const p=$("locp");if(!p||p.hidden)return;p.hidden=true;$("locb").setAttribute("aria-expanded","false")}
+function openLocP(){const p=$("locp");if(!p)return;closeDD();applyLoc();p.hidden=false;$("locb").setAttribute("aria-expanded","true");ovlOpen("loc",closeLocP);$("locq").value="";$("sg-loc").hidden=true;$("locq").focus()}
+function closeLocP(){const p=$("locp");if(!p||p.hidden)return;ovlDone("loc");p.hidden=true;$("locb").setAttribute("aria-expanded","false")}
 if($("locp")){
   $("locb").onclick=e=>{e.stopPropagation();$("locp").hidden?openLocP():closeLocP()};$("locx").onclick=()=>{closeLocP();$("locb").focus()};
   $("locq").addEventListener("input",e=>{const q=norm(e.target.value),box=$("sg-loc");if(q.length<2){box.hidden=true;return}
@@ -5130,8 +5141,8 @@ addEventListener("appinstalled",()=>{BIP=null;document.querySelectorAll("[data-i
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-install]");if(!b)return;
   setDrawer(false);
   if(BIP&&PG){BIP.prompt();try{await BIP.userChoice}catch(x){}BIP=null;showInst();return}
-  if($("insth")){$("insthp").innerHTML=!PG?INST.prev:IOS?INST.ios:INST.web;document.body.classList.add("insth-on");$("insth").hidden=false;$("insthok").focus()}});
-if($("insthok"))$("insthok").onclick=()=>{$("insth").hidden=true;document.body.classList.remove("insth-on")};
+  if($("insth")){$("insthp").innerHTML=!PG?INST.prev:IOS?INST.ios:INST.web;document.body.classList.add("insth-on");$("insth").hidden=false;$("insthok").focus();ovlOpen("insth",()=>$("insthok").click())}});
+if($("insthok"))$("insthok").onclick=()=>{ovlDone("insth");$("insth").hidden=true;document.body.classList.remove("insth-on")};
 showInst();
 if(PG&&"serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 
@@ -5169,7 +5180,7 @@ function accRep(r,i){const steps=TRK_P.slice();if(r.historique.some(h=>h.etape==
   return `<article class="acc-r" id="acc-r-${esc(r.numero)}"><div><span class="eyebrow">${clos?"":'<span class="live" title="Mis à jour automatiquement">● En direct</span> · '}${esc(r.numero)} · ${clos?"le "+fdate(r.maj_le):"mis à jour le "+fdate(r.maj_le)}</span><h4>${esc(r.appareil)}${u?`<span class="msg-nb">${u} message${u>1?"s":""}</span>`:""}</h4><p>${esc(r.libelle)}${clos?"":" · "+esc(r.phrase)}</p></div>`
    +(clos||r.etape==="annule"?"":`<ol class="trk-p" style="--n:${steps.length}">${steps.map((e,k)=>`<li class="${k<ci?"done":k===ci?"done cur":""}">${esc(lib[e]||e)}</li>`).join("")}</ol>`)
    +travHTML(r)+(r.devis==="attente"?`<div class="acc-dv"><b>${dvTitre(r)}${r.prix?" : "+esc(r.prix):""}.</b><span>Le détail est juste au-dessus et dans l’historique.</span><div class="row2"><button type="button" class="btn sm" data-adv="accepte" data-n="${esc(r.numero)}">J’accepte le devis</button><button type="button" class="btn sm ghost" data-adv="refuse" data-n="${esc(r.numero)}">Je refuse</button></div></div>`:r.devis==="accepte"&&r.etape==="devis"?`<p class="acc-g on">✓ Devis accepté</p>`:"")
-   +payList(r.paiements,r)+g+`<button type="button" class="acc-mb${u?" nl":""}" data-conv="${esc(r.numero)}"><span class="msg-av" aria-hidden="true">GT</span><span><b>Messages avec l’atelier</b><small>${u?u+" nouveau"+(u>1?"x":"")+" message"+(u>1?"s":""):nm?nm+" message"+(nm>1?"s":""):"Posez une question, envoyez une photo"}</small></span><span class="acc-mb-go" aria-hidden="true">›</span></button>`
+   +payList(r.paiements,r)+g+(r.facture?`<p class="acc-g"><a href="/api/compte.php?facture=${encodeURIComponent(r.numero)}" target="_blank" rel="noopener">📄 Voir ma facture ${esc(r.facture)} (PDF)</a></p>`:"")+`<button type="button" class="acc-mb${u?" nl":""}" data-conv="${esc(r.numero)}"><span class="msg-av" aria-hidden="true">GT</span><span><b>Messages avec l’atelier</b><small>${u?u+" nouveau"+(u>1?"x":"")+" message"+(u>1?"s":""):nm?nm+" message"+(nm>1?"s":""):"Posez une question, envoyez une photo"}</small></span><span class="acc-mb-go" aria-hidden="true">›</span></button>`
    +`<details class="acc-hi"${!clos?" open":""}><summary>Historique complet</summary><ul class="trk-h">${r.historique.slice().reverse().map(h=>`<li><small>${esc(trkFmt(h.le))}</small><b>${esc(h.libelle)}</b>${h.note?`<p>${esc(h.note)}</p>`:""}</li>`).join("")}</ul></details></article>`}
 /* Conversations de l'espace client : générale, par réparation, par demande. Une ligne → la conversation s'ouvre en grand */
 function accConvs(){const p=ACC;if(!p)return[];const L=[];
@@ -5183,7 +5194,7 @@ function accConvSet(k,ms){if(!ACC)return;if(k==="c")ACC.messages_general=ms;else
 function accConvOpen(k){const c=accConvs().find(x=>x.k===k);if(!c)return;let m=$("accmod");
   if(!m){document.body.insertAdjacentHTML("beforeend",`<div class="acc-mod" id="accmod" hidden role="dialog" aria-modal="true" aria-labelledby="accmodt"><div class="acc-mod-in"><div class="acc-mod-hd"><button type="button" class="acc-mod-x" id="accmodx" aria-label="Fermer la conversation"><span aria-hidden="true" style="font-size:1.35rem;line-height:.8">‹</span>Retour</button><b id="accmodt"></b></div><div id="accmodb"></div></div></div>`);m=$("accmod");
     $("accmodx").onclick=accConvClose;m.addEventListener("click",e=>{if(e.target===m)accConvClose()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("accmod").hidden)accConvClose()})}
-  $("accmodt").textContent=c.t;$("accmodb").innerHTML=msgHTML(c.ms,c.k,c.s);m.hidden=false;document.documentElement.classList.add("acc-lock");
+  $("accmodt").textContent=c.t;$("accmodb").innerHTML=msgHTML(c.ms,c.k,c.s);m.hidden=false;document.documentElement.classList.add("acc-lock");ovlOpen("conv",accConvClose);
   msgBind($("accmodb"),accConvAuth,accConvSet);setTimeout(()=>{const t=$("accmodb").querySelector("textarea");if(t&&matchMedia("(min-width:700px)").matches)t.focus()},200)}
 document.addEventListener("click",e=>{if(e.target.closest("#cpat")){window.GT_OPEN_C=1;try{sessionStorage.setItem("gt-open-c","1")}catch(_){}const x=$("cx");if(x)x.click()}},true);
 /* Espace ouvert : nouveaux messages de l'atelier affichés sans recharger la page (toutes les 30 s) */
@@ -5194,7 +5205,7 @@ const accMsgSig=()=>ACC?accConvs().map(c=>c.k+":"+(c.ms||[]).map(m=>m.id+(m.lu?"
 setInterval(async()=>{if(document.hidden||!ACC||!$("accin")||$("accin").hidden||$("v-compte").hidden)return;const m=$("accmod");if(m&&!m.hidden)return;
   const a=document.activeElement;if(a&&$("accin").contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
   try{const before=accMsgSig(),j=await accApi("moi");accSet(j);if(accMsgSig()!==before){const y=scrollY;accDraw();scrollTo(0,y)}}catch(e){}},20000);
-function accConvClose(){const m=$("accmod");if(!m)return;m.hidden=true;document.documentElement.classList.remove("acc-lock");$("accmodb").innerHTML="";if(ACC&&!$("accin").hidden)accDraw()}
+function accConvClose(){const m=$("accmod");if(!m)return;ovlDone("conv");m.hidden=true;document.documentElement.classList.remove("acc-lock");$("accmodb").innerHTML="";if(ACC&&!$("accin").hidden)accDraw()}
 /* Une demande du client : ligne cliquable qui s'ouvre sur le détail (ce qui a été demandé, fichiers, suite donnée) */
 const DEM_EXPL={"Reçue":"L’atelier a bien reçu votre demande : vous êtes rappelé rapidement pour en parler.","En cours de traitement":"L’atelier s’occupe de votre demande : vous êtes recontacté avec la suite (devis, rendez-vous ou disponibilité).","Traitée":"Votre demande a été traitée."};
 function accDem(x){const t=x.sujet.replace(/^Demande de devis \(espace client\) : /,"Devis : ").replace(/^Demande : /,"");
@@ -5205,13 +5216,13 @@ function accDem(x){const t=x.sujet.replace(/^Demande de devis \(espace client\) 
    ${x.nb_pj?`<p class="note">📎 ${x.nb_pj} fichier${x.nb_pj>1?"s":""} envoyé${x.nb_pj>1?"s":""} avec la demande</p>`:""}
    <p class="note">Une précision à ajouter ? Appelez le <a href="tel:+33605794894">06 05 79 48 94</a> en indiquant la référence ${esc(x.ref)}.</p></div></details></li>`}
 function accDraw(){const p=ACC;if(!p)return;const c=p.client,rs=p.reparations,cours=rs.filter(r=>r.etape!=="rendu"&&r.etape!=="annule"),fin=rs.filter(r=>r.etape==="rendu"||r.etape==="annule");
-  const dem=p.demandes||[],att=dem.filter(x=>!x.traitee).length,dv=cours.filter(r=>r.devis_etat==="attente").length,nmsg=rs.reduce((a,r)=>a+msgUnread(r.messages),0)+msgUnread(p.messages_general)+(p.demandes||[]).reduce((a,x)=>a+msgUnread(x.messages),0);
+  const dem0=p.demandes||[],achats=dem0.filter(x=>x.type==="commande"),dem=dem0.filter(x=>x.type!=="commande"),att=dem0.filter(x=>!x.traitee).length,_att=dem.filter(x=>!x.traitee).length,dv=cours.filter(r=>r.devis_etat==="attente").length,nmsg=rs.reduce((a,r)=>a+msgUnread(r.messages),0)+msgUnread(p.messages_general)+(p.demandes||[]).reduce((a,x)=>a+msgUnread(x.messages),0);
   const stat=(n,t,href)=>`<a class="acc-st" href="${href}"><b>${n}</b><span>${t}</span></a>`;
   $("accin").innerHTML=
    /* 1. En-tête : qui est connecté + résumé */
    `<div class="wcard acc-top"><div class="acc-hd"><div><span class="eyebrow">Mon espace client</span><h2>Bonjour${c.nom?" "+esc(c.nom.split(" ")[0]):""}</h2><p class="note">${esc(c.email)}</p></div><button type="button" class="btn ghost sm" id="accout">Se déconnecter</button></div>`
    +(cours.length?`<button type="button" class="acc-cta" id="acccta"><span class="acc-cta-ic" aria-hidden="true">🔧</span><span><b>${cours.length>1?"Suivi de mes "+cours.length+" réparations":"Suivi de ma réparation"}</b><small>${cours.length>1?"Étapes, prix et historique, mis à jour en direct":esc(cours[0].appareil)+" · "+esc(cours[0].libelle)+(cours[0].devis==="attente"?" · votre accord est attendu":"")}</small></span><span class="acc-cta-go" aria-hidden="true">›</span></button>`:"")
-   +`<div class="acc-sts">${stat(cours.length,"réparation"+(cours.length>1?"s":"")+" en cours","#acc-rep")}${stat(att,"demande"+(att>1?"s":"")+" en attente","#acc-dem")}${dv?stat(dv,"devis à valider","#acc-rep"):""}${stat(nmsg,"nouveau"+(nmsg>1?"x":"")+" message"+(nmsg>1?"s":""),"#acc-msg")}${stat(cartCount(),"article"+(cartCount()>1?"s":"")+" au panier","#acc-moi")}</div></div>`
+   +`<div class="acc-sts">${stat(cours.length,"réparation"+(cours.length>1?"s":"")+" en cours","#acc-rep")}${stat(_att,"demande"+(_att>1?"s":"")+" en attente","#acc-dem")}${dv?stat(dv,"devis à valider","#acc-rep"):""}${stat(nmsg,"nouveau"+(nmsg>1?"x":"")+" message"+(nmsg>1?"s":""),"#acc-msg")}${stat(cartCount(),"article"+(cartCount()>1?"s":"")+" au panier","#acc-moi")}</div></div>`
    /* Mes coordonnées, en tête de l’espace */
    +`<section class="wcard acc-sec" id="acc-co"><div class="acc-pf" id="accpf"><h3>Mes coordonnées</h3><p class="note">Elles sont transmises à l’atelier et remplies automatiquement dans vos demandes. Une modification met aussi à jour vos réparations en cours.</p><dl class="acc-co" id="accco"></dl><p class="note" id="accpm" role="status"></p></div></section>`
    /* Messagerie : toutes les conversations avec l'atelier */
@@ -5219,7 +5230,7 @@ function accDraw(){const p=ACC;if(!p)return;const c=p.client,rs=p.reparations,co
    /* 2. Réparations et devis, côte à côte sur ordinateur */
    +`<div class="acc-cols">`
    +`<section class="wcard acc-sec" id="acc-rep" aria-labelledby="acc-rep-t"><h3 id="acc-rep-t">Mes réparations</h3>${cours.length?cours.map(accRep).join(""):`<div class="acc-empty"><b>Aucune réparation en cours</b><p>Les réparations enregistrées avec l’adresse ${esc(c.email)} s’affichent ici automatiquement. Déposée sous une autre adresse ? Suivez-la avec son numéro sur <a href="${link("#suivi")}">Suivre ma réparation</a>.</p></div>`}<p class="msg" id="accdm" role="alert"></p>`
-   +(fin.length?`<details class="acc-fin"><summary>Réparations terminées et garanties (${fin.length})</summary>${fin.map((r,i)=>accRep(r,i+1)).join("")}</details>`:"")+`</section>`
+   +(fin.length?`<p class="note">Réparations terminées, factures et garanties : voir <a href="#acc-hist">Mon historique</a>.</p>`:"")+`</section>`
    +`<section class="wcard acc-sec" id="acc-dem" aria-labelledby="acc-dem-t"><h3 id="acc-dem-t">Mes devis et demandes</h3>`
    +(dem.length?`<ul class="acc-dl">${dem.map(accDem).join("")}</ul>`:`<p class="note">Vos demandes de devis et de rendez-vous apparaîtront ici, avec leur avancée.</p>`)
    +`<div id="accdq" class="acc-nd"><h4>Nouvelle demande de devis</h4><p class="note">Vos coordonnées sont déjà remplies : décrivez l’appareil et la panne. Devis gratuit, réponse rapide.</p>
@@ -5234,6 +5245,11 @@ function accDraw(){const p=ACC;if(!p)return;const c=p.client,rs=p.reparations,co
        <div class="fld"><label for="adq-t">Téléphone</label><input id="adq-t" type="tel" autocomplete="tel" maxlength="40" value="${esc(c.telephone)}"></div>
        <div class="fld full"><label for="adq-f">Photos ou vidéo <span class="opt-l">(facultatif, 6 au plus)</span></label><input id="adq-f" type="file" accept="image/*,video/*" multiple></div>
      </div><p class="msg" id="adq-m2" role="alert"></p><div class="row2"><button class="btn" type="submit" id="adq-go">Envoyer ma demande</button></div></form></div></section></div>`
+   /* Historique : achats et réparations terminées, en deux cases (tout est gardé dans la base de données) */
+   +`<section class="wcard acc-sec" id="acc-hist" aria-labelledby="acc-hist-t"><h3 id="acc-hist-t">Mon historique</h3><div class="acc-cols">`
+   +`<div class="acc-hc"><h4>🛍️ Mes achats${achats.length?` <small>(${achats.length})</small>`:""}</h4>${achats.length?`<ul class="acc-dl">${achats.map(accDem).join("")}</ul>`:`<p class="note">Vos commandes de la boutique apparaîtront ici, avec leur avancée.</p>`}</div>`
+   +`<div class="acc-hc"><h4>🔧 Réparations terminées${fin.length?` <small>(${fin.length})</small>`:""}</h4>${fin.length?fin.map((r,i)=>accRep(r,i+1)).join(""):`<p class="note">Vos réparations rendues apparaîtront ici, avec leur facture et leur garantie.</p>`}</div>`
+   +`</div></section>`
    /* 3. Compte : panier */
    +`<section class="wcard acc-sec" id="acc-moi"><h3>Mon panier</h3><p>${CART.length?`${cartCount()} article${cartCount()>1?"s":""} : votre panier est enregistré dans votre espace, vous le retrouvez sur tous vos appareils.`:"Votre panier est vide. Les articles ajoutés depuis la boutique sont gardés dans votre espace."}</p><div class="row2">${CART.length?`<button type="button" class="btn sm" id="acccart">Voir mon panier</button>`:`<a class="btn sm ghost" href="${link("#boutique")}">Voir la boutique</a>`}</div></section>`
    +`<details class="acc-x"><summary>Supprimer mon espace</summary><p class="note">Votre espace, votre panier enregistré et vos coordonnées sont effacés. Les fiches de réparation restent à l’atelier pour la garantie (24 mois).</p><div class="row2"><button type="button" class="btn sm ghost" id="accdel">Supprimer mon espace</button></div><div class="acc-del" id="accdelc" hidden><b>Supprimer définitivement votre espace ?</b><div class="row2"><button type="button" class="btn sm" id="accdel2">Oui, supprimer</button><button type="button" class="btn sm ghost" id="accdel0">Non</button></div></div></details>`;

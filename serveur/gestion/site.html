@@ -28,6 +28,7 @@ h1{font-size:1.3rem;margin:0}h2{font-size:1.08rem;margin:0}h3{font-size:1rem;mar
 .btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
 .btn.g{background:var(--surface);color:var(--fg);border-color:var(--line)}.btn.g:hover{border-color:var(--acc);color:var(--acc)}
 .btn.w{background:transparent;color:#f4f7ff;border-color:rgba(244,247,255,.35);min-height:38px;padding:0 12px;font-size:.86rem}
+@media(max-width:430px){.top .btn.w{white-space:normal;text-align:center;line-height:1.15;padding:4px 10px}.top-in>div{min-width:0}}
 .btn.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
 .btn.sm{min-height:36px;padding:0 12px;font-size:.84rem}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -80,7 +81,7 @@ details.grp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;ba
 </head>
 <body>
 <header class="top"><div class="top-in"><div><b>Gouyerian Tech</b><small>Gestion du site</small></div><span class="sp"></span>
-  <a class="btn w" href="/" target="_blank" rel="noopener">Voir le site</a><a class="btn w" href="/gestion/">← Réparations</a></div></header>
+  <a class="btn w" href="/" target="_blank" rel="noopener">Voir le site</a><a class="btn w" href="/gestion/">← Retour à la gestion</a></div></header>
 
 <main class="wrap">
   <div id="flash" role="status" aria-live="polite"></div>
@@ -245,7 +246,12 @@ function donnees(){return new Promise((res,rej)=>{const f=$("fdata");let n=0;
 async function poser(cle,valeur,msg){const j=await api("poser",{cle,valeur});CONT=j.contenu;garder();await donnees();flash(msg||"Enregistré : c’est en ligne.");return j}
 
 /* ---------- Onglets ---------- */
-function vue(v){VUE=v;document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+/* Bouton retour du téléphone / navigateur : ferme le formulaire ouvert (actualité, article) au lieu de quitter la page */
+let SPUSH=false,SIGN=false;
+function sOuvre(){if(!SPUSH){history.pushState({gts:1},"");SPUSH=true}}
+function sFerme(){if(SPUSH){SPUSH=false;SIGN=true;history.back()}}
+addEventListener("popstate",()=>{if(SIGN){SIGN=false;return}SPUSH=false;if(VUE==="news"&&!$("nform").hidden)drawNewsList();else if(VUE==="arts"&&!$("aform").hidden)drawArtList()});
+function vue(v){if(v!=="news"&&v!=="arts")sFerme();VUE=v;document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
   ({sv:drawSv,shop:drawShop,news:drawNewsList,arts:drawArtList,pics:drawPics,hist:drawHist})[v]?.()}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(VUE==="live"&&Object.keys(LCH).length&&!confirm("Des modifications ne sont pas enregistrées. Les abandonner ?"))return;if(VUE==="live"&&b.dataset.v!=="live")lReset();vue(b.dataset.v)};
 addEventListener("beforeunload",e=>{if(Object.keys(LCH).length){e.preventDefault();e.returnValue=""}});
@@ -394,7 +400,7 @@ $("pxreset").onclick=async()=>{if(!confirm("Revenir aux prix d’origine des acc
 /* ================= Actualités ================= */
 const NP=()=>{const N=clone(CONT.news||{});N.add=Array.isArray(N.add)?N.add:[];N.edit=N.edit&&!Array.isArray(N.edit)?N.edit:{};N.hide=Array.isArray(N.hide)?N.hide:[];return N};
 let NCUR=null,NPH="";
-function drawNewsList(){$("nform").hidden=true;$("nlistc").hidden=false;const q=norm($("nq").value||""),N=NP();
+function drawNewsList(){sFerme();$("nform").hidden=true;$("nlistc").hidden=false;const q=norm($("nq").value||""),N=NP();
   const L=D.NEWS.filter(n=>!q||norm(n.t+" "+n.tag).includes(q));
   const cach=N.hide.length?`<div class="it" style="cursor:default"><b>${N.hide.length} actualité${N.hide.length>1?"s":""} masquée${N.hide.length>1?"s":""}</b><button class="btn g sm" type="button" id="nunhide">Tout réafficher</button></div>`:"";
   $("nlist").innerHTML=cach+L.slice(0,q?200:60).map(n=>`<button type="button" class="it" data-k="${n._a!=null?"a"+n._a:"o"+esc(n._o)}"><b>${esc(n.t)}</b>${n._a!=null?'<span class="tag a">ajoutée</span>':N.edit[n._o]?'<span class="tag m">modifiée</span>':"<span></span>"}<small>${esc(dlong(n.d))} · ${esc(n.sc)} · ${esc(n.tag)}</small></button>`).join("")+(L.length>60&&!q?`<p class="muted">… ${L.length-60} plus anciennes : utilisez la recherche.</p>`:"");
@@ -404,7 +410,7 @@ $("nlist").onclick=e=>{const b=e.target.closest(".it[data-k]");if(!b)return;cons
 $("nnew").onclick=()=>nOpen(null);$("nback").onclick=drawNewsList;
 const srcTxt=L=>(L||[]).map(([l,u])=>l+" | "+u).join("\n");
 const srcParse=t=>t.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(x=>x.length>=2&&/^https?:\/\//.test(x[x.length-1])).map(x=>[x.slice(0,-1).join(" | "),x[x.length-1]]);
-function nOpen(n){NCUR=n;$("nlistc").hidden=true;$("nform").hidden=false;scrollTo(0,0);const N=NP();
+function nOpen(n){sOuvre();NCUR=n;$("nlistc").hidden=true;$("nform").hidden=false;scrollTo(0,0);const N=NP();
   $("ntitle").textContent=n?"Modifier l’actualité":"Nouvelle actualité";
   $("n-t").value=n?n.t:"";$("n-s").value=n?n.s:"";$("n-tip").value=n?n.tip||"":"";$("n-d").value=n?n.d:today();$("n-sc").value=n?n.sc:"France";$("n-th").value=n?n.th:"Ordinateurs";$("n-tag").value=n?n.tag:"";$("n-urg").checked=!!(n&&n.urg);$("n-src").value=n?srcTxt(n.src):"";
   NPH=n&&n.ph||"";nPh();
@@ -432,14 +438,14 @@ const AP=()=>{const A=clone(CONT.arts||{});A.add=Array.isArray(A.add)?A.add:[];A
 let ACUR=null,APH="";
 const SVCS=[["services","Téléphones","Réparation de téléphone"],["services","Tablettes","Réparation de tablette"],["services","Ordinateurs","Réparation et dépannage d’ordinateur"],["services","Consoles","Réparation de console"],["services","Assistance","Assistance à domicile et à distance"],["boutique","Appareils","Voir les appareils de la boutique"],["boutique","Chargeurs et câbles","Voir les chargeurs et câbles"],["boutique","Protection","Voir les coques et protections"]];
 function ills(){return [...new Set(Object.keys(D.IMGV).filter(f=>f.endsWith("-1280.webp")).map(f=>f.replace(/-1280\.webp$/,"")))].sort()}
-function drawArtList(){$("aform").hidden=true;$("alistc").hidden=false;const A=AP();
+function drawArtList(){sFerme();$("aform").hidden=true;$("alistc").hidden=false;const A=AP();
   const cach=A.hide.length?`<div class="it" style="cursor:default"><b>${A.hide.length} article${A.hide.length>1?"s":""} masqué${A.hide.length>1?"s":""}</b><button class="btn g sm" type="button" id="aunhide">Tout réafficher</button></div>`:"";
   $("alist").innerHTML=cach+D.ARTS.map(a=>`<button type="button" class="it" data-s="${esc(a.s)}"><b>${esc(a.t)}</b>${a._a!=null?'<span class="tag a">ajouté</span>':A.edit[a.s]?'<span class="tag m">modifié</span>':"<span></span>"}<small>${esc(a.cat)} · ${esc(dlong(a.date))}</small></button>`).join("");
   if($("aunhide"))$("aunhide").onclick=async()=>{const A=AP();A.hide=[];try{await poser("arts",A,"Articles réaffichés.");drawArtList()}catch(err){flash(err.message,false)}}}
 $("alist").onclick=e=>{const b=e.target.closest(".it[data-s]");if(b)ouvrirArt(b.dataset.s)};
 function ouvrirArt(s){const a=D.ARTS.find(x=>x.s===s);if(a)aOpen(a)}
 $("anew").onclick=()=>aOpen(null);$("aback").onclick=drawArtList;
-function aOpen(a){ACUR=a;$("alistc").hidden=true;$("aform").hidden=false;scrollTo(0,0);const A=AP();
+function aOpen(a){sOuvre();ACUR=a;$("alistc").hidden=true;$("aform").hidden=false;scrollTo(0,0);const A=AP();
   $("atitle").textContent=a?"Modifier l’article":"Nouvel article";
   $("a-cats").innerHTML=[...new Set(D.ARTS.map(x=>x.cat))].map(c=>`<option value="${esc(c)}">`).join("");
   $("a-svc").innerHTML=SVCS.map(([k,c,l],i)=>`<option value="${i}">${esc(l)}</option>`).join("");

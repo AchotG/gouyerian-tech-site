@@ -17,6 +17,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && (isset($_GET['pj']) || isset($_GET['
   if (!$f || !is_file($path)) { http_response_code(404); exit('Fichier introuvable.'); }
   envoyer_fichier($path, $f['type'], $f['nom']);
 }
+/* Facture PDF d'une réparation (?facture=id) : ouverte depuis la fiche, réservée à l'atelier connecté */
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['facture'])) {
+  if (!connecte('gtadm')) { http_response_code(403); exit('Accès refusé.'); }
+  $s = db()->prepare('SELECT * FROM gt_reparations WHERE id = ?'); $s->execute([(int)$_GET['facture']]);
+  $fa = ($r = $s->fetch()) ? (facture_de($r) ?? facture_registre((string)$r['numero'], '', (int)$r['id'])) : null;
+  if (!$fa) { http_response_code(404); exit('Pas de facture pour cette réparation.'); }
+  envoyer_facture($fa, !empty($_GET['dl']));
+}
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('Méthode non autorisée.', 405);
 if (($_SERVER['HTTP_X_GT'] ?? '') !== '1') fail('Demande refusée.', 403);
 if (!https_ok()) fail('Ouvrez la page en https://', 403);
@@ -66,6 +74,51 @@ function details_contact(array $det, string $nom, string $tel, string $mail, ?st
   return $det;
 }
 
+/* Appareil rendu : le mode de paiement est obligatoire (une seule facture par réparation). Renvoie [mode, montant] ou null. */
+function remise_paiement(array $r, string $etape, array $d): ?array {
+  if ($etape !== 'rendu' || !empty($r['facture'])) return null;
+  $mode = txt($d['paiement'] ?? '', 20);
+  if (!isset(MODES_PAIEMENT[$mode])) fail('Choisissez le mode de paiement du client avant de rendre l’appareil.');
+  if ($mode === 'gratuit') return [$mode, 0.0];
+  $m = str_replace([' ', "\u{202F}", "\u{00A0}", '€'], '', (string)($d['montant'] ?? ''));
+  $m = (float)str_replace(',', '.', $m);
+  if ($m <= 0) fail('Indiquez le montant payé par le client.');
+  if ($m > 100000) fail('Montant payé invalide.');
+  return [$mode, round($m, 2)];
+}
+
+/* Regroupe tout ce que l'atelier connaît d'un client. Clé : « e:adresse e-mail », sinon « t:numéro » (chiffres). */
+function fichier_clients(): array {
+  $pdo = db();
+  $chiffres = fn($t) => (($x = preg_replace('/\D/', '', (string)$t)) !== null && strlen($x) >= 9) ? substr($x, -9) : '';
+  $L = [];
+  foreach ($pdo->query('SELECT id, email, nom, telephone, adresse, cree_le, vu_le FROM gt_clients')->fetchAll() as $x) $L[] = ['src' => 'c', 'x' => $x, 'le' => (string)($x['vu_le'] ?: $x['cree_le'])];
+  foreach ($pdo->query('SELECT id, email, nom, telephone, adresse, cree_le, maj_le FROM gt_reparations')->fetchAll() as $x) $L[] = ['src' => 'r', 'x' => $x, 'le' => (string)$x['maj_le']];
+  foreach ($pdo->query('SELECT id, email, nom, telephone, type, details, cree_le, maj_le FROM gt_demandes')->fetchAll() as $x) $L[] = ['src' => 'd', 'x' => $x, 'le' => (string)$x['maj_le']];
+  usort($L, fn($a, $b) => strcmp($a['le'], $b['le']));   // du plus ancien au plus récent : les dernières coordonnées gagnent
+  $tel2cle = [];
+  foreach ($L as $l) { $e = strtolower(trim((string)$l['x']['email'])); $t = $chiffres($l['x']['telephone']); if ($e !== '' && $t !== '') $tel2cle[$t] = "e:$e"; }
+  $C = [];
+  foreach ($L as $l) {
+    $x = $l['x']; $e = strtolower(trim((string)$x['email'])); $t = $chiffres($x['telephone']);
+    $cle = $e !== '' && filter_var($e, FILTER_VALIDATE_EMAIL) ? "e:$e" : ($t !== '' ? ($tel2cle[$t] ?? "t:$t") : '');
+    if ($cle === '') continue;
+    $c = $C[$cle] ?? ['cle' => $cle, 'nom' => '', 'email' => '', 'telephone' => '', 'adresse' => '', 'espace' => false, 'nb_rep' => 0, 'nb_achats' => 0, 'nb_dem' => 0, 'premier' => $l['le'], 'dernier' => '', '_reps' => [], '_dems' => []];
+    if (trim((string)$x['nom']) !== '' && !($c['espace'] && $l['src'] !== 'c')) $c['nom'] = trim((string)$x['nom']);
+    if ($e !== '') $c['email'] = $e;
+    if (trim((string)$x['telephone']) !== '') $c['telephone'] = trim((string)$x['telephone']);
+    $adr = $l['src'] === 'd' ? adresse_de(json_decode((string)$x['details'], true) ?: []) : trim((string)($x['adresse'] ?? ''));
+    if ($adr !== '') $c['adresse'] = $adr;
+    if ($l['src'] === 'c') $c['espace'] = true;
+    if ($l['src'] === 'r') { $c['nb_rep']++; $c['_reps'][] = (int)$x['id']; }
+    if ($l['src'] === 'd') { $c['_dems'][] = (int)$x['id']; if ($x['type'] === 'commande') $c['nb_achats']++; else $c['nb_dem']++; }
+    $c['dernier'] = max($c['dernier'], $l['le']);
+    $C[$cle] = $c;
+  }
+  uasort($C, fn($a, $b) => strcmp($b['dernier'], $a['dernier']));
+  return $C;
+}
+
 /* Photos de l'état de l'appareil (réservées à l'atelier) */
 function photos_de(array $r): array { return json_decode((string)($r['photos'] ?? ''), true) ?: []; }
 function ajouter_photos(int $id, array $nouvelles): void {
@@ -80,6 +133,7 @@ function vue(array $r, bool $complet = false): array {
     'id' => (int)$r['id'], 'numero' => $r['numero'], 'nom' => $r['nom'], 'telephone' => $r['telephone'], 'email' => $r['email'],
     'avis_email' => (bool)(int)$r['avis_email'], 'appareil' => $r['appareil'], 'etape' => $r['etape'],
     'libelle' => ETAPES[$r['etape']][0] ?? $r['etape'], 'prix' => $r['prix'], 'maj_le' => $r['maj_le'], 'cree_le' => $r['cree_le'],
+    'facture' => (string)($r['facture_num'] ?? ''), 'paiement_mode' => (string)($r['paiement_mode'] ?? ''),
     'devis_etat' => (string)$r['devis_etat'], 'devis_vu' => (bool)(int)$r['devis_vu'], 'garantie_mois' => (int)$r['garantie_mois'], 'garantie_fin' => fin_garantie($r),
     'non_lus' => non_lus((int)$r['id']),
   ];
@@ -417,6 +471,35 @@ switch ($action) {
     $pdo->prepare('UPDATE gt_demandes SET statut = ?, note_interne = ?, maj_le = ? WHERE id = ?')->execute([$statut, $note, now(), $dm['id']]);
     out(['ok' => true, 'demande' => vue_demande(demande((int)$dm['id']), true)]);
 
+  /* Fichier clients : tous les clients (espace client, réparations, demandes, achats), regroupés par e-mail, sinon par téléphone */
+  case 'clients':
+    out(['ok' => true, 'clients' => array_values(array_map(fn($c) => array_diff_key($c, ['_reps' => 1, '_dems' => 1]), fichier_clients()))]);
+
+  case 'client':
+    $cle = txt($d['cle'] ?? '', 200);
+    $all = fichier_clients();
+    if (!isset($all[$cle])) fail('Client introuvable.', 404);
+    $c = $all[$cle];
+    $ids = fn($l) => $l ? implode(',', array_map('intval', $l)) : '0';
+    $reps = $pdo->query('SELECT * FROM gt_reparations WHERE id IN (' . $ids($c['_reps']) . ') ORDER BY cree_le DESC')->fetchAll();
+    $dems = $pdo->query('SELECT * FROM gt_demandes WHERE id IN (' . $ids($c['_dems']) . ') ORDER BY cree_le DESC')->fetchAll();
+    $achats = []; $autres = [];
+    foreach ($dems as $x) {
+      $det = json_decode((string)$x['details'], true) ?: [];
+      $art = []; foreach ($det as $k => $v) if (preg_match('/^Article \d+$/u', (string)$k) && is_scalar($v)) $art[] = (string)$v;
+      $pay = paiements_de('demande_id', (int)$x['id']);
+      $v = ['id' => (int)$x['id'], 'ref' => $x['ref'], 'type' => $x['type'], 'sujet' => $x['sujet'], 'statut' => STATUTS_DEMANDE[$x['statut']] ?? $x['statut'],
+        'traitee' => in_array($x['statut'], ['traitee', 'archivee'], true), 'cree_le' => $x['cree_le'], 'articles' => $art,
+        'total' => (string)($det['Total estimé'] ?? ''), 'retrait' => (string)($det['Retrait'] ?? ''),
+        'paye' => (bool)array_filter($pay, fn($p) => ($p['statut'] ?? '') === 'paye')];
+      if ($x['type'] === 'commande') $achats[] = $v; else $autres[] = $v;
+    }
+    unset($c['_reps'], $c['_dems']);
+    out(['ok' => true, 'client' => $c, 'achats' => $achats, 'demandes' => $autres,
+      'reparations' => array_map(fn($r) => ['id' => (int)$r['id'], 'numero' => $r['numero'], 'appareil' => $r['appareil'], 'etape' => $r['etape'],
+        'libelle' => ETAPES[$r['etape']][0] ?? $r['etape'], 'prix' => $r['prix'], 'cree_le' => $r['cree_le'], 'clos_le' => $r['clos_le'],
+        'facture' => (string)($r['facture_num'] ?? ''), 'paiement' => MODES_PAIEMENT[$r['paiement_mode'] ?? ''] ?? '', 'garantie_fin' => fin_garantie($r)], $reps)]);
+
   case 'demande_contact':  /* corriger nom, téléphone, e-mail, adresse d'une demande (devis, etc.) */
     $dm = demande((int)($d['id'] ?? 0));
     $nom = txt($d['nom'] ?? '', 120); $tel = txt($d['telephone'] ?? '', 40); $mail = strtolower(txt($d['email'] ?? '', 190));
@@ -450,9 +533,12 @@ switch ($action) {
     if ($f['adresse'] === '' && !empty($d['demande_id'])) { $q = $pdo->prepare('SELECT details FROM gt_demandes WHERE id = ?'); $q->execute([(int)$d['demande_id']]); $f['adresse'] = adresse_de(json_decode((string)$q->fetchColumn(), true) ?: []); }
     $photos = recevoir_pj(12, true);  /* photos de l'état de l'appareil, prises au dépôt */
     $mois = date('ym');
-    $s = $pdo->prepare('SELECT COUNT(*) FROM gt_reparations WHERE numero LIKE ?');
-    $s->execute(["GT-$mois-%"]);
-    $n = (int)$s->fetchColumn() + 1;
+    /* numéro suivant : jamais celui d'une réparation effacée (une facture du registre peut le porter) */
+    $n = 1;
+    foreach (['SELECT numero FROM gt_reparations WHERE numero LIKE ?', 'SELECT numero_rep FROM gt_factures WHERE numero_rep LIKE ?'] as $sql) {
+      $s = $pdo->prepare($sql); $s->execute(["GT-$mois-%"]);
+      foreach ($s->fetchAll(PDO::FETCH_COLUMN) as $x) $n = max($n, (int)substr((string)$x, strlen("GT-$mois-")) + 1);
+    }
     $id = 0;
     for ($i = 0; $i < 20 && !$id; $i++, $n++) {
       $numero = sprintf('GT-%s-%03d', $mois, $n);
@@ -482,9 +568,11 @@ switch ($action) {
     $etape = txt($d['etape'] ?? '', 20);
     if (!isset(ETAPES[$etape])) fail('Étape inconnue.');
     $note = txt($d['note'] ?? '', 1000);
-    $mail = !empty($d['mail']) ? mail_etape($r, $etape, $note, true) : false;
+    $pai = remise_paiement($r, $etape, $d);
     $pdo->prepare('UPDATE gt_reparations SET etape = ?, maj_le = ?, clos_le = ?, devis_etat = ? WHERE id = ?')
       ->execute([$etape, now(), in_array($etape, CLOS, true) ? now() : null, $etape === 'devis' ? 'attente' : (string)$r['devis_etat'], $r['id']]);
+    if ($pai) creer_facture(fiche((int)$r['id']), $pai[0], $pai[1]);
+    $mail = !empty($d['mail']) ? mail_etape(fiche((int)$r['id']), $etape, $note, true) : false;
     $pdo->prepare('INSERT INTO gt_historique (reparation_id, etape, note, le, mail) VALUES (?, ?, ?, ?, ?)')
       ->execute([$r['id'], $etape, $note, now(), $mail ? 1 : 0]);
     out(['ok' => true, 'fiche' => vue(fiche((int)$r['id']), true), 'mail' => $mail]);
@@ -533,8 +621,10 @@ switch ($action) {
     if (($d['etape'] ?? '') !== '') {
       $etape = txt($d['etape'], 20);
       if (!isset(ETAPES[$etape])) fail('Étape inconnue.');
+      $pai = remise_paiement($r, $etape, $d);
       $pdo->prepare('UPDATE gt_reparations SET etape = ?, maj_le = ?, clos_le = ?, devis_etat = ? WHERE id = ?')
         ->execute([$etape, now(), in_array($etape, CLOS, true) ? now() : null, $etape === 'devis' ? 'attente' : (string)fiche((int)$r['id'])['devis_etat'], $r['id']]);
+      if ($pai) creer_facture(fiche((int)$r['id']), $pai[0], $pai[1]);
     }
     if (!$tr && $etape === '' && empty($d['travaux'])) fail('Rien à enregistrer.');
     $r2 = fiche((int)$r['id']);

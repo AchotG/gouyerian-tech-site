@@ -54,6 +54,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box
 .tvr .tvp{position:relative}.tvr .tvp input{padding-right:28px;text-align:right}.tvr .tvp:after{content:"€";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .tvx{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:1.2rem;cursor:pointer}
 .tvtot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,var(--surface));border:1px solid var(--line)}.tvtot span{font-weight:600}.tvtot b{font-size:1.35rem;margin-left:auto}.tvtot small{flex-basis:100%;text-align:right;color:var(--muted)}
+.pmode{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+#vcli .card,#vclis .card{grid-template-columns:minmax(0,1fr)}#clihist{white-space:normal;text-align:center;padding:10px 18px;line-height:1.3}
 .tvm{display:grid;gap:8px;margin:0 0 12px}.tvm label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}.tvm label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}.tvm label{display:flex!important;grid-template-columns:none;text-align:left}.tvm input[type=radio]{width:20px!important;height:20px;min-height:0;flex:none;margin:2px 0 0;padding:0;accent-color:var(--acc)}.tvm label>span{flex:1;min-width:0}.tvm b{display:block}.tvm small{color:var(--muted)}
 .tvst{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f59e0b 14%,transparent);border:1px solid color-mix(in srgb,#f59e0b 40%,transparent);font-weight:600}.tvst.ok{background:color-mix(in srgb,#22c55e 12%,transparent);border-color:color-mix(in srgb,#22c55e 40%,transparent)}.tvst.no{background:color-mix(in srgb,#ef4444 12%,transparent);border-color:color-mix(in srgb,#ef4444 40%,transparent)}
 .chk input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--acc)}
@@ -61,6 +63,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box
 .chips button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:500 .9rem system-ui,sans-serif;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .list{display:grid;gap:10px}
+.clih{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px;align-items:start}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;box-shadow:var(--elev)}
 .it:hover{border-color:var(--acc)}
 .it b{overflow-wrap:anywhere}.it .n{font:600 .82rem ui-monospace,Consolas,monospace;color:var(--acc)}
@@ -189,7 +192,7 @@ a{color:var(--acc)}
   </form>
 
   <!-- Onglets -->
-  <nav class="tabs" id="tabs" hidden><button type="button" data-t="dem" aria-pressed="true">Demandes <span class="cnt" id="ndem"></span></button><button type="button" data-t="rep" aria-pressed="false">Réparations <span class="cnt" id="nrep"></span></button><button type="button" data-t="msg" aria-pressed="false">💬 Messages <span class="cnt" id="nmsg"></span></button><button type="button" data-t="pay" aria-pressed="false">💳 Paiements</button><a class="tabl" href="/gestion/site.html">🌐 Gestion du site</a></nav>
+  <nav class="tabs" id="tabs" hidden><button type="button" data-t="dem" aria-pressed="true">Demandes <span class="cnt" id="ndem"></span></button><button type="button" data-t="rep" aria-pressed="false">Réparations <span class="cnt" id="nrep"></span></button><button type="button" data-t="msg" aria-pressed="false">💬 Messages <span class="cnt" id="nmsg"></span></button><button type="button" data-t="pay" aria-pressed="false">💳 Paiements</button><button type="button" data-t="cli" aria-pressed="false">👥 Clients</button><a class="tabl" href="/gestion/site.html">🌐 Gestion du site</a></nav>
 
   <!-- Demandes à traiter -->
   <section id="vdem" hidden>
@@ -233,6 +236,24 @@ a{color:var(--acc)}
     </section>
   </section>
   <!-- Paiements : historique complet -->
+  <!-- Fichier clients -->
+  <section id="vclis" hidden>
+    <div class="card">
+      <h2 style="margin:0">👥 Tous les clients <span class="muted" id="clin" style="font-weight:500"></span></h2>
+      <input type="search" id="cliq" placeholder="Rechercher : nom, téléphone, e-mail, adresse" autocomplete="off" aria-label="Rechercher un client">
+      <div class="list" id="cliitems"></div>
+    </div>
+  </section>
+  <section id="vcli" hidden>
+    <div class="cbar"><button class="cbk" type="button" id="cliback"><span aria-hidden="true" style="font-size:1.35rem;line-height:.8">‹</span>Clients</button><b id="clititle">Client</b></div>
+    <div class="card" style="margin-top:12px"><h2 style="margin:0" id="clinom"></h2><p class="muted" id="clisub" style="margin:0"></p><dl class="kv" id="clico"></dl><div id="cligps"></div>
+      <button class="btn" type="button" id="clihist">📜 Voir l’historique des achats et des réparations</button></div>
+    <div class="clih" id="clih" hidden>
+      <div class="card"><h2 style="margin:0">🛍️ Achats <span class="muted" id="clina"></span></h2><div class="list" id="cliach"></div></div>
+      <div class="card"><h2 style="margin:0">🔧 Réparations <span class="muted" id="clinr"></span></h2><div class="list" id="clirep"></div></div>
+      <div class="card" id="clidemc" hidden><h2 style="margin:0">📨 Autres demandes <span class="muted" id="clind"></span></h2><div class="list" id="clidem"></div></div>
+    </div>
+  </section>
   <section id="vpays" hidden>
     <div class="paytot" id="paytot"></div>
     <div class="card"><h2>Historique des paiements en ligne</h2>
@@ -344,6 +365,12 @@ a{color:var(--acc)}
     <div class="card savebar" style="margin-top:14px">
       <h2>✉️ Enregistrer et prévenir le client</h2>
       <ul class="sum" id="ssum"></ul>
+      <div id="spay" hidden>
+        <h3 style="margin:4px 0 8px;font-size:1rem">💳 Comment le client a-t-il payé ?</h3>
+        <div class="tvm pmode" role="radiogroup" aria-label="Mode de paiement" id="pmodes"></div>
+        <label id="pmontl"><span>Montant payé (€)</span><input id="pmont" type="text" inputmode="decimal" maxlength="12" autocomplete="off"></label>
+        <p class="muted" style="margin:6px 0 10px;font-size:.85rem">Une facture acquittée (n°, mode de paiement, garantie) est créée et jointe à l’e-mail « rendu ». Elle ne pourra plus être modifiée ensuite.</p>
+      </div>
       <label><span>Message au client <small>(facultatif, visible dans le suivi et l’e-mail)</small></span><textarea id="snote" maxlength="1000" placeholder="Ex. : En démontant, la batterie est gonflée : il faut aussi la remplacer."></textarea></label>
       <label class="chk"><input type="checkbox" id="smail"><span id="smail-l">Envoyer l’e-mail au client</span></label>
       <button class="btn" type="button" id="ssave" disabled>Enregistrer</button>
@@ -404,8 +431,12 @@ document.addEventListener("input",()=>{if(FLASH_ERR||FLASH_OK)flash("")},true);
 function gps(box,adr){if(!adr){box.innerHTML="";return}const q=encodeURIComponent(adr);
   box.innerHTML=`<div class="gps"><div class="gps-a"><span aria-hidden="true">📍</span><div><small>Adresse du client</small><b>${esc(adr)}</b></div></div><div class="gps-b"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving">🧭 S’y rendre · Google Maps</a><a class="btn g" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=${q}&dirflg=d">Plans</a><a class="btn g" target="_blank" rel="noopener" href="https://waze.com/ul?q=${q}&navigate=yes">Waze</a><button class="btn g" type="button" data-cp="${esc(adr)}">Copier</button></div></div>`;
   box.querySelector("[data-cp]").onclick=async e=>{try{await navigator.clipboard.writeText(adr);e.target.textContent="Copiée ✓"}catch{e.target.textContent="Copie impossible"}setTimeout(()=>{e.target.textContent="Copier"},1800)}}
-function show(v){if(v!==ECRAN&&(FLASH_OK||FLASH_ERR))flash("");ECRAN=v;["login","liste","form","fiche","dem","dfiche","msgs","chat","pays","pay"].forEach(x=>$("v"+x).hidden=x!==v);$("bnew").hidden=$("bout").hidden=v==="login";$("tabs").hidden=!(v==="liste"||v==="dem"||v==="msgs"||v==="pays");
-  const t={dem:"dem",liste:"rep",msgs:"msg",pays:"pay"}[v];$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));scrollTo(0,0)}
+/* Bouton retour du téléphone / navigateur : revient à l'écran précédent de la gestion au lieu de quitter la page */
+const SOUS={fiche:"bback",dfiche:"dback",chat:"cback",pay:"pback",cli:"cliback",form:"fcancel"};let PUSHED=false,IGN=false;
+addEventListener("popstate",()=>{if(IGN){IGN=false;return}PUSHED=false;const b=SOUS[ECRAN];if(b)$(b).click()});
+function hist(v){if(SOUS[v]){if(!PUSHED){history.pushState({gt:v},"");PUSHED=true}}else if(PUSHED){PUSHED=false;IGN=true;history.back()}}
+function show(v){if(v!==ECRAN&&(FLASH_OK||FLASH_ERR))flash("");hist(v);ECRAN=v;["login","liste","form","fiche","dem","dfiche","msgs","chat","pays","pay","clis","cli"].forEach(x=>$("v"+x).hidden=x!==v);$("bnew").hidden=$("bout").hidden=v==="login";$("tabs").hidden=!(v==="liste"||v==="dem"||v==="msgs"||v==="pays"||v==="clis");
+  if(v!=="fiche"&&v!=="dfiche"&&v!=="cli"&&v!=="form")RET=null;if(v==="fiche")$("bback").textContent=RET?"← Client":"← Liste";if(v==="dfiche")$("dback").textContent=RET?"← Client":"← Demandes";const t={dem:"dem",liste:"rep",msgs:"msg",pays:"pay",clis:"cli"}[v];$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));scrollTo(0,0)}
 
 /* Connexion */
 $("vlogin").addEventListener("submit",async e=>{e.preventDefault();try{await api("connexion",{mdp:$("mdp").value});$("mdp").value="";flash("");await accueil()}catch(err){flash(err.message,false)}});
@@ -481,8 +512,8 @@ function coordClic(box,get,save){box.addEventListener("click",e=>{const b=e.targ
   const v=dd.querySelector("input").value.trim();dd.querySelector("[data-cok]").disabled=true;
   save(k,v).catch(err=>{flash(err.message,false);const x=dd.querySelector("[data-cok]");if(x)x.disabled=false})})}
 function rendre(f){
-  FICHE=f;SEL=null;$("fnum").textContent=f.numero;$("fapp").textContent=f.appareil;$("ftag").className="tag "+f.etape;$("ftag").textContent=f.libelle;
-  $("finfo").innerHTML=coord(f,"nom")+coord(f,"telephone")+coord(f,"email")+coord(f,"adresse")+`${f.prix?`<dt>Prix</dt><dd>${esc(f.prix)}</dd>`:""}${f.etape==="devis"?`<dt>Devis</dt><dd>${f.devis_etat==="accepte"?"<b style='color:var(--ok)'>✓ Accepté par le client</b>":f.devis_etat==="refuse"?"<b style='color:var(--bad)'>✗ Refusé par le client</b>":"En attente de la réponse du client"}</dd>`:""}${f.garantie_mois?`<dt>Garantie</dt><dd>${f.garantie_mois} mois${f.garantie_fin?" · jusqu’au "+new Date(f.garantie_fin+"T12:00").toLocaleDateString("fr-FR"):""}</dd>`:""}${f.panne?`<dt>Panne</dt><dd>${esc(f.panne)}</dd>`:""}${f.note_interne?`<dt>Note interne</dt><dd>${esc(f.note_interne)}</dd>`:""}<dt>Code client</dt><dd class="code">${esc(f.code)}</dd><dt>Créée</dt><dd>${dt(f.cree_le)}</dd>`;
+  FICHE=f;SEL=null;payInit(f);$("fnum").textContent=f.numero;$("fapp").textContent=f.appareil;$("ftag").className="tag "+f.etape;$("ftag").textContent=f.libelle;
+  $("finfo").innerHTML=coord(f,"nom")+coord(f,"telephone")+coord(f,"email")+coord(f,"adresse")+(f.facture?`<dt>Facture</dt><dd><a href="/api/gestion.php?facture=${f.id}" target="_blank" rel="noopener">📄 ${esc(f.facture)} (PDF)</a></dd>`:"")+`${f.prix?`<dt>Prix</dt><dd>${esc(f.prix)}</dd>`:""}${f.etape==="devis"?`<dt>Devis</dt><dd>${f.devis_etat==="accepte"?"<b style='color:var(--ok)'>✓ Accepté par le client</b>":f.devis_etat==="refuse"?"<b style='color:var(--bad)'>✗ Refusé par le client</b>":"En attente de la réponse du client"}</dd>`:""}${f.garantie_mois?`<dt>Garantie</dt><dd>${f.garantie_mois} mois${f.garantie_fin?" · jusqu’au "+new Date(f.garantie_fin+"T12:00").toLocaleDateString("fr-FR"):""}</dd>`:""}${f.panne?`<dt>Panne</dt><dd>${esc(f.panne)}</dd>`:""}${f.note_interne?`<dt>Note interne</dt><dd>${esc(f.note_interne)}</dd>`:""}<dt>Code client</dt><dd class="code">${esc(f.code)}</dd><dt>Créée</dt><dd>${dt(f.cree_le)}</dd>`;
   $("bresend").hidden=!f.avis_email;gps($("fgps"),f.adresse);tvInit(f);drawPh(f);
   payPanel($("fpay"),"r:"+f.id,f.paiements||[],f.email,prixNum(f.prix),"Réparation "+f.appareil+" ("+f.numero+")",()=>ouvrir(f.id));
   $("steps").innerHTML=PARCOURS.map(k=>{const e=ETAPES.find(x=>x.etape===k);return `<button type="button" data-e="${k}" aria-pressed="false" class="${k===f.etape?"cur":""}">${esc(e?e.libelle:k)}</button>`}).join("");
@@ -497,15 +528,26 @@ function rendre(f){
   $("bon").innerHTML=`<h2>Gouyerian Tech · Bon de dépôt</h2><p>1 route de Segonzac, 16130 Saint-Fort-sur-le-Né · 06 05 79 48 94</p><div class="box"><p>Numéro de suivi : <b class="code">${esc(f.numero)}</b></p><p>Code : <b class="code">${esc(f.code)}</b></p><p>Suivez votre réparation sur <b>gouyerian-tech.fr/suivi</b></p></div><div class="box"><p>Client : ${esc(f.nom)}${f.telephone?" · "+esc(f.telephone):""}</p><p>Appareil : ${esc(f.appareil)}</p>${f.panne?`<p>Demande : ${esc(f.panne)}</p>`:""}${f.prix?`<p>Prix annoncé : ${esc(f.prix)}</p>`:""}<p>Déposé le ${new Date(f.cree_le.replace(" ","T")).toLocaleDateString("fr-FR")}</p></div><p style="margin-top:12px;font-size:12px">Conservez ce bon : il est demandé pour récupérer l’appareil. Conditions générales de vente : gouyerian-tech.fr/cgv</p>`;
 }
 $("steps").onclick=e=>{const b=e.target.closest("button");if(!b)return;SEL=SEL===b.dataset.e?null:b.dataset.e;$("steps").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.e===SEL));sMaj()};
+/* Appareil rendu : mode de paiement obligatoire, facture jointe à l'e-mail */
+const PMODES=[["especes","💶 Espèces"],["cb","💳 Carte bancaire"],["sumup","🌐 Payé en ligne (SumUp)"],["virement","🏦 Virement"],["cheque","🧾 Chèque"],["gratuit","🎁 Rien à payer (garantie, geste)"]];
+$("pmodes").innerHTML=PMODES.map(([v,l])=>`<label><input type="radio" name="pmode" value="${v}"><span><b>${l}</b></span></label>`).join("");
+$("pmodes").addEventListener("change",()=>{$("pmontl").hidden=(document.querySelector('input[name="pmode"]:checked')||{}).value==="gratuit";sMaj()});
+$("pmont").addEventListener("input",()=>sMaj());
+function payInit(f){document.querySelectorAll('input[name="pmode"]').forEach(x=>x.checked=false);
+  const paye=(f.paiements||[]).some(p=>p.statut==="paye");if(paye)document.querySelector('input[name="pmode"][value="sumup"]').checked=true;
+  $("pmont").value=prixNum(f.prix).replace(".",",");$("pmontl").hidden=false}
+const pMode=()=>(document.querySelector('input[name="pmode"]:checked')||{}).value||"";
 /* Un seul bouton en bas : ce qui sera enregistré et envoyé */
 let TV0="";
 const tvSig=()=>JSON.stringify(TV.map(x=>[String(x.l).trim(),tvNum(x.p)]).filter(x=>x[0]||x[1]));
 function sMaj(){if(!FICHE)return;const m=(document.querySelector('input[name="tvm"]:checked')||{}).value||"interne",chg=tvSig()!==TV0,f=FICHE,L=[];
   if(chg||m!=="interne")L.push(m==="interne"?"💶 Prix "+$("tvtot").textContent+" enregistré sans prévenir le client (visible dans son suivi)":m==="accord"?"💶 Nouveau devis "+$("tvtot").textContent+" : le client doit l’accepter":"💶 Prix "+$("tvtot").textContent+" : le client est prévenu du changement");
   if(SEL){const e=ETAPES.find(x=>x.etape===SEL);L.push("🔧 Nouvelle étape : "+(e?e.libelle:SEL))}
+  const rend=SEL==="rendu"&&!f.facture,pm=pMode();$("spay").hidden=!rend;
+  if(rend)L.push(pm?"🧾 Facture : "+PMODES.find(x=>x[0]===pm)[1].replace(/^\S+ /,"")+(pm==="gratuit"?"":" · "+(tvNum($("pmont").value)?tvEur(tvNum($("pmont").value)):"montant à indiquer")):"🧾 Choisissez le mode de paiement ci-dessous");
   const vu=!!SEL||m!=="interne",mail=vu&&$("smail").checked&&!!f.email;
   $("ssum").innerHTML=L.length?L.map(x=>"<li>"+esc(x)+"</li>").join(""):"<li class='muted'>Changez le prix ou choisissez une étape.</li>";
-  $("ssave").disabled=!L.length;$("smail").disabled=!f.email||!vu;
+  $("ssave").disabled=!L.length||(rend&&(!pm||(pm!=="gratuit"&&!tvNum($("pmont").value))));$("smail").disabled=!f.email||!vu;
   $("ssave").textContent=mail?"Enregistrer et envoyer le mail":"Enregistrer"}
 $("smail").onchange=sMaj;
 /* ---------- Prix et travaux (détail ligne par ligne) ---------- */
@@ -528,10 +570,38 @@ function tvInit(f){TV=(f.travaux||[]).map(x=>({l:x.l,p:String(x.p).replace(".","
   else if(f.devis_etat==="refuse"){st.className="tvst no";st.textContent="✕ Devis refusé par le client";st.hidden=false}else st.hidden=true;
   document.querySelector('input[name="tvm"][value="accord"]').disabled=fin;tvDraw();tvMode()}
 $("ssave").onclick=async()=>{if(!FICHE)return;const m=document.querySelector('input[name="tvm"]:checked').value,chg=tvSig()!==TV0,b=$("ssave");b.disabled=true;
-  try{const j=await api("maj",{id:FICHE.id,travaux:chg||m!=="interne",mode:m,lignes:TV,etape:SEL||"",note:$("snote").value,mail:$("smail").checked&&!$("smail").disabled});rendre(j.fiche);
-    flash("Enregistré."+(m==="accord"?" Le client doit maintenant accepter le nouveau devis.":"")+(j.mail?" Un e-mail envoyé au client.":""))}
+  try{const j=await api("maj",{id:FICHE.id,travaux:chg||m!=="interne",mode:m,lignes:TV,etape:SEL||"",note:$("snote").value,mail:$("smail").checked&&!$("smail").disabled,paiement:pMode(),montant:$("pmont").value});const fac=SEL==="rendu"&&!FICHE.facture&&j.fiche.facture;rendre(j.fiche);
+    flash("Enregistré."+(fac?" Facture "+j.fiche.facture+" créée.":"")+(m==="accord"?" Le client doit maintenant accepter le nouveau devis.":"")+(j.mail?" Un e-mail envoyé au client.":""))}
   catch(err){flash(err.message,false);b.disabled=false}};
 /* Bulles d'une conversation (fiche réparation et onglet Messages) */
+/* ---------- Fichier clients ---------- */
+let CLIS=[],CLI=null,RET=null;
+const fd=d=>d?new Date(d.replace(" ","T")).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"";
+async function clients(){const j=await api("clients");CLIS=j.clients;drawClis()}
+/* recherche sans accents ; téléphone comparé en format national (+33 6… = 06…) */
+const sansAcc=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),telNat=t=>{const d=String(t||"").replace(/\D/g,"");return d.length===11&&d.startsWith("33")?"0"+d.slice(2):d};
+function drawClis(){const q=sansAcc($("cliq").value.trim()),qv=$("cliq").value.trim(),qd=/^\+33/.test(qv)?"0"+qv.replace(/\D/g,"").slice(2):telNat(qv);
+  const L=CLIS.filter(c=>!q||sansAcc([c.nom,c.email,c.adresse].join(" ")).includes(q)||(qd.length>=3&&telNat(c.telephone).includes(qd)));
+  $("clin").textContent="("+CLIS.length+")";
+  $("cliitems").innerHTML=L.length?L.map(c=>`<button type="button" class="it" data-cle="${esc(c.cle)}"><b>${esc(c.nom||c.email||c.telephone)}${c.espace?' <span class="tag prete" title="A créé son espace client">Espace client</span>':""}</b><span class="n">${fd(c.dernier)}</span><small>${[c.telephone,c.email].filter(Boolean).map(esc).join(" · ")}${c.adresse?"<br>"+esc(c.adresse):""}<br>🔧 ${c.nb_rep} réparation${c.nb_rep>1?"s":""} · 🛍️ ${c.nb_achats} achat${c.nb_achats>1?"s":""}${c.nb_dem?" · 📨 "+c.nb_dem+" demande"+(c.nb_dem>1?"s":""):""}</small></button>`).join(""):`<p class="muted">${q?"Aucun client ne correspond.":"Aucun client pour l’instant."}</p>`}
+$("cliq").oninput=drawClis;
+$("cliitems").onclick=e=>{const b=e.target.closest("[data-cle]");if(b)ouvrirClient(b.dataset.cle)};
+async function ouvrirClient(cle,hist){try{const j=await api("client",{cle});CLI=j;const c=j.client;
+  $("clititle").textContent=c.nom||c.email||c.telephone;$("clinom").textContent=c.nom||"Client sans nom";
+  $("clisub").textContent="Client depuis le "+fd(c.premier)+(c.espace?" · a créé son espace client":"");
+  const tel=c.telephone?`<a href="tel:${esc(c.telephone.replace(/[^\d+]/g,""))}">${esc(c.telephone)}</a>`:'<span class="muted">Non renseigné</span>';
+  $("clico").innerHTML=`<dt>Téléphone</dt><dd>${tel}</dd><dt>E-mail</dt><dd>${c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'<span class="muted">Non renseigné</span>'}</dd><dt>Adresse</dt><dd>${c.adresse?esc(c.adresse):'<span class="muted">Non renseignée</span>'}</dd>`;
+  gps($("cligps"),c.adresse);
+  $("clina").textContent="("+j.achats.length+")";$("clinr").textContent="("+j.reparations.length+")";$("clind").textContent="("+j.demandes.length+")";
+  $("cliach").innerHTML=j.achats.length?j.achats.map(a=>`<button type="button" class="it" data-did="${a.id}"><b>${a.articles.length?esc(a.articles.join(" · ")):esc(a.sujet)}</b><span class="n">${fd(a.cree_le)}</span><small>${esc(a.ref)} · ${esc(a.statut)}${a.total?" · "+esc(a.total):""}${a.paye?" · ✓ payé en ligne":""}${a.retrait?"<br>"+esc(a.retrait):""}</small></button>`).join(""):'<p class="muted">Aucun achat.</p>';
+  $("clirep").innerHTML=j.reparations.length?j.reparations.map(r=>`<button type="button" class="it" data-rid="${r.id}"><b>${esc(r.appareil)}</b><span class="tag ${esc(r.etape)}">${esc(r.libelle)}</span><small>${esc(r.numero)} · ${fd(r.cree_le)}${r.prix?" · "+esc(r.prix):""}${r.facture?" · 📄 "+esc(r.facture)+(r.paiement?" ("+esc(r.paiement)+")":""):""}${r.garantie_fin?" · garantie jusqu’au "+fd(r.garantie_fin):""}</small></button>`).join(""):'<p class="muted">Aucune réparation.</p>';
+  $("clidemc").hidden=!j.demandes.length;
+  $("clidem").innerHTML=j.demandes.map(a=>`<button type="button" class="it" data-did="${a.id}"><b>${esc(a.sujet)}</b><span class="n">${fd(a.cree_le)}</span><small>${esc(a.ref)} · ${esc(a.statut)}</small></button>`).join("");
+  $("clih").hidden=!hist;$("clihist").hidden=!!hist;show("cli")}catch(err){flash(err.message,false)}}
+$("clihist").onclick=()=>{$("clih").hidden=false;$("clihist").hidden=true;$("clih").scrollIntoView({behavior:"smooth",block:"start"})};
+$("clih").onclick=e=>{const b=e.target.closest(".it");if(!b)return;RET=CLI.client.cle;if(b.dataset.rid)ouvrir(+b.dataset.rid);else ouvrirDemande(+b.dataset.did)};
+function retourClient(){const k=RET;RET=null;ouvrirClient(k,true)}
+$("cliback").onclick=()=>clients().then(()=>show("clis")).catch(err=>flash(err.message,false));
 /* ---------- Paiement en ligne SumUp ---------- */
 let SUMUP=false,PAYS=[],PAYF="";
 const PSTAT={attente:["En attente","devis"],paye:["Payé","prete"],rembourse:["Remboursé","rendu"],annule:["Annulé","annule"]};
@@ -636,7 +706,7 @@ $("msend").onclick=async()=>{if(!FICHE)return;const t=$("mtxt").value.trim(),fs=
     if(r.status===401){show("login");throw new Error("Connexion nécessaire.")}if(!j.ok)throw new Error(j.erreur||"Erreur.");
     rendre(j.fiche);flash("Message distribué dans l’espace du client."+(j.mail?" Il est prévenu par e-mail.":""))}
   catch(err){flash(err.message,false)}finally{$("msend").disabled=false}};
-$("bback").onclick=()=>{show("liste");liste().catch(err=>flash(err.message,false))};
+$("bback").onclick=()=>{if(RET){retourClient();return}show("liste");liste().catch(err=>flash(err.message,false))};
 $("bedit").onclick=()=>formulaire(FICHE);
 coordClic($("finfo"),()=>FICHE,async(k,v)=>{const f=FICHE,d={id:f.id,nom:f.nom,telephone:f.telephone||"",email:f.email||"",avis_email:!!f.avis_email,appareil:f.appareil,panne:f.panne||"",prix:f.prix||"",note_interne:f.note_interne||"",garantie_mois:f.garantie_mois||0,adresse:f.adresse||""};
   d[k]=v;if(k==="email"&&!v)d.avis_email=false;if(k==="nom"&&!v)throw new Error("Le nom du client est obligatoire.");
@@ -663,7 +733,7 @@ async function compteurs(){const j=await api("a_traiter");$("ndem").textContent=
 async function demandes(){const j=await api("demandes",{vue:DVUE,q:$("dq").value});
   $("ditems").innerHTML=j.items.length?j.items.map(x=>`<button type="button" class="it" data-did="${x.id}"><span><span class="n">${esc(x.ref)}</span> <b>${esc(x.nom||"Sans nom")}</b></span><span class="tag ${esc(x.statut)}">${esc(STATUT[x.statut]||x.statut)}</span><small>${esc(TYPES[x.type]||"Demande")} · ${esc(x.sujet)}${x.telephone?" · "+esc(x.telephone):""} · ${dt(x.cree_le)}${x.nb_pj?" · 📎 "+x.nb_pj:""}${x.client?" · espace client":""}</small></button>`).join(""):`<p class="empty">${DVUE==="a_traiter"?"Aucune demande à traiter. 👍":"Rien ici pour le moment."}</p>`}
 async function accueil(){await Promise.all([compteurs(),demandes(),liste()]);show("dem")}
-$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.t==="pay"){paiements().then(()=>show("pays")).catch(err=>flash(err.message,false));return}if(b.dataset.t==="msg"){compteurs().catch(()=>{});fils().then(()=>show("msgs")).catch(err=>flash(err.message,false));return}if(b.dataset.t==="dem"){compteurs().catch(()=>{});demandes().then(()=>show("dem")).catch(err=>flash(err.message,false))}else{liste().then(()=>show("liste")).catch(err=>flash(err.message,false))}};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.t==="cli"){clients().then(()=>show("clis")).catch(err=>flash(err.message,false));return}if(b.dataset.t==="pay"){paiements().then(()=>show("pays")).catch(err=>flash(err.message,false));return}if(b.dataset.t==="msg"){compteurs().catch(()=>{});fils().then(()=>show("msgs")).catch(err=>flash(err.message,false));return}if(b.dataset.t==="dem"){compteurs().catch(()=>{});demandes().then(()=>show("dem")).catch(err=>flash(err.message,false))}else{liste().then(()=>show("liste")).catch(err=>flash(err.message,false))}};
 $("dchips").onclick=e=>{const b=e.target.closest("button");if(!b)return;DVUE=b.dataset.v;$("dchips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));demandes().catch(err=>flash(err.message,false))};
 $("dq").oninput=()=>{clearTimeout(tdq);tdq=setTimeout(()=>demandes().catch(err=>flash(err.message,false)),250)};
 $("ditems").onclick=e=>{const b=e.target.closest(".it");if(b)ouvrirDemande(+b.dataset.did)};
@@ -679,7 +749,7 @@ function rendreDemande(d){DEM=d;$("dref").textContent=d.ref+" · "+(TYPES[d.type
   $("dnote").value=d.note_interne||"";$("dmkrep").hidden=!!d.reparation_id;$("ddelc").hidden=true;$("ddel").hidden=false;
   if(d.reparation_id)$("dcontact").insertAdjacentHTML("beforeend",`<button class="btn g" type="button" id="dgorep">Voir la réparation</button>`);
   if($("dgorep"))$("dgorep").onclick=()=>ouvrir(d.reparation_id)}
-$("dback").onclick=()=>{compteurs().catch(()=>{});demandes().then(()=>show("dem")).catch(err=>flash(err.message,false))};
+$("dback").onclick=()=>{if(RET){retourClient();return}compteurs().catch(()=>{});demandes().then(()=>show("dem")).catch(err=>flash(err.message,false))};
 document.querySelectorAll("#vdfiche [data-st]").forEach(b=>b.onclick=async()=>{try{const j=await api("demande_maj",{id:DEM.id,statut:b.dataset.st,note_interne:$("dnote").value});rendreDemande(j.demande);flash("Demande « "+(STATUT[j.demande.statut]||"")+" ».");compteurs().catch(()=>{})}catch(err){flash(err.message,false)}});
 $("dnsave").onclick=async()=>{try{const j=await api("demande_maj",{id:DEM.id,note_interne:$("dnote").value});rendreDemande(j.demande);flash("Note enregistrée.")}catch(err){flash(err.message,false)}};
 $("dmkrep").onclick=()=>{const d=DEM,x=d.details,app=[x["Appareil"],x["Marque et modèle"]&&x["Marque et modèle"]!=="-"?x["Marque et modèle"]:""].filter(Boolean).join(" ")||"";

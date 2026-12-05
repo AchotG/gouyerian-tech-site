@@ -79,7 +79,8 @@ function db(): PDO {
   return $pdo;
 }
 
-const SCHEMA_VERSION = 14;  // v13 : gt_reparations.adresse ; v14 : gt_clients.adresse
+require_once __DIR__ . '/_facture.php';
+const SCHEMA_VERSION = 15;  // v13 : gt_reparations.adresse ; v14 : gt_clients.adresse ; v15 : facture à la remise
 
 function schema(PDO $pdo): void {
   /* La structure n'est vérifiée qu'une fois par version (table gt_meta), pas à chaque visite. */
@@ -223,6 +224,11 @@ function schema(PDO $pdo): void {
   $pdo->prepare('DELETE FROM gt_meta WHERE cle = ?')->execute(['schema']);
   ajouter_colonne($pdo, 'gt_reparations', 'adresse', "VARCHAR(250) NOT NULL DEFAULT ''");  // v13 : adresse du client, modifiable à tout stade
   ajouter_colonne($pdo, 'gt_clients', 'adresse', "VARCHAR(250) NOT NULL DEFAULT ''");      // v14 : adresse dans l'espace client
+  ajouter_colonne($pdo, 'gt_reparations', 'paiement_mode', "VARCHAR(20) NOT NULL DEFAULT ''");  // v15 : mode de paiement à la remise
+  ajouter_colonne($pdo, 'gt_reparations', 'facture_num', "VARCHAR(20) NOT NULL DEFAULT ''");    // v15 : numéro de facture (F-AAAA-NNNN)
+  ajouter_colonne($pdo, 'gt_reparations', 'facture', 'TEXT NULL');                               // v15 : copie figée de la facture
+  /* v15 : registre des factures, gardé 10 ans (obligation légale) même quand la fiche de réparation est effacée */
+  $pdo->exec('CREATE TABLE IF NOT EXISTS gt_factures (num VARCHAR(20) NOT NULL PRIMARY KEY, le DATETIME NOT NULL, reparation_id INT NOT NULL DEFAULT 0, numero_rep VARCHAR(30) NOT NULL DEFAULT \'\', email VARCHAR(190) NOT NULL DEFAULT \'\', total DECIMAL(10,2) NOT NULL DEFAULT 0, mode VARCHAR(20) NOT NULL DEFAULT \'\', data MEDIUMTEXT NOT NULL)' . $opt);
   $pdo->prepare('INSERT INTO gt_meta (cle, val) VALUES (?, ?)')->execute(['schema', (string)SCHEMA_VERSION]);
 }
 
@@ -551,7 +557,7 @@ function vue_client(array $r): array {
     'libelle' => ETAPES[$r['etape']][0] ?? $r['etape'], 'phrase' => ETAPES[$r['etape']][1] ?? '',
     'maj_le' => $r['maj_le'], 'cree_le' => $r['cree_le'], 'prix' => $r['prix'], 'travaux' => travaux_de($r),
     'devis' => $r['etape'] === 'devis' ? ($r['devis_etat'] ?: 'attente') : (string)$r['devis_etat'],
-    'garantie_mois' => (int)$r['garantie_mois'], 'garantie_fin' => fin_garantie($r),
+    'garantie_mois' => (int)$r['garantie_mois'], 'garantie_fin' => fin_garantie($r), 'facture' => (string)($r['facture_num'] ?? ''),
     'parcours' => array_map(fn($e) => ['etape' => $e, 'libelle' => ETAPES[$e][0]], PARCOURS),
     'historique' => array_map(fn($h) => ['etape' => $h['etape'], 'libelle' => lib_histo($h['etape']), 'note' => (string)$h['note'], 'le' => $h['le']], historique((int)$r['id'])),
     'avis_email' => (bool)(int)$r['avis_email'],
@@ -616,7 +622,8 @@ function prenom(string $nom): string {
 /* Envoi d'un e-mail texte (UTF-8). En test, la configuration « mail_log » écrit l'e-mail dans un fichier.
    Si un mot de passe SMTP est configuré (smtp_pass), l'e-mail part par le serveur d'envoi IONOS authentifié (meilleure délivrabilité) ;
    sinon par la fonction mail() de l'hébergement. Chaque envoi est noté dans /prive/mail.log, sans donnée personnelle. */
-function envoyer_mail(string $to, string $sujet, string $corps, string $html = '', array $images = []): bool {
+/* $pj : pièces jointes [[nom du fichier, type MIME, contenu], …] */
+function envoyer_mail(string $to, string $sujet, string $corps, string $html = '', array $images = [], array $pj = []): bool {
   if (!filter_var($to, FILTER_VALIDATE_EMAIL)) return false;
   $c = cfg();
   $from = $c['mail_from'] ?? 'suivi@gouyerian-tech.fr';
@@ -624,7 +631,8 @@ function envoyer_mail(string $to, string $sujet, string $corps, string $html = '
   /* Message automatique : expéditeur « Service Client GOUYERIAN TECH » (nom réglable : mail_nom) et rappel « ne pas répondre » en bas de chaque e-mail */
   $corps = rtrim($corps) . "\n\n—\nCet e-mail est envoyé automatiquement, merci de ne pas y répondre.\nPour nous joindre : 06 05 79 48 94 ou contact@gouyerian-tech.fr\n";
   if (!empty($c['mail_log'])) {
-    file_put_contents($c['mail_log'], json_encode(['to' => $to, 'sujet' => $sujet, 'corps' => $corps, 'html' => $html !== ''], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
+    file_put_contents($c['mail_log'], json_encode(['to' => $to, 'sujet' => $sujet, 'corps' => $corps, 'html' => $html !== '', 'pj' => array_map(fn($p) => $p[0] . ' (' . strlen($p[2]) . ' o)', $pj)], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
+    if ($pj && !empty($c['mail_html_dir'])) foreach ($pj as $p) @file_put_contents($c['mail_html_dir'] . '/' . basename($p[0]), $p[2]);
     if ($html !== '' && !empty($c['mail_html_dir'])) @file_put_contents($c['mail_html_dir'] . '/' . date('His') . '-' . substr(md5($sujet . microtime()), 0, 6) . '.html', $html);
     return true;
   }
@@ -665,6 +673,20 @@ function envoyer_mail(string $to, string $sujet, string $corps, string $html = '
       }
       $corps_crlf .= "--$rb--\r\n";
     }
+  }
+  if ($pj) {
+    /* pièces jointes (facture PDF…) : le message mis en forme devient la première partie d'un multipart/mixed */
+    $mb = 'gtm-' . bin2hex(random_bytes(10));
+    $ct = '';
+    foreach ($entetes as $i => $e) if (stripos($e, 'Content-Type:') === 0 || stripos($e, 'Content-Transfer-Encoding:') === 0) { $ct .= $e . "\r\n"; unset($entetes[$i]); }
+    $entetes = array_values($entetes);
+    $entetes[] = "Content-Type: multipart/mixed; boundary=\"$mb\"";
+    $corps_crlf = "--$mb\r\n$ct\r\n" . $corps_crlf . "\r\n";
+    foreach ($pj as [$nomf, $type, $data]) {
+      $nomf = preg_replace('/[^\w.\-]/', '_', $nomf);
+      $corps_crlf .= "--$mb\r\nContent-Type: $type; name=\"$nomf\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$nomf\"\r\n\r\n" . chunk_split(base64_encode($data));
+    }
+    $corps_crlf .= "--$mb--\r\n";
   }
   $err = '';
   if (!empty($c['smtp_pass'])) {
@@ -799,7 +821,7 @@ function mail_pro(string $to, string $sujet, array $m): bool {
     . '<a href="tel:+33605794894" style="color:' . $acc . ';text-decoration:none;font-weight:600">06 05 79 48 94</a> · <a href="mailto:contact@gouyerian-tech.fr" style="color:' . $acc . ';text-decoration:none">contact@gouyerian-tech.fr</a> · <a href="' . $h($site) . '" style="color:' . $acc . ';text-decoration:none">gouyerian-tech.fr</a>'
     . '<div style="margin-top:12px;padding-top:12px;border-top:1px solid ' . $line . '">E-mail automatique : merci de ne pas y répondre.' . (!empty($m['stop']) ? ' <a href="' . $h($m['stop']) . '" style="color:' . $mut . '">Ne plus recevoir les e-mails de suivi</a>.' : '') . '</div>'
     . '</td></tr></table></td></tr></table></body></html>';
-  return envoyer_mail($to, $sujet, $texte, $html, $images);
+  return envoyer_mail($to, $sujet, $texte, $html, $images, $m['pj'] ?? []);
 }
 
 /* Étapes affichées dans les e-mails (la pièce seulement si elle a servi) */
@@ -852,7 +874,14 @@ function mail_etape(array $r, string $etape, string $note, bool $force = false, 
   if ($note !== '') $m['paras'][] = 'Message de l’atelier :';
   if ($etape === 'devis') { $m['bouton'] = ['Voir et accepter le devis', lien_suivi($r)]; $m['note'] = 'La réparation commence dès votre accord. Une question ? Écrivez-nous depuis la page de suivi ou appelez le 06 05 79 48 94.'; }
   elseif ($etape === 'prete') { $m['bouton'] = ['Voir ma réparation', lien_suivi($r)]; $m['note'] = 'Appelez le 06 05 79 48 94 pour convenir de l’heure de passage ou d’une livraison.'; }
-  elseif ($etape === 'rendu') { $m['bouton'] = ['Laisser un avis Google', 'https://search.google.com/local/writereview?placeid=ChIJY1Q5ZwBhAEgRGG3fYcH4qpk']; $m['lien2'] = ['Voir ma garantie dans mon espace', rtrim(cfg()['site'] ?? 'https://gouyerian-tech.fr', '/') . '/mon-espace/']; }
+  elseif ($etape === 'rendu') {
+    $m['bouton'] = ['Laisser un avis Google', 'https://search.google.com/local/writereview?placeid=ChIJY1Q5ZwBhAEgRGG3fYcH4qpk']; $m['lien2'] = ['Voir ma garantie dans mon espace', rtrim(cfg()['site'] ?? 'https://gouyerian-tech.fr', '/') . '/mon-espace/'];
+    if ($fa = facture_de($r)) {
+      $m['paras'][] = 'Votre facture ' . $fa['num'] . ' est jointe à cet e-mail (PDF). Gardez-la : elle vous sera demandée en cas de retour sous garantie.';
+      $m['infos'] = array_merge([['Facture', $fa['num']], ['Montant', euros((float)$fa['total'])], ['Paiement', $fa['mode_lib']]], $fa['garantie_fin'] ? [['Garantie jusqu’au', date_fr($fa['garantie_fin'])]] : [], $m['infos'] ?? []);
+      $m['pj'] = [['Facture-' . $fa['num'] . '.pdf', 'application/pdf', facture_pdf($fa)]];
+    }
+  }
   else $m['bouton'] = ['Suivre ma réparation', lien_suivi($r)];
   if ($tr) {
     array_splice($m['paras'], 2, 0, [($tr['accord'] ? 'Nouveau devis à valider' : 'Le devis a été mis à jour') . ' : ' . $tr['total'] . ($tr['avant'] !== '' && $tr['avant'] !== $tr['total'] ? " au lieu de {$tr['avant']}." : '.')]);

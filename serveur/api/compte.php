@@ -6,11 +6,21 @@
 declare(strict_types=1);
 require __DIR__ . '/_lib.php';
 
+const CK_CLIENT = 'gtcli';
+/* Facture PDF (?facture=numéro de réparation) : seulement pour le client connecté à qui appartient la réparation */
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['facture'])) {
+  $j = $_COOKIE[CK_CLIENT] ?? '';
+  $s = db()->prepare('SELECT c.email FROM gt_csessions s JOIN gt_clients c ON c.id = s.client_id WHERE s.jeton = ? AND s.expire > ?');
+  $s->execute([hash('sha256', (string)$j), now()]);
+  $mail = strtolower((string)$s->fetchColumn());
+  $fa = $mail !== '' ? facture_registre(txt($_GET['facture'], 30), $mail) : null;
+  if (!$fa) { http_response_code(404); exit('Facture introuvable. Connectez-vous à votre espace client.'); }
+  envoyer_facture($fa, !empty($_GET['dl']));
+}
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('Méthode non autorisée.', 405);
 if (($_SERVER['HTTP_X_GT'] ?? '') !== '1') fail('Demande refusée.', 403);
 if (!https_ok()) fail('Ouvrez la page en https://', 403);
 
-const CK_CLIENT = 'gtcli';
 const JOURS_CLIENT = 30;
 
 $d = entree();
