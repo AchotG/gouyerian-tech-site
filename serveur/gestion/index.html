@@ -28,13 +28,13 @@ p{margin:0}
 .cin{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}.cin input{flex:1;min-width:0;padding:8px 10px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--elev);display:grid;gap:12px;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:var(--on-acc);font:600 .95rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
-.btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
+@media (hover:hover){.btn:hover{background:var(--acc-h);border-color:var(--acc-h)}}
 .btn.g{background:var(--surface);color:var(--fg);border-color:var(--line)}
 .gps{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--acc) 6%,var(--surface));display:grid;gap:10px}
 .gps-a{display:flex;gap:10px;align-items:flex-start}.gps-a span{font-size:1.3rem;line-height:1.2}.gps-a small{display:block;color:var(--muted);font-size:.78rem}.gps-a b{font-weight:600;overflow-wrap:anywhere}
 .gps-b{display:flex;flex-wrap:wrap;gap:8px}.gps-b a{text-decoration:none}
 @media (max-width:520px){.gps-b .btn:first-child{flex:1 1 100%}}
-.btn.g:hover{border-color:var(--acc);color:var(--acc)}
+@media (hover:hover){.btn.g:hover{border-color:var(--acc);color:var(--acc)}}
 .btn.w{background:transparent;color:#f4f7ff;border-color:rgba(244,247,255,.35);min-height:38px;padding:0 12px;font-size:.86rem;white-space:nowrap}
 .btn{white-space:nowrap}
 @media (max-width:420px){.top small{display:none}}
@@ -65,7 +65,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box
 .list{display:grid;gap:10px}
 .clih{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px;align-items:start}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;box-shadow:var(--elev)}
-.it:hover{border-color:var(--acc)}
+@media (hover:hover){.it:hover{border-color:var(--acc)}}
 .it b{overflow-wrap:anywhere}.it .n{font:600 .82rem ui-monospace,Consolas,monospace;color:var(--acc)}
 .it small{color:var(--muted);grid-column:1/-1;overflow-wrap:anywhere}
 .paytot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}

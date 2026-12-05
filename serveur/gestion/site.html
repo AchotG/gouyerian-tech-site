@@ -25,7 +25,7 @@ h1{font-size:1.3rem;margin:0}h2{font-size:1.08rem;margin:0}h3{font-size:1rem;mar
 .wrap>*,.view>*,.edbar>*{min-width:0}#lpage{min-width:0;max-width:100%}#app{display:grid;gap:14px;min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--elev);display:grid;gap:12px;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:var(--on-acc);font:600 .95rem system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
+@media (hover:hover){.btn:hover{background:var(--acc-h);border-color:var(--acc-h)}}
 .btn.g{background:var(--surface);color:var(--fg);border-color:var(--line)}.btn.g:hover{border-color:var(--acc);color:var(--acc)}
 .btn.w{background:transparent;color:#f4f7ff;border-color:rgba(244,247,255,.35);min-height:38px;padding:0 12px;font-size:.86rem}
 @media(max-width:430px){.top .btn.w{white-space:normal;text-align:center;line-height:1.15;padding:4px 10px}.top-in>div{min-width:0}}
@@ -57,7 +57,7 @@ input:focus,textarea:focus,select:focus,.rich:focus{outline:none;border-color:va
 .sv .bar{display:flex;gap:6px;justify-content:flex-end}
 .tl{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 38px;gap:6px;align-items:center;margin-bottom:6px}.tl input{text-align:right}.tl input:first-child{text-align:left}.tlh{font-size:.8rem;color:var(--muted)}
 .ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:1rem;cursor:pointer}
-.ib:hover{border-color:var(--acc)}
+@media (hover:hover){.ib:hover{border-color:var(--acc)}}
 .rich{min-height:260px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-wrap:anywhere}
 .rich h2{font-size:1.15rem;margin:14px 0 6px}.rich h3{font-size:1rem;margin:12px 0 6px}.rich p{margin:0 0 10px}.rich ul,.rich ol{margin:0 0 10px;padding-left:22px}
 .tb{display:flex;gap:6px;flex-wrap:wrap}
