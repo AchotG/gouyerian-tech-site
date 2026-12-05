@@ -1844,8 +1844,8 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
 .js-rv .rvl{transform:translateY(42px) scale(.97);filter:blur(4px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,.84,.3,1),filter .8s ease;transition-delay:var(--rd,0s)}
 .js-rv .rvl.in{filter:none}
 @supports (animation-timeline:scroll()){
-  .hero .slides{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 80vh}
-  @keyframes heroOut{to{opacity:.25;transform:translateY(60px) scale(.94);filter:blur(2px)}}
+  @media (min-width:1081px) and (hover:hover){.hero .slides{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:35vh 110vh}}
+  @keyframes heroOut{to{opacity:.55;transform:translateY(40px) scale(.97)}}
 }
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.hero .slides{animation:none}.slide>:last-child,.s-text>*{transition:opacity .3s}.slide:not(.on)>:last-child,.slide:not(.on) .s-text>*{transform:none;filter:none}.js-rv .rvl{filter:none}}
 /* Carrousels de pages (façon Apple / Samsung) */
@@ -1891,6 +1891,9 @@ html.busy #gt-busy{opacity:1}html.busy,html.busy *{cursor:progress}
 .backb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px 0 12px;margin:0 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:600 .9rem var(--f-body);text-decoration:none;cursor:pointer;transition:border-color .2s,color .2s}
 .backb .i{width:18px;height:18px}@media (hover:hover){.backb:hover{border-color:var(--acc);color:var(--acc)}}
 .phead .backb{display:flex;width:max-content}
+/* défilement : apparition nette et rapide */
+.js-rv .rvl{transition:opacity .55s ease,transform .6s cubic-bezier(.2,.75,.25,1),filter .55s ease;transition-delay:var(--rd,0s)}
+@media (hover:none){.js-rv .rvl{transform:translateY(14px)}}
 </style>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -5683,7 +5686,7 @@ document.querySelectorAll(".crumb").forEach(c=>{if(c.closest("#v-home")||c.previ
   const SEL=".card,.pill2,.webl,.webcard,.pro-for>div,.prest,.webban";
   if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(SEL);if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
   if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||navigator.webdriver)return;
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("in");else if(en.boundingClientRect.top>0)en.target.classList.remove("in")}),{rootMargin:"0px 0px -8% 0px"});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("in");else if(en.boundingClientRect.top>=innerHeight)en.target.classList.remove("in")}),{rootMargin:"0px 0px -6% 0px",threshold:0});
   document.documentElement.classList.add("js-rv");
   const NO=".hdr,.dd,#mnav,#bot,.bot,.cb,.slides,.phead,form,#wiz,[data-norv]",WHOLE=".psl-t,.tk-list,table,.faq,details";
   const formy=el=>el.matches("form,#wiz")||!!el.querySelector("form,input,select,textarea");
@@ -5692,9 +5695,10 @@ document.querySelectorAll(".crumb").forEach(c=>{if(c.closest("#v-home")||c.previ
     if(d<2&&kids.length>=2&&!el.matches(WHOLE)){const ds=getComputedStyle(el).display;if(/grid|flex/.test(ds)){kids.forEach(x=>add(x,d+1));return}}
     if(!el.getClientRects().length)return;
     const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;
-    el.classList.add("rvl");el.style.setProperty("--rd",Math.min(sib,5)*0.07+"s");io.observe(el)};
+    const r=el.getBoundingClientRect();if(r.top<innerHeight*0.94&&r.bottom>0&&!scan.done){return}
+    el.classList.add("rvl");el.style.setProperty("--rd",Math.min(sib,3)*0.05+"s");io.observe(el)};
   const scan=()=>document.querySelectorAll(".view:not([hidden]) .sec .wrap,.view:not([hidden]) .psl .wrap,.view:not([hidden]) .band .wrap,footer .wrap,.ft .wrap").forEach(w=>[...w.children].forEach(x=>add(x,0)));
-  scan();let st;new MutationObserver(()=>{clearTimeout(st);st=setTimeout(scan,120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+  scan();scan.done=1;let st;new MutationObserver(()=>{clearTimeout(st);st=setTimeout(scan,120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
 
