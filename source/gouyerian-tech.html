@@ -1814,6 +1814,23 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
 .mk-img{height:54px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2,var(--acc)));opacity:.85}.mk-img.b{opacity:.6}.mk-img.c{opacity:.45}.mk-img.d{opacity:.7}
 .mk-foot{font:500 .74rem var(--f-mono);color:var(--muted);text-align:center}
 @media (min-width:1080px) and (max-width:1400px){.menu>li>a,.mb-t{padding:0 8px;font-size:.88rem;gap:4px}}
+/* v-ultra : finitions premium (dégradés, halo au survol, apparitions au défilement) */
+.btn:not(.ghost):not(.lnk){background-image:linear-gradient(120deg,var(--acc),color-mix(in srgb,var(--acc2) 55%,var(--acc)));box-shadow:0 10px 24px -12px color-mix(in srgb,var(--acc) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .2s,box-shadow .2s,background-color .2s}
+.btn:not(.ghost):not(.lnk):hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px color-mix(in srgb,var(--acc) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.22)}
+.band .btn:not(.ghost){background-image:none}
+@media (hover:hover){.card:hover,.pill2:hover,.webl:hover,.webcard:hover,.pro-for>div:hover,.prest:hover,.webban:hover{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--acc) 10%,transparent),transparent 45%)}}
+.pro-for>div,.webcard,.prest{transition:transform .25s,box-shadow .25s,border-color .25s}
+@media (hover:hover){.pro-for>div:hover,.webcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}}
+.webban{background:var(--navy);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-left:4px solid #22d3ee;color:#eaf2ff;position:relative;overflow:hidden;isolation:isolate}
+.webban::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-140px;top:-260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,#22d3ee 35%,transparent),transparent 65%);animation:wbg 9s ease-in-out infinite alternate}
+@keyframes wbg{to{transform:translate(-120px,90px) scale(1.15)}}
+.webban .eyebrow{color:#7dd3fc}.webban p{color:#c7d6ef}.webban h2{color:#fff}.webban .lnk{color:#fff}
+.webban-r b{background:linear-gradient(120deg,#fff,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (hover:hover){.webban:hover{border-color:#22d3ee;background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(125,211,252,.16),transparent 45%),var(--navy)}}
+.js-rv .rvl{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
+.js-rv .rvl.in{opacity:1;transform:none}
+@media (max-width:640px){.cb{width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){.webban::before{animation:none}.js-rv .rvl{opacity:1;transform:none;transition:none}.btn:not(.ghost):hover,.pro-for>div:hover,.webcard:hover{transform:none}}
 </style>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -5480,5 +5497,17 @@ if($("accf")){
 /* Au chargement : si le client s’est déjà connecté sur cet appareil, on récupère son espace (pastille, panier, coordonnées) */
 if($("v-compte")&&!$("v-compte").hidden)accOpen();
 if(PG&&accHas())accApi("etat").then(j=>{accSet(j);if(ACC){accCartMerge(j);if(!$("v-compte").hidden)accView()}}).catch(()=>{});
+
+/* v-ultra : apparitions au défilement et halo qui suit la souris */
+(function(){
+  const SEL=".card,.pill2,.webl,.webcard,.pro-for>div,.prest,.webban";
+  if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(SEL);if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
+  if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||navigator.webdriver)return;
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.documentElement.classList.add("js-rv");
+  document.querySelectorAll(".sec-h,.duo2>*,.cards>*,.steps>li,.pro-for>*,.webban,.webgrid>*,.prests>*,.faq").forEach(el=>{
+    if(el.closest(".hdr,.dd,#mnav"))return;const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;
+    el.classList.add("rvl");el.style.setProperty("--rd",Math.min(sib,5)*0.07+"s");io.observe(el)});
+})();
 </script>
 
