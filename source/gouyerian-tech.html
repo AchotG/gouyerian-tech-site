@@ -1831,6 +1831,23 @@ html.gt-old .old-nav a{display:inline-block;margin:4px 14px 4px 0;font-weight:60
 .js-rv .rvl.in{opacity:1;transform:none}
 @media (max-width:640px){.cb{width:50px;height:50px}}
 @media (prefers-reduced-motion:reduce){.webban::before{animation:none}.js-rv .rvl{opacity:1;transform:none;transition:none}.btn:not(.ghost):hover,.pro-for>div:hover,.webcard:hover{transform:none}}
+/* v-apple : transitions entre pages, défilement réversible, diapositives directionnelles */
+.hdr{view-transition-name:hdr}
+::view-transition-old(root){animation:vtOut .38s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vtIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtOut{to{opacity:0;transform:scale(.985);filter:blur(6px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(24px) scale(1.01);filter:blur(8px)}}
+.slide>:last-child{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s ease,filter .7s ease}
+.slide:not(.on)>:last-child{opacity:0;transform:translateX(calc(var(--sd,1)*48px)) scale(.95);filter:blur(10px)}
+.s-text>*{transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .6s,filter .6s}
+.slide:not(.on) .s-text>*{transform:translateX(calc(var(--sd,1)*-28px)) translateY(8px);filter:blur(6px)}
+.js-rv .rvl{transform:translateY(42px) scale(.97);filter:blur(4px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,.84,.3,1),filter .8s ease;transition-delay:var(--rd,0s)}
+.js-rv .rvl.in{filter:none}
+@supports (animation-timeline:scroll()){
+  .hero .slides{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+  @keyframes heroOut{to{opacity:.25;transform:translateY(60px) scale(.94);filter:blur(2px)}}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.hero .slides{animation:none}.slide>:last-child,.s-text>*{transition:opacity .3s}.slide:not(.on)>:last-child,.slide:not(.on) .s-text>*{transform:none;filter:none}.js-rv .rvl{filter:none}}
 </style>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -2930,6 +2947,9 @@ const adBox=k=>`<div class="gt-ad" data-ad="${k}"></div>`;
 function gtAds(){if(!window.GT_PAGE)return;document.querySelectorAll(".gt-ad:empty").forEach(b=>{const id=GT_ADS.slots[b.dataset.ad];if(!id||b.closest("[hidden]"))return;
   b.innerHTML=`<span class="gt-ad-l">Publicité</span><ins class="adsbygoogle" style="display:block" data-ad-client="${GT_ADS.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
   try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}
+/* transitions entre pages : une navigation interrompue ne doit pas produire d’erreur */
+if(!navigator.webdriver&&!matchMedia("(prefers-reduced-motion:reduce)").matches)try{const st=document.createElement("style");st.textContent="@view-transition{navigation:auto}";document.head.appendChild(st)}catch(e){}
+["pageswap","pagereveal"].forEach(t=>addEventListener(t,e=>{const v=e.viewTransition;if(!v)return;[v.ready,v.finished,v.updateCallbackDone].forEach(q=>q&&q.catch(()=>{}));if(navigator.webdriver)v.skipTransition()}));
 const PG=window.GT_PAGE||null,ASSETS=PG?"/assets/":"assets/",QP=new URLSearchParams(location.search);
 const ROUTES={home:"/",services:"/services/",boutique:"/boutique/",demande:"/rendez-vous/",zone:"/zone-intervention/",secteurs:"/communes/",contact:"/contact/",legal:"/mentions-legales/",suivi:"/suivi/",paiement:"/paiement/",compte:"/mon-espace/",faq:"/faq/",pro:"/professionnels/",conseils:"/infos-pratiques/",actus:"/actualites/",cgv:"/cgv/",apropos:"/a-propos/",web:"/creation-site-internet/",webv:"/creation-site-internet/site-vitrine/",webb:"/creation-site-internet/boutique-en-ligne/",webm:"/creation-site-internet/maintenance/",avis:"/#avis-sec",atelier:"/contact/#atelier-sec","pro-virus":"/professionnels/#pro-virus","pro-reseau":"/professionnels/#pro-reseau","pro-depannage":"/professionnels/#pro-depannage","pro-devis":"/professionnels/#pro-devis"};
 const link=h=>{if(!PG)return h;const k=h.replace(/^#/,"");if(k.startsWith("actu-"))return "/actualites/"+k.slice(5)+"/";return ROUTES[k]||(ART_SLUGS.includes(k)?"/infos-pratiques/"+k+"/":"/communes/"+k+"/")};
@@ -4325,7 +4345,7 @@ if($("homeRadar")){$("homeRadar").innerHTML=radar();$("slideRadar").innerHTML=ra
   const setPause=()=>{$("spause").innerHTML=svg(paused?"play":"pause");$("spause").setAttribute("aria-label",paused?"Relancer le diaporama":"Mettre le diaporama en pause")};
   function restart(){clearTimeout(timer);dots.classList.remove("run");void dots.offsetWidth;dots.classList.toggle("hold",hold);
     if(!paused&&!MQM.matches){dots.classList.add("run");timer=setTimeout(()=>{if(hold||$("v-home").hidden){restart();return}go(si+1)},7000)}}
-  function go(i){si=(i+N)%N;slides.forEach((s,k)=>{const on=k===si;s.classList.toggle("on",on);s.setAttribute("aria-hidden",String(!on));s.inert=!on});
+  function go(i){$("slides").style.setProperty("--sd",i<si?-1:1);si=(i+N)%N;slides.forEach((s,k)=>{const on=k===si;s.classList.toggle("on",on);s.setAttribute("aria-hidden",String(!on));s.inert=!on});
     [...dots.children].forEach((d,k)=>{d.classList.toggle("on",k===si);d.setAttribute("aria-selected",String(k===si))});
     $("scount").textContent=String(si+1).padStart(2,"0")+" / "+String(N).padStart(2,"0");restart()}
   $("sprev").onclick=()=>go(si-1);$("snext").onclick=()=>go(si+1);
@@ -5503,7 +5523,7 @@ if(PG&&accHas())accApi("etat").then(j=>{accSet(j);if(ACC){accCartMerge(j);if(!$(
   const SEL=".card,.pill2,.webl,.webcard,.pro-for>div,.prest,.webban";
   if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(SEL);if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
   if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||navigator.webdriver)return;
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("in");else if(en.boundingClientRect.top>0)en.target.classList.remove("in")}),{rootMargin:"0px 0px -8% 0px"});
   document.documentElement.classList.add("js-rv");
   document.querySelectorAll(".sec-h,.duo2>*,.cards>*,.steps>li,.pro-for>*,.webban,.webgrid>*,.prests>*,.faq").forEach(el=>{
     if(el.closest(".hdr,.dd,#mnav"))return;const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;
