@@ -401,6 +401,12 @@ S["changer-de-telephone"] = frame(
     + cloud(640, 120, .42, "none", CY), 640, 360)
 
 
+S["console-noel-controle-parental"] = frame(
+    # manette de console offerte (cadeau), protégée par un bouclier validé, temps de jeu maîtrisé
+    gamepad(590, 350, 1.9, INK) + gift(230, 470, .85, AM)
+    + shield(1000, 270, 1.0) + check(1000, 260, 36) + clock(1040, 500, 56), 640, 360)
+
+
 MARGE = 28          # marge minimale (px) au bord de l'image ; l'aperçu de partage coupe aussi ~22 px en haut et en bas
 CONTROLE_JS = """(m) => {
   const W = 1280, H = 720, g = document.querySelector('svg').lastElementChild, pb = [];
