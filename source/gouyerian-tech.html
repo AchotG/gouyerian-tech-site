@@ -3580,7 +3580,7 @@ const SV=[
 {c:"Consoles",n:"Connecteur de charge",d:"Console ou manette qui ne charge plus.",p:"Sur devis"},
 {c:"Consoles",n:"Port HDMI",d:"Plus d’image sur la télévision.",bn:{"Nintendo (Switch)": "Image sur la télévision (station d’accueil)"},p:"Sur devis"},
 {c:"Consoles",n:"Joysticks et manettes",d:"Drift, boutons ou gâchettes sans effet.",p:"Sur devis"},
-{c:"Consoles",n:"Surchauffe et nettoyage",d:"Console bruyante ou qui chauffe : nettoyage.",p:"Sur devis"},
+{c:"Consoles",n:"Surchauffe et nettoyage",d:"Console bruyante ou qui chauffe : nettoyage complet et pâte thermique au métal liquide.",p:"Sur devis"},
 {c:"Consoles",n:"Écran de console portable",d:"Écran cassé ou tactile défaillant.",bo:["Nintendo (Switch)"],p:"Sur devis"},
 {c:"Consoles",n:"Batterie de console portable",d:"Se décharge vite ou ne tient plus la charge.",bo:["Nintendo (Switch)"],p:"Sur devis"},
 {c:"Assistance",n:"Déplacement à domicile",d:"Gratuit jusqu’à 40 km, au-delà sur devis.",p:"Gratuit"},
@@ -3638,10 +3638,10 @@ const GRID={
  "Toshiba, Dynabook":["Satellite Pro C50","Satellite L50","Tecra A50","Portégé"],
  "Samsung":["Galaxy Book 4","Galaxy Book 3","Galaxy Book 2","Galaxy Book Pro"],
  "PC fixe ou sur mesure":["Tour de bureau","PC gamer","PC tout-en-un","Mini PC"]}},
-"Consoles":{cols:["Port HDMI","Connecteur de charge"],b:{
+"Consoles":{cols:["Port HDMI","Surchauffe et nettoyage"],b:{
  "Nintendo (Switch)":["Switch 2","Switch OLED","Switch","Switch Lite","Joy-Con","Manette Pro"],
- "Sony (PlayStation)":["PS5 Pro","PS5 Slim","PS5","PS4 Pro","PS4 Slim","PS4","Manette DualSense / Edge","Manette DualShock 4","PlayStation Portal"],
- "Microsoft (Xbox)":["Xbox Series X","Xbox Series S","Xbox One X","Xbox One S","Xbox One","Manette Xbox / Elite"]}}};
+ "Sony (PlayStation)":[["PS5 Pro",149,129],["PS5 Slim",149,129],["PS5",149,129],"PS4 Pro","PS4 Slim","PS4","Manette DualSense / Edge","Manette DualShock 4","PlayStation Portal"],
+ "Microsoft (Xbox)":[["Xbox Series X",149,129],["Xbox Series S",139,119],"Xbox One X","Xbox One S","Xbox One","Manette Xbox / Elite"]}}};
 const gRow=r=>Array.isArray(r)?[String(r[0]),Math.max(0,+r[1]||0),Math.max(0,+r[2]||0)]:[String(r),0,0];
 for(const c in GRID)for(const b in GRID[c].b)GRID[c].b[b]=GRID[c].b[b].map(gRow);
 /* prix modifiés depuis la gestion (clé « grid » ; ancienne clé « tel » = téléphones) */
@@ -3662,7 +3662,7 @@ const bParts=b=>{const m=b.match(/^(.*?)\s*\((.*)\)$/);return m?[m[2],m[1]]:[b,"
 const bShort=b=>bParts(b)[0];
 const gSlug=x=>norm(String(x)).replace(/ /g,"-");
 /* nom court d’une colonne de prix */
-const cShort=c=>({"Remplacement d’écran":"Écran","Remplacement de batterie":"Batterie","Écran ou vitre tactile":"Écran","Écran d’ordinateur portable":"Écran","Batterie et alimentation":"Batterie","Port HDMI":"HDMI","Connecteur de charge":"Charge"})[c]||c;
+const cShort=c=>({"Remplacement d’écran":"Écran","Remplacement de batterie":"Batterie","Écran ou vitre tactile":"Écran","Écran d’ordinateur portable":"Écran","Batterie et alimentation":"Batterie","Port HDMI":"HDMI","Connecteur de charge":"Charge","Surchauffe et nettoyage":"Nettoyage thermique"})[c]||c;
 const phEx=D=>{const e=PHX[cat+"|"+brand]||PHB[brand];return e?"Ex. : "+e:D.ph};
 const CATS=["Tous","Téléphones","Tablettes","Ordinateurs","Consoles","Assistance"],CATL={Assistance:"Assistance et professionnels"},CATI={Assistance:"headset",Ordinateurs:"laptop"},LISTC=["Assistance","Ordinateurs"];
 let cat="Tous",brand="",model="";
