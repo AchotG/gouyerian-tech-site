@@ -1,51 +1,5 @@
 [
  {
-  "prevu": "2026-12-07T08:00",
-  "d": "2026-12-02",
-  "dl": "2 décembre 2026",
-  "sc": "Monde",
-  "th": "Ordinateurs",
-  "tag": "Windows 11",
-  "t": "Windows 11 : des PC ne démarrent plus après une mise à jour, à cause d’un vieux pilote",
-  "s": "Le 2 décembre, Microsoft a reconnu un problème : après certaines mises à jour de Windows 11 (versions 24H2, 25H2, 26H1 et 26H2), des PC redémarrent en boucle, restent bloqués sur le logo Windows ou affichent l’écran bleu de réparation automatique. En cause, un ancien pilote, PxHlpa64.sys (version 3.1.16 ou plus ancienne), installé par Photoshop Elements 9 ou d’anciens logiciels de gravure comme Roxio Creator. Microsoft annonce un correctif dans les prochains jours.",
-  "tip": "Si vous utilisez encore un vieux logiciel de gravure de CD/DVD, mettez-le à jour ou désinstallez-le avant la prochaine mise à jour. Votre PC ne démarre plus ? Gouyerian Tech peut le réparer à l’atelier sans perdre vos fichiers.",
-  "src": [
-   [
-    "Le Crabe Info (4 décembre 2026)",
-    "https://lecrabeinfo.net/actualites/windows-11-ne-demarre-plus-pxhlpa64-sys/"
-   ],
-   [
-    "Notebookcheck (3 décembre 2026)",
-    "https://www.notebookcheck.net/Microsoft-confirms-Windows-11-updates-trigger-PC-boot-loops.1466720.0.html"
-   ]
-  ],
-  "verif": "Date de confirmation par Microsoft (2 décembre), versions touchées, symptômes, pilote PxHlpa64.sys 3.1.16 et antérieur, logiciels en cause (Photoshop Elements 9, Roxio), correctif « dans les prochains jours » : concordants sur les deux sources.",
-  "ajoute_le": "2026-12-06"
- },
- {
-  "prevu": "2026-12-07T16:00",
-  "d": "2026-12-02",
-  "dl": "2 décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "BRED",
-  "t": "BRED Banque Populaire : cyberattaque et fuite de données, attention aux faux conseillers",
-  "s": "La BRED a confirmé le 2 décembre une cyberattaque ayant entraîné une fuite de données d’identité et, pour une partie des clients, de leur IBAN. Selon la banque, moins de 3 % de ses 1,7 million de clients sont concernés ; aucune opération frauduleuse n’a été constatée à ce stade. L’appli et le site, suspendus par précaution, ont rouvert progressivement à partir du 3 décembre ; la CNIL a été prévenue et une plainte déposée.",
-  "tip": "Si vous êtes client BRED : méfiez-vous de tout appel d’un « conseiller » qui connaît vos informations, raccrochez et rappelez le numéro habituel de votre agence. Surveillez vos prélèvements (un prélèvement non autorisé peut être contesté). Doute sur un ordinateur ou un téléphone après un clic suspect ? Gouyerian Tech peut le vérifier.",
-  "src": [
-   [
-    "The Record (3 décembre 2026)",
-    "https://therecord.media/france-cyberattack-bred-breach"
-   ],
-   [
-    "DPO Partagé (5 décembre 2026)",
-    "https://www.dpo-partage.fr/bred-fuite-donnees-identite-iban-entreprises-professionnels-clients/"
-   ]
-  ],
-  "verif": "Confirmation le 2 décembre, données d’identité et IBAN pour une partie des clients, moins de 3 % des clients (1,7 million de clients : The Record), pas de fraude constatée, CNIL prévenue et plainte, réouverture progressive le 3 décembre (DPO Partagé) : vérifiés sur les deux sources.",
-  "ajoute_le": "2026-12-06"
- },
- {
   "prevu": "2026-12-08T08:00",
   "d": "2026-12-02",
   "dl": "2 décembre 2026",
