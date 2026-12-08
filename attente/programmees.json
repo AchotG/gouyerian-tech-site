@@ -1,51 +1,5 @@
 [
  {
-  "prevu": "2026-12-08T08:00",
-  "d": "2026-12-02",
-  "dl": "2 décembre 2026",
-  "sc": "Monde",
-  "th": "IA",
-  "tag": "Google Traduction",
-  "t": "Google Traduction traduit les conversations plus vite grâce à Gemini 4",
-  "s": "Google a commencé le 2 décembre à déployer Gemini 4 Live Translate dans Google Traduction, sur Android et iPhone. La traduction vocale en direct démarre en moins de deux secondes après les premiers mots de votre interlocuteur, contre plus de trois secondes auparavant, et couvre plus de 70 langues. Il suffit de brancher un casque ou des écouteurs pour entendre la traduction.",
-  "tip": "Pratique en voyage ou avec un artisan étranger : mettez à jour l’application Google Traduction. Besoin d’aide pour configurer vos écouteurs Bluetooth ou votre smartphone ? Gouyerian Tech s’en occupe.",
-  "src": [
-   [
-    "Clubic (2 décembre 2026)",
-    "https://www.clubic.com/actualite-642430-google-traduction-traduit-vos-conversations-plus-vite-avec-gemini-4.html"
-   ],
-   [
-    "ActuIA (3 décembre 2026)",
-    "https://www.actuia.com/veille/2026-12-03/"
-   ]
-  ],
-  "verif": "Lancement du 2 décembre, Android et iOS, moins de deux secondes contre plus de trois, plus de 70 langues, casque ou écouteurs : Clubic ; date, 70 langues et arrivée dans Google Traduction Android/iOS : ActuIA. Gratuité non précisée par les sources, donc non mentionnée.",
-  "ajoute_le": "2026-12-06"
- },
- {
-  "prevu": "2026-12-08T16:00",
-  "d": "2026-12-01",
-  "dl": "1er décembre 2026",
-  "sc": "Monde",
-  "th": "Sécurité",
-  "tag": "Chrome",
-  "t": "Chrome : une mise à jour corrige 229 failles, dont 21 critiques",
-  "s": "Google a publié le 1er décembre une mise à jour de sécurité de Chrome qui corrige 229 failles, dont 21 classées critiques, le niveau de gravité le plus élevé. Elle passe Chrome en version 158.0.8127.107 (ou .108 sur Windows et Mac). Aucune exploitation par des pirates n’a été signalée, mais il vaut mieux l’installer sans attendre.",
-  "tip": "Dans Chrome : menu ⋮ > Aide > À propos de Google Chrome, puis « Relancer ». Sur Android, mettez Chrome à jour depuis le Play Store. Un ordinateur lent ou qui refuse les mises à jour ? Gouyerian Tech peut le remettre d’aplomb.",
-  "src": [
-   [
-    "Malwarebytes (2 décembre 2026)",
-    "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update"
-   ],
-   [
-    "Cy4t, d’après 01net (5 décembre 2026)",
-    "https://blog-cy4t-b34ddf.frama.io/alertes/2026-12-05_alertes_6/"
-   ]
-  ],
-  "verif": "229 failles et 21 critiques : deux sources. Date du 1er décembre, numéros de version et absence d’information sur une exploitation : Malwarebytes. Cy4t ne précise pas d’exploitation non plus.",
-  "ajoute_le": "2026-12-06"
- },
- {
   "prevu": "2026-12-09T08:00",
   "d": "2026-12-02",
   "dl": "2 décembre 2026",
