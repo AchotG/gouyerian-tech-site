@@ -1,55 +1,5 @@
 [
  {
-  "prevu": "2026-12-09T08:00",
-  "d": "2026-12-02",
-  "dl": "2 décembre 2026",
-  "sc": "Monde",
-  "th": "Smartphones",
-  "tag": "Android",
-  "t": "Android : la mise à jour de décembre corrige 85 failles, les Pixel la reçoivent",
-  "s": "Le bulletin de sécurité Android de décembre corrige 85 failles (une critique et 84 importantes) ; Google n’a pas signalé d’exploitation. Les téléphones affichant le correctif du 1er décembre 2026 ou plus récent sont protégés. Les Pixel, du 6a aux Pixel 11, reçoivent depuis le 2 décembre cette mise à jour, qui corrige aussi 8 bugs (audio, batterie et recharge, appareil photo, Wi-Fi) et peut exiger le déverrouillage pour couper le Wi-Fi ou le Bluetooth depuis l’écran verrouillé.",
-  "tip": "Vérifiez dans Paramètres > Sécurité la date du « correctif de sécurité ». Les autres marques (Samsung, Xiaomi…) suivent dans les semaines à venir. Si votre téléphone ne reçoit plus de mises à jour, Gouyerian Tech peut vous conseiller un modèle reconditionné garanti.",
-  "src": [
-   [
-    "SecurityWeek (3 décembre 2026)",
-    "https://www.securityweek.com/androids-december-2026-updates-patch-vulnerabilities-improve-protections/"
-   ],
-   [
-    "9to5Google (2 décembre 2026)",
-    "https://9to5google.com/2026/12/02/android-17-december-pixel-update/"
-   ],
-   [
-    "Kunal Chowdhury (4 décembre 2026)",
-    "https://www.kunal-chowdhury.com/2026/12/android-december-2026-security-update-fixes.html"
-   ]
-  ],
-  "verif": "85 failles (1 critique, 84 importantes), pas d’exploitation, niveau 2026-12-01 : SecurityWeek et Kunal Chowdhury. Pixel 6a à Pixel 11, 2 décembre, 8 bugs, réglage de déverrouillage : 9to5Google.",
-  "ajoute_le": "2026-12-06"
- },
- {
-  "prevu": "2026-12-09T16:00",
-  "d": "2026-12-01",
-  "dl": "1er décembre 2026",
-  "sc": "Monde",
-  "th": "Jeux",
-  "tag": "Game Pass",
-  "t": "Xbox Game Pass : The Outer Worlds 2, The Precinct et d’autres jeux en décembre",
-  "s": "Microsoft a dévoilé les jeux qui rejoignent le Game Pass en décembre : The Outer Worlds 2 depuis le 2 décembre, The Grinch 2: Saving Christmas et The Precinct le 8 décembre, Doki Doki Literature Club Plus! et Luna Abyss le 15 décembre, Echo Generation 2 le 17 décembre. Plusieurs jeux quittent l’abonnement, dont For The King II le 15 décembre et House Flipper le 31 décembre.",
-  "tip": "Jouez à un jeu qui va quitter le Game Pass ? Pensez à le terminer avant sa date de départ. Console Xbox qui chauffe ou manette qui dérive ? Gouyerian Tech répare les consoles et les manettes.",
-  "src": [
-   [
-    "Pure Xbox (1er décembre 2026)",
-    "https://www.purexbox.com/news/2026/12/these-12-games-are-coming-to-xbox-game-pass-december-2-17"
-   ],
-   [
-    "Gameblog (2 décembre 2026)",
-    "https://www.gameblog.fr/jeu-video/ed/news/xbox-game-pass-jeux-decembre-2026-728041"
-   ]
-  ],
-  "verif": "Jeux et dates (Outer Worlds 2 le 2, Grinch 2 et The Precinct le 8, Doki Doki et Luna Abyss le 15, Echo Generation 2 le 17) : concordants sur les deux sources. Départs du 15 et du 31 décembre : Gameblog (Pure Xbox confirme 6 départs le 15 et 7 en fin de mois).",
-  "ajoute_le": "2026-12-06"
- },
- {
   "prevu": "2026-12-10T08:00",
   "d": "2026-12-01",
   "dl": "1er décembre 2026",
