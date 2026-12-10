@@ -1,55 +1,5 @@
 [
  {
-  "prevu": "2026-12-10T08:00",
-  "d": "2026-12-01",
-  "dl": "1er décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Socram Banque",
-  "t": "Socram Banque : des dossiers de crédit d’emprunteurs dérobés, IBAN compris",
-  "s": "Socram Banque, établissement de crédit basé à Niort, a reconnu une fuite de données après une cyberattaque révélée le 1er décembre. Selon l’avis envoyé aux emprunteurs, les données concernent l’identité et les coordonnées, les revenus et charges déclarés et les mandats de prélèvement SEPA (donc l’IBAN). Les mots de passe et les justificatifs (pièce d’identité, bulletins de salaire, avis d’imposition) n’auraient pas été copiés. Le nombre de clients touchés n’est pas confirmé par la banque.",
-  "tip": "Si vous avez un crédit chez Socram : surveillez vos prélèvements (un prélèvement non autorisé peut être contesté pendant 13 mois) et méfiez-vous des appels de faux conseillers qui connaissent votre dossier. Un doute après avoir cliqué sur un lien ? Gouyerian Tech peut vérifier votre appareil.",
-  "src": [
-   [
-    "Leto (3 décembre 2026)",
-    "https://www.leto.legal/news/socram-banque-cyberattaque-dossiers-credit-mandats-sepa-emprunteurs-2026"
-   ],
-   [
-    "Presse83 (4 décembre 2026)",
-    "https://presse83.fr/2026/12/04/socram-banque-11-000-clients-touches-par-une-fuite-de-donnees/france-monde/lperard/"
-   ]
-  ],
-  "verif": "Fuite reconnue par Socram, révélée le 1er décembre, données d’identité, revenus/charges, mandats SEPA, mots de passe et justificatifs non copiés : concordants sur les deux sources. Chiffre de 11 000 clients non confirmé par la banque : volontairement non repris. Contestation sous 13 mois : Leto.",
-  "ajoute_le": "2026-12-06"
- },
- {
-  "prevu": "2026-12-10T16:00",
-  "d": "2026-11-27",
-  "dl": "27 novembre 2026",
-  "sc": "France",
-  "th": "Internet",
-  "tag": "Fin de la 3G",
-  "t": "Fin de la 3G : au moins 2 millions de téléphones 4G ne pourront plus appeler",
-  "s": "L’Arcep a publié le 27 novembre ses recommandations pour l’arrêt de la 3G, prévu entre 2028 et fin 2029 (Orange en 2028, SFR fin 2028, Bouygues Telecom fin 2029). Selon l’Arcep, au moins 2 millions de téléphones 4G qui ne savent pas appeler en 4G (VoLTE) passent leurs appels en 3G et ne pourront plus téléphoner. Certains appareils passent aussi les appels d’urgence en 2G ou 3G. La 2G doit, elle, être arrêtée partout en France d’ici fin 2026.",
-  "tip": "Test simple : appelez un proche et regardez l’icône réseau. Si elle reste sur 4G, 4G+ ou LTE, tout va bien ; si elle passe en 3G, H+ ou E, votre téléphone n’appelle pas en 4G (ne testez jamais avec le 112). Gouyerian Tech peut vérifier votre téléphone, activer la VoLTE ou vous proposer un modèle reconditionné compatible.",
-  "src": [
-   [
-    "Arcep (27 novembre 2026)",
-    "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/extinction-des-reseaux-mobiles-2g-et-3g-271126.html"
-   ],
-   [
-    "JeChange (28 novembre 2026)",
-    "https://www.jechange.fr/telecom/mobile/news/fin-3g-2-millions-telephones-4g-perdront-appels-2028-orange-sfr"
-   ],
-   [
-    "Echos du Net",
-    "https://www.echosdunet.net/reseau-mobile/actualites/fin-3g-2-millions-telephones-4g-sans-volte-arcep-coupure-2g-decembre-2026"
-   ]
-  ],
-  "verif": "Communiqué Arcep du 27 novembre, 2G arrêtée d’ici fin 2026, 3G entre 2028 et fin 2029, appels d’urgence : Arcep. Chiffre d’au moins 2 millions attribué à l’Arcep et dates par opérateur : JeChange et Echos du Net, concordants. Test de l’icône et consigne de ne pas tester avec le 112 : deux sources.",
-  "ajoute_le": "2026-12-06"
- },
- {
   "prevu": "2026-12-11T08:00",
   "d": "2026-12-02",
   "dl": "2 décembre 2026",
