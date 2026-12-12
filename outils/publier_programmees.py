@@ -14,9 +14,9 @@ from zoneinfo import ZoneInfo
 RACINE = Path(__file__).resolve().parent.parent
 SRC = RACINE / "source" / "gouyerian-tech.html"
 FILE = RACINE / "attente" / "programmees.json"
-MAX = 70
+MAX = 50
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
-CLES = ["d", "pub", "dl", "sc", "th", "tag", "urg", "t", "s", "tip", "src"]
+CLES = ["d", "pub", "dl", "sc", "th", "tag", "urg", "t", "s", "x", "tip", "src"]
 
 def js(n):
     """Une actualité au format du site : clés sans guillemets, textes en JSON (valide en JavaScript)."""
