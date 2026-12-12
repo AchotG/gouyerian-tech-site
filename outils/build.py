@@ -71,7 +71,7 @@ UR = {
 }
 faces = []
 for sub in ("latin-ext", "latin"):
-    faces.append(f'@font-face{{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/assets/fonts/archivo-{sub}-wdth-normal.woff2) format("woff2");unicode-range:{UR[sub]}}}')
+    faces.append(f'@font-face{{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:100% 112%;font-display:swap;src:url(/assets/fonts/archivo-{sub}-wdth-normal.woff2) format("woff2");unicode-range:{UR[sub]}}}')
     for fam, file, weights in (("Cinzel", "cinzel", (600, 700)), ("IBM Plex Sans", "ibm-plex-sans", (400, 500, 600)), ("IBM Plex Mono", "ibm-plex-mono", (400, 500))):
         for w in weights:
             faces.append(f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;src:url(/assets/fonts/{file}-{sub}-{w}-normal.woff2) format("woff2");unicode-range:{UR[sub]}}}')
@@ -491,6 +491,14 @@ A = DIST / "assets"
 (A / "site.css").write_text(site_css, encoding="utf-8")
 (A / "app.js").write_text("/* Gouyerian Tech, script du site */\nwindow.GT_IMGV=" + json.dumps(IMGV, separators=(",", ":")) + ";\n" + js.strip() + "\n", encoding="utf-8")
 (A / "logo.png").write_bytes(__import__("base64").b64decode((B / "donnees" / "logo.b64").read_text().strip()))
+# Minification (esbuild, sans renommer les noms globaux) : fichiers plus légers, même comportement
+ESB = shutil.which("esbuild")
+if ESB:
+    import subprocess
+    for n in ("app.js", "site.css"):
+        subprocess.run([ESB, str(A / n), "--minify", "--charset=utf8", "--legal-comments=none", "--log-level=warning", "--allow-overwrite", "--outfile=" + str(A / n)], check=True)
+else:
+    print("esbuild absent : app.js et site.css non minifiés")
 (A / "adresses.js").write_text('window.GT_BANZ="' + (B / "donnees" / "ban.b64").read_text().strip() + '";\n', encoding="utf-8")
 for f in (B / "fonts").iterdir():
     shutil.copy(f, A / "fonts" / f.name)

@@ -10,7 +10,7 @@ FONTS = (B / "fonts").as_uri()
 LOGO = "data:image/png;base64," + ((B / "donnees" / "logo.b64").read_text().strip())
 
 FACES = f"""
-@font-face{{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url({FONTS}/archivo-latin-wdth-normal.woff2) format("woff2")}}
+@font-face{{font-family:Archivo;font-weight:100 900;font-stretch:100% 112%;src:url({FONTS}/archivo-latin-wdth-normal.woff2) format("woff2")}}
 @font-face{{font-family:Cinzel;font-weight:700;src:url({FONTS}/cinzel-latin-700-normal.woff2) format("woff2")}}
 @font-face{{font-family:Cinzel;font-weight:600;src:url({FONTS}/cinzel-latin-600-normal.woff2) format("woff2")}}
 @font-face{{font-family:"IBM Plex Sans";font-weight:400;src:url({FONTS}/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}}

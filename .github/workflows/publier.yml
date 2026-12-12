@@ -39,6 +39,7 @@ jobs:
         run: |
           pip install playwright==1.48.0 pillow
           python -m playwright install --with-deps chromium
+          npm install -g esbuild@0.24.0
           sudo apt-get install -y lftp
       - name: Vérifier le code PHP du suivi des réparations
         run: for f in serveur/api/*.php; do php -l "$f"; done
