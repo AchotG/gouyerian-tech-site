@@ -299,7 +299,7 @@ for a in DATA["arts"]:
         pg={"view": "article", "slug": a["s"]}, prio="0.7", lastmod=a["date"], og=og1, imgs=(img1.split("?")[0] if img1.startswith("/assets/") else img1,))
 add("/actualites/", "actus", VIEW["actus"], "Actualités tech France et monde · Gouyerian Tech",
     f"{DATA['news']} actualités tech résumées simplement : smartphones, ordinateurs, IA, Internet, sécurité, jeux vidéo. Un conseil pratique et le lien vers chaque source.",
-    [HOME, ("Actualités", "/actualites/")], prio="0.7")
+    [HOME, ("Actualités", "/actualites/")], prio="0.7", index=False)
 
 
 def short_title(t, n=65):
@@ -330,7 +330,7 @@ for n in DATA["nl"]:
         ld=[{"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["t"][:110], "description": short_desc(n["s"]), "inLanguage": "fr-FR",
              "datePublished": n["pub"][:10] if n["pub"] > n["d"] else n["d"], "dateModified": n["pub"][:10] if n["pub"] > n["d"] else n["d"], "articleSection": n["th"], "isBasedOn": n["src"], "mainEntityOfPage": SITE + path,
              "image": SITE + "/assets/og-image.jpg", "author": {"@type": "Organization", "name": "Gouyerian Tech", "url": SITE + "/"}, "publisher": {"@id": ORG_ID}}],
-        pg={"view": "actu", "slug": n["id"]}, prio="0.5", lastmod=max(n["pub"][:10], n["d"]))
+        pg={"view": "actu", "slug": n["id"]}, prio="0.5", lastmod=max(n["pub"][:10], n["d"]), index=False)
 
 # Boutique
 add("/boutique/", "boutique", VIEW["boutique"], "Boutique : appareils et accessoires · Gouyerian Tech",
@@ -347,7 +347,7 @@ add("/zone-intervention/", "zone", VIEW["zone"], "Zone d’intervention à domic
     extra_head='<link rel="preconnect" href="https://data.geopf.fr" crossorigin>')
 add("/communes/", "secteurs", VIEW["secteurs"], "Communes desservies autour de Cognac · Gouyerian Tech",
     f"Les {DATA['zone']} communes de Charente et de Charente-Maritime à moins de 40 km de Saint-Fort-sur-le-Né : Cognac, Jarnac, Segonzac, Barbezieux, Jonzac, Pons, Saintes…",
-    [HOME, ("Communes desservies", "/communes/")], prio="0.8")
+    [HOME, ("Communes desservies", "/communes/")], prio="0.8", index=False)
 for c in CPG:
     path = f"/communes/{c['s']}/"
     ct = next(t for t in (f"Dépannage informatique à {c['n']} ({c['cp']}) · Gouyerian Tech", f"Dépannage informatique à {c['n']} · Gouyerian Tech", f"Dépannage informatique à {c['n']} ({c['cp']})") if len(t) <= 62)
@@ -360,7 +360,7 @@ for c in CPG:
         ld=[{"@context": "https://schema.org", "@type": "Service", "name": f"Dépannage informatique à {c['n']}", "serviceType": "Réparation et dépannage informatique",
              "provider": {"@id": ORG_ID}, "areaServed": {"@type": "City", "name": c["n"], "address": {"@type": "PostalAddress", "postalCode": c["cp"], "addressLocality": c["n"], "addressCountry": "FR"}},
              "offers": offer(f"Déplacement à domicile à {c['n']}", re.sub(r"\D", "", fee(c["km"])) or "0")}],
-        pg={"view": "commune", "slug": c["s"]}, prio="0.7")
+        pg={"view": "commune", "slug": c["s"]}, prio="0.7", index=False)
 add("/contact/", "contact", VIEW["contact"], "Contact et atelier · Gouyerian Tech",
     "Appelez le 06 05 79 48 94 ou écrivez à contact@gouyerian-tech.fr. Atelier sur rendez-vous : 1 route de Segonzac, 16130 Saint-Fort-sur-le-Né.",
     [HOME, ("Contact", "/contact/")], ld=[BUSINESS], prio="0.8")
@@ -416,6 +416,12 @@ assert len({pd["path"] for pd in PAGES}) == len(PAGES)
 # Google AdSense : pas d'annonces sur les pages de paiement, de compte, de suivi et de formulaire (règles AdSense : pas de pub sur des pages sans contenu)
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7142333632093018" crossorigin="anonymous"></script>\n'
 SANS_PUB = {"/paiement/", "/mon-espace/", "/suivi/", "/rendez-vous/", "/hors-ligne/", "/404.html"}
+# AdSense : annonces seulement sur les pages riches en contenu original (règle « contenu à faible valeur informative »).
+# Actualités (résumés d'articles d'autres sites) et pages communes (pages répétitives) : non indexées et sans annonces.
+PUB_OK = ("/services/", "/infos-pratiques/", "/faq/", "/boutique/", "/professionnels/")
+def avec_pub(pd):
+    p = pd["path"]
+    return pd.get("index", True) and p not in SANS_PUB and (p == "/" or p.startswith(PUB_OK))
 
 
 def head(pd):
@@ -456,7 +462,7 @@ def head(pd):
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 {pd["extra_head"]}
-{ADS if pd["path"] not in SANS_PUB and pd.get("index", True) else ""}<link rel="stylesheet" href="/assets/site.css?v={VER}">
+{ADS if avec_pub(pd) else ""}<link rel="stylesheet" href="/assets/site.css?v={VER}">
 <script>try{{var t=localStorage.getItem("gt-theme2");if(t)document.documentElement.dataset.gt=t}}catch(e){{}}</script>
 <script>(function(){{var ok=false;try{{ok=!!(window.fetch&&window.URLSearchParams&&String.prototype.replaceAll&&window.CSS&&CSS.supports&&CSS.supports("display","grid"))}}catch(e){{}}if(ok)return;var h=document.documentElement;h.className+=" gt-old";h.removeAttribute("data-gt");
 document.addEventListener("DOMContentLoaded",function(){{var b=document.createElement("div");b.className="old-bar";b.innerHTML="Votre navigateur est ancien : le site s’affiche en version simplifiée. Les formulaires n’y fonctionnent pas : pour un rendez-vous ou un devis, appelez le <a href='tel:+33605794894'>06 05 79 48 94</a> ou écrivez à <a href='mailto:contact@gouyerian-tech.fr'>contact@gouyerian-tech.fr</a>.";var n=document.createElement("nav");n.className="old-nav";n.innerHTML="<a href='/'>Accueil</a><a href='/services/'>Réparations et tarifs</a><a href='/boutique/'>Boutique</a><a href='/professionnels/'>Pros</a><a href='/actualites/'>Actualités</a><a href='/contact/'>Contact</a>";document.body.insertBefore(n,document.body.firstChild);document.body.insertBefore(b,document.body.firstChild)}})}})()</script>
