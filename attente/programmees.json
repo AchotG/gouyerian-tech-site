@@ -1,28 +1,5 @@
 [
  {
-  "prevu": "2026-12-13T08:00",
-  "d": "2026-12-02",
-  "dl": "2 décembre 2026",
-  "sc": "Monde",
-  "th": "IA",
-  "tag": "ChatGPT",
-  "t": "ChatGPT : les « dots », assistants qui travaillent en arrière-plan, arrivent en Europe",
-  "s": "Depuis le 2 décembre, OpenAI ouvre ses « dots » aux abonnés ChatGPT Plus et les étend aux abonnés Pro et Business de l’Espace économique européen (dont la France), du Royaume-Uni et de la Suisse. Ces assistants continuent une tâche après la fin de la discussion : surveiller quelque chose, se connecter à des sites avec votre accord, utiliser vos e-mails et agendas reliés. Le paiement par ChatGPT Wallet reste réservé aux États-Unis.",
-  "tip": "Avant de relier vos e-mails, agendas ou mots de passe à un assistant, vérifiez ce que vous autorisez et supprimez les tâches inutiles. Pour sécuriser vos comptes (mots de passe, double authentification), Gouyerian Tech peut vous accompagner.",
-  "src": [
-   [
-    "BetaNews (décembre 2026)",
-    "https://betanews.com/article/chatgpt-dots-plus-europe-wallet/"
-   ],
-   [
-    "ActuIA (3 décembre 2026)",
-    "https://www.actuia.com/veille/2026-12-03/"
-   ]
-  ],
-  "verif": "Date du 2 décembre, ouverture à Plus, extension EEE/Royaume-Uni/Suisse pour Pro et Business, Wallet réservé aux États-Unis : deux sources (et AI Compass du 2 décembre). Fonctions (tâches en arrière-plan, connexion aux sites avec accord, e-mail/agenda) : BetaNews. Le déploiement de Plus est progressif : formulation prudente.",
-  "ajoute_le": "2026-12-06"
- },
- {
   "prevu": "2026-12-14T08:00",
   "d": "2026-12-10",
   "dl": "10 décembre 2026",
