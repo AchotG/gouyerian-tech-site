@@ -407,6 +407,13 @@ S["console-noel-controle-parental"] = frame(
     + shield(1000, 270, 1.0) + check(1000, 260, 36) + clock(1040, 500, 56), 640, 360)
 
 
+S["telephone-occasion-verifications"] = frame(
+    # téléphone d'occasion examiné à la loupe, étiquette de prix, cadenas (compte de l'ancien propriétaire) et validation
+    phone(560, 360, 220, 430, -4, screen="#14306a", extra=padlock(560, 340, .9))
+    + magnifier(820, 250, 100, CY, "none") + pricetag(930, 500, "€", 1.2, AM, -10)
+    + check(330, 200, 46), 640, 360)
+
+
 MARGE = 28          # marge minimale (px) au bord de l'image ; l'aperçu de partage coupe aussi ~22 px en haut et en bas
 CONTROLE_JS = """(m) => {
   const W = 1280, H = 720, g = document.querySelector('svg').lastElementChild, pb = [];
