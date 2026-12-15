@@ -1,33 +1,5 @@
 [
  {
-  "prevu": "2026-12-14T08:00",
-  "d": "2026-12-10",
-  "dl": "10 décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Fuite de données",
-  "t": "Electro Dépôt : des données de clients et des codes de cartes cadeaux dérobés",
-  "s": "Le site de vente en ligne d’Electro Dépôt a subi une intrusion les 27 et 28 novembre, détectée le 30 novembre. Noms, coordonnées, date de naissance, commandes, quatre derniers chiffres et date d’expiration des cartes bancaires ainsi que les numéros et codes des cartes cadeaux de l’enseigne ont été copiés. Les clients concernés ont été prévenus par e-mail le 10 décembre ; les cartes cadeaux ont été désactivées par précaution et les mots de passe ne sont pas touchés.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Si vous avez déjà commandé sur le site d’Electro Dépôt, vos coordonnées complètes peuvent désormais circuler entre les mains d’escrocs. Le risque principal n’est pas un prélèvement direct : selon l’enseigne, ni le numéro complet de la carte ni le cryptogramme ne font partie des données volées, et elle indique qu’il n’est pas nécessaire de faire opposition. Le danger, c’est l’<b>hameçonnage ciblé</b>. Un fraudeur qui connaît votre nom, votre adresse, votre dernière commande et la fin de votre numéro de carte peut se faire passer de façon très crédible pour le service client, pour un transporteur ou pour votre banque.</p>\n<h2>Comment savoir si vous êtes concerné</h2>\n<ul>\n<li>Cherchez dans votre boîte de réception (et dans les indésirables) un message intitulé « Sécurité de vos données personnelles - Information importante de la part d’ELECTRO DEPOT », envoyé le 10 décembre.</li>\n<li>Méfiez-vous en revanche de toute copie de ce message qui contiendrait un lien vers un formulaire ou une demande de paiement : l’enseigne précise qu’elle ne demande jamais de mot de passe ni de coordonnées bancaires par e-mail, SMS ou téléphone.</li>\n<li>Pour poser une question, passez par le site officiel que vous tapez vous-même, jamais par un lien reçu.</li>\n</ul>\n<h2>Les cartes cadeaux, un point à ne pas oublier</h2>\n<p>Les numéros et les codes des cartes cadeaux Electro Dépôt faisaient partie du lot : quelqu’un aurait donc pu les utiliser à votre place. L’enseigne les a toutes désactivées. Si vous aviez une carte avec un solde et que vous n’avez pas reçu de nouveau code, contactez le service client pour la faire réémettre, surtout si elle devait être offerte à Noël. Les cartes Illicado ne sont pas concernées.</p>\n<h2>Les bons réflexes dans les semaines qui viennent</h2>\n<ol>\n<li><b>Raccrochez</b> si un « conseiller » vous appelle au sujet d’un paiement suspect, même s’il cite votre commande, puis rappelez vous-même le numéro inscrit au dos de votre carte.</li>\n<li>Ne communiquez jamais un code reçu par SMS : il sert à valider une opération, pas à l’annuler.</li>\n<li>Surveillez vos relevés bancaires et signalez tout mouvement inconnu à votre banque sans attendre.</li>\n<li>Transférez les SMS douteux au 33700.</li>\n<li>Si vous utilisiez le même mot de passe ailleurs, profitez-en pour le changer et activer la double authentification sur vos comptes importants, même si l’enseigne indique que les mots de passe n’ont pas fuité.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Ce type de fuite nourrit pendant des mois les arnaques au faux conseiller bancaire, particulièrement actives en fin d’année. Le bon réflexe tient en une phrase : <b>c’est toujours vous qui rappelez</b>, à partir d’un numéro que vous avez trouvé vous-même. Et si un appareil a été manipulé par un inconnu, par exemple après l’installation d’une application de « prise en main à distance », mieux vaut le faire contrôler.</p>",
-  "tip": "Un appel ou un SMS qui cite une commande Electro Dépôt et demande un code ou un paiement est une arnaque. Si vous avez installé une application à la demande d’un inconnu, Gouyerian Tech peut vérifier et nettoyer votre téléphone ou votre ordinateur.",
-  "src": [
-   [
-    "Electro Dépôt, FAQ « Incident données clients » (10 décembre 2026)",
-    "https://www.electrodepot.fr/faq-incident-donnees-clients"
-   ],
-   [
-    "Selectra (10 décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/electro-depot-cyberattaque-2026-cartes-cadeaux"
-   ],
-   [
-    "Fuites Infos (10 décembre 2026)",
-    "https://fuitesinfos.fr/article/2026-12-10-electro-depot"
-   ]
-  ],
-  "verif": "Dates (intrusion 27-28 nov., détection 30 nov., e-mail 10 déc. et son objet), liste des données, cartes cadeaux désactivées (Illicado non concernées), mots de passe non touchés, pas d’opposition nécessaire selon l’enseigne : FAQ officielle Electro Dépôt + Selectra + Fuites Infos. Nombre de clients non communiqué : rien inventé.",
-  "ajoute_le": "2026-12-13"
- },
- {
   "prevu": "2026-12-15T08:00",
   "d": "2026-12-08",
   "dl": "8 décembre 2026",
