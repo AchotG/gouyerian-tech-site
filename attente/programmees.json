@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2026-12-16T08:00",
-  "d": "2026-12-03",
-  "dl": "3 décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Réservations",
-  "t": "Elloha : des réservations de vacances consultées, gare aux fausses demandes de paiement",
-  "s": "Le 3 décembre au soir, des pirates ont testé automatiquement des numéros de réservation sur les pages de confirmation d’Elloha, logiciel de réservation utilisé par des hôtels, campings et chambres d’hôtes. Ils ont pu lire les noms, coordonnées, dates de séjour et montants de réservations allant jusqu’à fin 2028. L’entreprise indique qu’aucune donnée bancaire ni aucun mot de passe n’a été exposé, et a corrigé la faille le 5 décembre.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Elloha n’est pas un site que les vacanciers connaissent forcément : c’est un outil utilisé en coulisses par de nombreux hébergements touristiques pour gérer leurs réservations en ligne. Si vous avez réservé un gîte, une chambre d’hôtes ou un emplacement de camping pour les fêtes ou pour l’été prochain, votre réservation fait peut-être partie de celles qui ont été consultées. Les voyageurs concernés doivent être prévenus, mais le nombre total de personnes touchées n’a pas été communiqué.</p>\n<p>Le danger est très concret : un escroc qui connaît votre nom, l’établissement, vos dates et le montant de votre séjour peut vous écrire en se faisant passer pour votre hôte. Le scénario classique est un message WhatsApp ou un SMS qui réclame un « complément », un acompte ou une « vérification » de carte via un lien, avec à la clé une menace d’annulation.</p>\n<h2>Les bons réflexes</h2>\n<ol>\n<li><b>Ne payez jamais par un lien reçu par WhatsApp ou SMS</b>, même si le message cite vos vraies dates. Elloha rappelle que les établissements ne demandent pas de paiement de cette manière.</li>\n<li>En cas de doute, appelez l’hébergement au numéro figurant sur votre confirmation d’origine ou sur son site officiel, pas à celui donné dans le message.</li>\n<li>Méfiez-vous des demandes de virement vers un compte « nouveau » ou à l’étranger, et de l’urgence (« sous 24 heures »).</li>\n<li>Si vous avez déjà payé, appelez immédiatement votre banque pour tenter de faire opposition, portez plainte et signalez l’arnaque sur cybermalveillance.gouv.fr.</li>\n</ol>\n<h2>Pour les hébergeurs et petits professionnels du tourisme</h2>\n<p>Si vous utilisez ce logiciel, Elloha a renforcé l’accès aux fiches de réservation, qui ne s’ouvrent plus que depuis le navigateur ayant servi à réserver ou via un lien sécurisé. La double authentification devient obligatoire pour les comptes concernés à partir du 31 décembre ; l’entreprise reconnaît toutefois qu’elle n’aurait pas empêché cette attaque, qui ne passait pas par les comptes. Prévenez vos clients à venir, par votre canal habituel, que vous ne réclamerez jamais de paiement par un lien WhatsApp : ce simple message désamorce une bonne partie des tentatives.</p>\n<h2>Notre avis d’atelier</h2>\n<p>Ce cas illustre une règle que nous répétons souvent : <b>une information exacte ne prouve pas l’identité de celui qui écrit</b>. Les escrocs disposent désormais de vraies données, ce qui rend leurs messages convaincants. Prenez l’habitude de vérifier par un second canal toute demande d’argent, et activez la double authentification sur vos comptes de réservation et de messagerie.</p>",
-  "tip": "Une demande de paiement reçue par WhatsApp pour une réservation déjà faite doit toujours être vérifiée en appelant l’hébergement au numéro officiel. Gouyerian Tech accompagne aussi les petits professionnels pour sécuriser leurs comptes et activer la double authentification.",
-  "src": [
-   [
-    "FrenchBreaches (8 décembre 2026)",
-    "https://frenchbreaches.com/alertes/elloha-cyberattaque-fuite-donnees-voyageurs-reservations-decembre-2026-mxeykg6swgdw5zfiull"
-   ],
-   [
-    "Selectronic (9 décembre 2026)",
-    "https://www.selectronic.fr/web/elloha-cyberattaque-reservations-voyageurs/"
-   ]
-  ],
-  "verif": "Date et horaire de l’attaque (3 déc., 18h-21h), méthode par énumération, données (noms, coordonnées, dates, montants, séjours jusqu’à fin 2028), aucune donnée bancaire ni mot de passe, correctif le 5 déc., nouvel accès aux fiches, double authentification obligatoire au 31 déc. et aveu qu’elle n’aurait pas suffi, nombre de victimes non communiqué, conseils (pas de paiement par lien WhatsApp/SMS) : FrenchBreaches + Selectronic concordants. Incident distinct de celui d’octobre : non mélangé.",
-  "ajoute_le": "2026-12-13"
- },
- {
   "prevu": "2026-12-17T08:00",
   "d": "2026-12-08",
   "dl": "8 décembre 2026",
