@@ -1,33 +1,5 @@
 [
  {
-  "prevu": "2026-12-17T08:00",
-  "d": "2026-12-08",
-  "dl": "8 décembre 2026",
-  "sc": "Monde",
-  "th": "Smartphones",
-  "tag": "WhatsApp",
-  "t": "WhatsApp lance une alerte anti-arnaque, pas encore en France : les réglages utiles",
-  "s": "WhatsApp déploie depuis le 8 décembre « Scam Alert », une fonction qui repère les messages suspects envoyés par des inconnus, met la conversation en pause et affiche un avertissement. L’analyse se fait sur le téléphone, sans casser le chiffrement de bout en bout, et la fonction est désactivée par défaut. Elle arrive d’abord dans les pays anglophones et en anglais : les autres langues sont annoncées pour 2027.",
-  "x": "<h2>Ce que fait cette nouvelle alerte</h2>\n<p>Quand un inconnu vous écrit un message qui ressemble à une arnaque connue, par exemple un colis à « débloquer » contre quelques euros ou une promesse d’argent facile, WhatsApp interrompt la conversation et vous montre des indices : le pays d’où le numéro écrit et les groupes que vous avez en commun. Vous choisissez ensuite de bloquer et signaler l’expéditeur, de continuer, ou de marquer la discussion comme fiable. L’expéditeur ne sait pas qu’il a été signalé. Selon Meta, un petit modèle d’analyse est téléchargé sur le téléphone : le contenu de vos messages n’est pas envoyé à WhatsApp.</p>\n<p>Deux limites importantes : l’alerte ne concerne que les <b>inconnus</b>, et l’absence d’alerte ne garantit pas qu’un message est sûr. Un escroc qui a piraté le compte d’un de vos proches ne sera pas détecté.</p>\n<h2>Pour l’instant, la France attend</h2>\n<p>La fonction démarre en anglais dans les pays anglophones, et WhatsApp n’a donné ni liste ni date précise pour les autres langues, seulement « 2027 ». Quand elle arrivera, il faudra l’activer soi-même dans <b>Réglages &gt; Compte</b>, car elle est désactivée par défaut.</p>\n<h2>Les réglages à faire dès aujourd’hui</h2>\n<ol>\n<li><b>Validation en deux étapes</b> : Réglages &gt; Compte &gt; Validation en deux étapes. Un code PIN à six chiffres empêche qu’on récupère votre compte avec un simple code SMS volé.</li>\n<li><b>Groupes</b> : Réglages &gt; Confidentialité &gt; Groupes, puis limitez qui peut vous ajouter (par exemple « Mes contacts »). Beaucoup d’arnaques à l’investissement commencent par un ajout surprise dans un groupe.</li>\n<li><b>Appels inconnus</b> : dans Réglages &gt; Confidentialité, activez le filtrage des appels provenant de numéros inconnus.</li>\n<li>Ne communiquez jamais le code à six chiffres reçu par SMS de WhatsApp, même à un « ami » qui dit l’avoir reçu par erreur.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>C’est une bonne nouvelle, et le choix d’une analyse faite sur l’appareil est rassurant pour la vie privée. Mais elle ne remplace pas la vigilance, surtout pour les personnes peu à l’aise avec le smartphone, très ciblées par les faux messages « Coucou maman, j’ai changé de numéro ». Si vous configurez le téléphone d’un parent ou d’un grand-parent pour Noël, prenez cinq minutes pour régler ces quatre points : c’est souvent ce qui fait la différence.</p>",
-  "tip": "Activez dès maintenant la validation en deux étapes de WhatsApp et limitez qui peut vous ajouter aux groupes. Pour configurer le téléphone d’un proche en toute sécurité, Gouyerian Tech peut s’en charger à l’atelier.",
-  "src": [
-   [
-    "Journal du Geek (9 décembre 2026)",
-    "https://www.journaldugeek.com/2026/12/09/arnaques-sur-whatsapp-cette-nouvelle-alerte-va-changer-la-donne/"
-   ],
-   [
-    "Selectra (décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/whatsapp-scam-alert-2026-contre-arnaques"
-   ],
-   [
-    "BetaNews (8 décembre 2026)",
-    "https://betanews.com/article/meta-whatsapp-scam-alert-rollout/"
-   ]
-  ],
-  "verif": "Annonce 7 déc. / déploiement 8 déc. (Selectra, BetaNews du 8 déc.), fonctionnement (pause, pays, groupes communs, choix bloquer/continuer/fiable, expéditeur non prévenu), analyse sur l’appareil, désactivée par défaut, Réglages > Compte, pays anglophones d’abord, autres langues en 2027, limites (inconnus seulement, compte piraté non détecté), conseils groupes/appels inconnus/double vérification : JDG + Selectra + BetaNews. Chemins Validation en deux étapes et Confidentialité > Groupes : menus standard de WhatsApp.",
-  "ajoute_le": "2026-12-13"
- },
- {
   "prevu": "2026-12-18T08:00",
   "d": "2026-12-01",
   "dl": "1er décembre 2026",
