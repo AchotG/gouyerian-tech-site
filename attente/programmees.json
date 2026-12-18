@@ -1,33 +1,5 @@
 [
  {
-  "prevu": "2026-12-18T08:00",
-  "d": "2026-12-01",
-  "dl": "1er décembre 2026",
-  "sc": "France",
-  "th": "Internet",
-  "tag": "Free",
-  "t": "Free peut utiliser les données de ses abonnés pour entraîner son IA : comment s’y opposer",
-  "s": "Depuis le 1er décembre, la politique de confidentialité commune à la Freebox et à Free Mobile permet à Free d’utiliser des données d’abonnés pour développer et entraîner ses modèles d’intelligence artificielle internes. L’opérateur s’appuie sur l’intérêt légitime : il ne demande pas de consentement, mais chacun peut s’y opposer. Le 11 décembre, Free a assuré n’utiliser que des données anonymisées et jamais le contenu des appels et SMS.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Le changement a été annoncé par e-mail avec la facture de décembre, un message que beaucoup d’abonnés n’ont pas ouvert. La politique de confidentialité cite notamment les échanges avec le service client, les données d’usage (programmes regardés, recherches) et des données techniques de connexion, en précisant que ces données sont pseudonymisées ou anonymisées « dans la mesure du possible ». Après des réactions d’abonnés, Free a répondu que ses modèles n’utilisent que des données anonymisées et que le contenu des appels et des SMS n’est jamais exploité. Un flou subsiste toutefois entre ce discours et le texte de la politique, que l’opérateur a promis de clarifier.</p>\n<p>Rien n’est illégal à ce stade : le RGPD autorise ce type de traitement sur la base de l’intérêt légitime, à condition que vous puissiez vous y opposer à tout moment. C’est donc à vous de faire la démarche si vous ne souhaitez pas participer.</p>\n<h2>Comment vous opposer, pas à pas</h2>\n<ol>\n<li>Ouvrez le formulaire RGPD de Free (accessible depuis votre espace abonné, rubrique consacrée aux données personnelles).</li>\n<li>Indiquez vos nom, prénom et e-mail, répondez « Oui » à la question sur l’abonnement et saisissez votre identifiant d’abonné.</li>\n<li>Dans « Je souhaite exercer mon droit », choisissez <b>Opposition (sauf prospection commerciale)</b>.</li>\n<li>Choisissez Free (box) ou Free Mobile. <b>Si vous avez les deux, faites deux demandes.</b></li>\n<li>Précisez si possible que vous vous opposez à l’utilisation de vos données pour le développement et l’entraînement de modèles d’IA, puis validez.</li>\n</ol>\n<p>Vous pouvez aussi écrire à FREE, Données personnelles, 75371 Paris Cedex 08, en citant l’article 21 du RGPD et votre numéro de ligne ou de contrat. Dans tous les cas, gardez une preuve de votre demande. Il n’existe pas d’interrupteur dédié dans l’espace abonné : la seule option d’opposition proposée directement concerne la prospection commerciale.</p>\n<h2>Notre avis d’atelier</h2>\n<p>Free n’est pas le seul acteur à vouloir nourrir ses IA avec des données de clients, et la tendance va se généraliser. Sans dramatiser, il est sain de savoir ce que l’on accepte. Lisez les e-mails de changement de conditions envoyés par vos fournisseurs (box, banque, réseaux sociaux) : ils annoncent souvent un droit d’opposition limité dans le temps ou caché dans un formulaire. Et si vous êtes une petite entreprise abonnée chez un opérateur grand public, la question mérite d’être posée pour les échanges avec vos clients.</p>",
-  "tip": "Si vous avez une Freebox et un forfait Free Mobile, pensez à faire deux demandes d’opposition, une par abonnement. Pour tout souci de box, de Wi-Fi ou de réglages, Gouyerian Tech peut vous aider.",
-  "src": [
-   [
-    "Selectra (4 décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/free-donnees-abonnes-ia-entrainement-opposition"
-   ],
-   [
-    "Univers Freebox (4 décembre 2026)",
-    "https://www.universfreebox.com/article/602218/abonnes-freebox-et-mobile-free-va-entrainer-lia-avec-vos-donnees-comment-dire-non"
-   ],
-   [
-    "Univers Freebox (11 décembre 2026)",
-    "https://www.universfreebox.com/article/602536/free-repond-aux-abonnes-qui-refusent-que-leurs-donnees-servent-a-entrainer-ses-ia-loperateur-rassure-mais-un-flou-persiste"
-   ]
-  ],
-  "verif": "Date du 1er déc., base intérêt légitime, catégories de données et formule « dans la mesure du possible », adresse postale, absence d’interrupteur dédié : Selectra + Univers Freebox (4 déc.). Étapes du formulaire RGPD (Opposition sauf prospection commerciale, deux demandes si box + mobile) : Univers Freebox. Réponse de Free du 11 déc. (données anonymisées, appels et SMS jamais utilisés, flou persistant) : Univers Freebox 11 déc. Adresse web exacte du formulaire volontairement non recopiée (chemin via l’espace abonné, Selectra).",
-  "ajoute_le": "2026-12-13"
- },
- {
   "prevu": "2026-12-19T08:00",
   "d": "2026-12-07",
   "dl": "7 décembre 2026",
