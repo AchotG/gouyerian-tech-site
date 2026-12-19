@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2026-12-19T08:00",
-  "d": "2026-12-07",
-  "dl": "7 décembre 2026",
-  "sc": "Monde",
-  "th": "Jeux",
-  "tag": "PlayStation",
-  "t": "PlayStation Portal : le jeu à distance ouvert aux comptes enfants, avec limites de temps",
-  "s": "Sony déploie depuis le 7 décembre la mise à jour 8.0.0 du PlayStation Portal, arrivée en France le lendemain. Les comptes enfants peuvent désormais jouer en streaming depuis les serveurs de Sony sans allumer la PS5, dans les horaires et durées fixés par les parents. Les jeux au-delà de l’âge autorisé disparaissent des résultats, et l’accessibilité, le menu rapide et l’espace compte sont revus.",
-  "x": "<h2>Ce que cela change pour les familles</h2>\n<p>Jusqu’ici, un enfant qui voulait jouer sur le PlayStation Portal sans passer par la PS5 de la maison se heurtait à une limite : le jeu en streaming depuis les serveurs de Sony n’était pas ouvert aux comptes enfants. Avec la version 8.0.0, c’est possible pour les jeux compatibles du catalogue en ligne ou les jeux numériques achetés sur le compte. Selon Génération NT, l’accès suppose un abonnement <b>PlayStation Plus Premium</b> actif, et le catalogue varie selon les pays.</p>\n<p>Surtout, ce jeu à distance reste encadré : les parents fixent des plages horaires et une durée quotidienne dans l’application PlayStation Family. L’enfant voit le temps qui lui reste, reçoit un avertissement avant la fin et peut demander du temps supplémentaire, que le parent accepte ou refuse depuis son smartphone. Les titres dépassant la classification d’âge autorisée n’apparaissent plus dans la recherche.</p>\n<h2>Comment installer la mise à jour</h2>\n<ol>\n<li>Sur le Portal, appuyez sur le bouton PS pour ouvrir le menu rapide.</li>\n<li>Allez dans <b>Paramètres &gt; Système &gt; Logiciel système &gt; Mise à jour du logiciel système</b>.</li>\n<li>Restez en Wi-Fi stable : si l’appareil n’a pas été mis à jour depuis longtemps, plusieurs mises à jour peuvent s’enchaîner.</li>\n</ol>\n<p>Le déploiement est progressif, la notification peut donc mettre quelques jours à apparaître. Bon à savoir : le double appui sur le pavé tactile est remplacé par défaut par un appui long, réglage que l’on peut modifier dans le menu rapide.</p>\n<h2>Vérifier la connexion avant de compter dessus</h2>\n<p>Le jeu en streaming dépend entièrement d’Internet. Sony indique au moins 5 Mbit/s pour fonctionner et recommande 15 Mbit/s pour une image stable. En pratique, c’est souvent le Wi-Fi dans la chambre qui pose problème, bien plus que l’abonnement : une box au rez-de-chaussée et un enfant à l’étage, c’est la recette des saccades. Faites un test de débit à l’endroit où l’enfant jouera.</p>\n<h2>Notre avis d’atelier</h2>\n<p>C’est un vrai progrès pour le contrôle parental, à condition de prendre le temps de le configurer avant de déposer l’appareil sous le sapin : créez le compte enfant, réglez l’âge et les horaires dans PlayStation Family, puis testez. Et si le Wi-Fi ne couvre pas bien toute la maison, un répéteur ou un système maillé bien placé règle généralement le problème.</p>",
-  "tip": "Avant Noël, testez le débit Wi-Fi dans la pièce où l’enfant jouera : 15 Mbit/s sont recommandés. Si le signal est faible, Gouyerian Tech peut améliorer la couverture Wi-Fi de votre maison.",
-  "src": [
-   [
-    "Génération NT (décembre 2026)",
-    "https://www.generation-nt.com/actualites/playstation-portal-8-0-0-enfants-cloud-gaming-sans-ps5-2085736"
-   ],
-   [
-    "Gameblog (8 décembre 2026)",
-    "https://www.gameblog.fr/jeu-video/ed/news/ps-portal-mise-a-jour-decembre-2026-nouvelles-fonctionnalites-728436"
-   ]
-  ],
-  "verif": "Déploiement 7 déc. (billet PlayStation cité par Gameblog, Génération NT), France le 8, version 8.0.0, comptes enfants en streaming, limites et horaires via PlayStation Family, jeux au-dessus de l’âge masqués, menu rapide, appui long sur le pavé tactile, accessibilité : deux sources. PS Plus Premium requis, débits 5/15 Mbit/s, chemin d’installation, déploiement progressif : Génération NT (Gameblog ne tranche pas sur l’abonnement, d’où « selon Génération NT »).",
-  "ajoute_le": "2026-12-13"
- },
- {
   "prevu": "2026-12-20T08:00",
   "d": "2026-12-11",
   "dl": "11 décembre 2026",
