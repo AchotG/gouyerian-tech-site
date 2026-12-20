@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2026-12-20T08:00",
-  "d": "2026-12-11",
-  "dl": "11 décembre 2026",
-  "sc": "Monde",
-  "th": "IA",
-  "tag": "ChatGPT",
-  "t": "ChatGPT : les anciens modes vocaux ont disparu, place à GPT-Live",
-  "s": "Depuis le 11 décembre, ChatGPT ne propose plus la voix « avancée » ni la voix « standard » : toutes les conversations vocales passent par GPT-Live, qui écoute et parle en même temps. Les utilisateurs ont été basculés automatiquement et leurs anciennes conversations restent dans l’historique. La vidéo et le partage d’écran restent pour l’instant sur l’ancien système, et la lecture à voix haute des réponses écrites n’est pas touchée.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Si vous parlez à ChatGPT, par exemple en voiture ou pour dicter une question, l’expérience a changé du jour au lendemain. GPT-Live n’attend plus que vous ayez fini de parler : il peut répondre par de brèves approbations pendant que vous parlez, se taire pendant que vous réfléchissez et confier une demande complexe aux modèles textuels sans couper la conversation vocale. Aucune manipulation n’est nécessaire : ceux qui avaient choisi une ancienne voix ont été basculés automatiquement.</p>\n<p>Les vieilles conversations vocales ne sont pas perdues : elles restent dans l’historique et peuvent être poursuivies à l’écrit ou avec la nouvelle voix. La fonction qui lit à voix haute une réponse écrite continue de fonctionner comme avant.</p>\n<h2>Des durées qui dépendent de l’abonnement</h2>\n<ul>\n<li><b>Gratuit</b> : accès limité à une version plus légère, GPT-Live-1.1 Quip ; OpenAI prévient que ces limites peuvent évoluer.</li>\n<li><b>Go</b> : 3 heures de la version Quip.</li>\n<li><b>Plus</b> : 3 heures de GPT-Live-1.1 complet.</li>\n<li><b>Pro</b> : 15 heures ou sans plafond fixe selon la formule.</li>\n</ul>\n<p>Ces durées se comptent sur 24 heures glissantes et ChatGPT affiche un avis quand la limite est atteinte.</p>\n<h2>Ce qui ne marche pas encore</h2>\n<p>GPT-Live ne sait pas encore utiliser la caméra ni le partage d’écran. Pour les abonnés qui y ont droit dans les applications iPhone et Android, ces fonctions passent toujours par l’ancien mode vocal, sans date annoncée pour la suite. Les conversations vocales avec les GPT personnalisés ont, elles, pris fin le même jour, puisque ces GPT ont été arrêtés le 11 décembre. Des utilisateurs se plaignent aussi d’interruptions fréquentes et de réponses plus courtes ; OpenAI dit vouloir améliorer la profondeur des réponses et la continuité entre les conversations.</p>\n<h2>Notre avis d’atelier</h2>\n<p>Si la voix vous coupe trop souvent, parlez dans un endroit calme, avec des écouteurs plutôt que le haut-parleur : le micro capte moins l’écho et les bruits de fond, qui déclenchent des réponses intempestives. Gardez aussi en tête une règle simple avec tous les assistants vocaux : ne dictez jamais de mot de passe, de numéro de carte ou de code reçu par SMS. Et pour une question importante (santé, argent, démarches), relisez la réponse à l’écrit et vérifiez-la auprès d’une source officielle.</p>",
-  "tip": "Pour un meilleur dialogue vocal avec ChatGPT, utilisez des écouteurs dans un endroit calme. Si le micro de votre téléphone ou de votre ordinateur capte mal, Gouyerian Tech peut diagnostiquer le problème.",
-  "src": [
-   [
-    "Notebookcheck (11 décembre 2026)",
-    "https://www.notebookcheck.net/ChatGPT-voice-now-runs-only-on-GPT-Live-What-changes-for-you.1474929.0.html"
-   ],
-   [
-    "Interesting Engineering (décembre 2026)",
-    "https://interestingengineering.com/ai-robotics/chatgpt-drops-two-voice-modes-december-2026"
-   ]
-  ],
-  "verif": "Date du 11 déc., retrait des voix avancée et standard, bascule automatique, historique conservé et poursuivable, vidéo et partage d’écran restés sur l’ancien mode, fonctionnement de GPT-Live (écoute et parole simultanées, délégation aux modèles textuels) : deux sources. Durées par abonnement (Free Quip, Go 3 h Quip, Plus 3 h, Pro 15 h ou sans plafond), fenêtre de 24 h, lecture à voix haute non touchée, plaintes d’utilisateurs : Notebookcheck. Prix des formules Pro volontairement non repris.",
-  "ajoute_le": "2026-12-13"
- },
- {
   "prevu": "2026-12-21T08:00",
   "d": "2026-12-18",
   "dl": "18 décembre 2026",
