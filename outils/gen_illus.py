@@ -414,6 +414,11 @@ S["telephone-occasion-verifications"] = frame(
     + check(330, 200, 46), 640, 360)
 
 
+S["telephone-perdu-ou-vole"] = frame(
+    # téléphone verrouillé à distance (cadenas), signal de localisation et horloge (la première heure)
+    phone(600, 370, 220, 430, -4, screen="#14306a", extra=padlock(600, 360, .9))
+    + wifi(860, 230, 120, CY) + clock(350, 250, 80), 640, 360)
+
 MARGE = 28          # marge minimale (px) au bord de l'image ; l'aperçu de partage coupe aussi ~22 px en haut et en bas
 CONTROLE_JS = """(m) => {
   const W = 1280, H = 720, g = document.querySelector('svg').lastElementChild, pb = [];
