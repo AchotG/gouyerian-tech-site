@@ -22,5 +22,209 @@
   ],
   "verif": "Date du 11 déc., retrait des voix avancée et standard, bascule automatique, historique conservé et poursuivable, vidéo et partage d’écran restés sur l’ancien mode, fonctionnement de GPT-Live (écoute et parole simultanées, délégation aux modèles textuels) : deux sources. Durées par abonnement (Free Quip, Go 3 h Quip, Plus 3 h, Pro 15 h ou sans plafond), fenêtre de 24 h, lecture à voix haute non touchée, plaintes d’utilisateurs : Notebookcheck. Prix des formules Pro volontairement non repris.",
   "ajoute_le": "2026-12-13"
+ },
+ {
+  "prevu": "2026-12-21T08:00",
+  "d": "2026-12-18",
+  "dl": "18 décembre 2026",
+  "sc": "France",
+  "th": "Sécurité",
+  "tag": "Fuite de données",
+  "t": "E.Leclerc : des données de titulaires de la carte de fidélité exposées",
+  "s": "E.Leclerc a repéré le 18 décembre un accès non autorisé à une base de données liée à sa carte de fidélité. Nom, prénom, date de naissance, adresse postale, téléphone, e-mail et numéro de carte ont pu être exposés. Selon l’enseigne, les données bancaires, les mots de passe des comptes et les codes secrets des cartes ne sont pas concernés. Le nombre de clients touchés n’a pas été communiqué et la CNIL est en cours d’information.",
+  "x": "<h2>Ce que cela change pour vous</h2>\n<p>La carte E.Leclerc est l’une des plus répandues en France : si vous en avez une, considérez que vos coordonnées peuvent être entre de mauvaises mains, même sans message de l’enseigne. Aucun argent n’a été volé directement, mais ce type de fichier sert surtout à rendre crédibles de futures arnaques. Un escroc qui connaît votre nom, votre adresse, votre date de naissance et votre numéro de carte paraît sérieux au téléphone ou dans un e-mail. C’est la deuxième alerte en quelques mois autour de l’enseigne, après un incident fin août sur Allô E.Leclerc, sans lien établi entre les deux.</p>\n<h2>Les arnaques à attendre</h2>\n<ul>\n<li><b>Faux bons d’achat</b> ou « cadeau de fidélité » à récupérer en cliquant sur un lien.</li>\n<li><b>Faux remboursement</b> qui demande votre carte bancaire pour « créditer » votre compte.</li>\n<li><b>Faux service client</b> au téléphone, qui cite votre numéro de carte pour gagner votre confiance puis réclame un code reçu par SMS.</li>\n<li>Tentatives d’<b>usurpation d’identité</b> : la combinaison nom, date de naissance et adresse est précieuse pour ouvrir des comptes à votre nom.</li>\n</ul>\n<h2>Les bons réflexes dès maintenant</h2>\n<ol>\n<li>Ouvrez l’application ou le site E.Leclerc en tapant vous-même l’adresse, jamais par un lien reçu, et vérifiez le solde de votre cagnotte.</li>\n<li>Si le code secret de votre carte ressemble à votre date de naissance, changez-le : cette date fait partie des informations exposées.</li>\n<li>Ne communiquez jamais un code reçu par SMS, quel que soit l’interlocuteur.</li>\n<li>Gardez un œil sur votre courrier et vos relevés bancaires dans les semaines qui viennent.</li>\n<li>Transférez les SMS suspects au 33700 et faites-vous accompagner sur cybermalveillance.gouv.fr en cas de doute.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Ces fuites à répétition chez les commerçants montrent qu’il ne suffit plus de « faire attention » : il faut partir du principe que vos coordonnées circulent déjà et que la vigilance se joue au moment du message ou de l’appel. Le bon test reste simple : un vrai service client ne vous presse pas et ne vous demande jamais un code, un mot de passe ou un numéro de carte complet. Pensez aussi à prévenir vos proches âgés, souvent visés par ces faux appels pendant les fêtes. Et si vous avez cliqué sur un lien douteux ou installé une application à la demande d’un inconnu, faites vérifier votre téléphone ou votre ordinateur sans attendre.</p>",
+  "tip": "Un SMS ou un appel « E.Leclerc » vous paraît louche ? Ne répondez pas et passez par l’application officielle. Si vous avez cliqué ou installé quelque chose, Gouyerian Tech peut contrôler et nettoyer votre appareil.",
+  "src": [
+   [
+    "Cyberattaque.org (19 décembre 2026)",
+    "https://www.cyberattaque.org/e-leclerc-les-cartes-de-fidelite-au-coeur-dune-nouvelle-fuite-de-donnees/"
+   ],
+   [
+    "FrenchBreaches (19 décembre 2026)",
+    "https://frenchbreaches.com/alertes/leclerc-piratage-fuite-donnees-cartes-fidelite-mxuc76npl6lxrx7i2jp"
+   ]
+  ],
+  "verif": "Date de détection (18 déc.), liste des données exposées, données non touchées (bancaires, mots de passe, codes secrets), nombre non communiqué, accès bloqués, démarches CNIL : deux sources concordantes. Incident Allô E.Leclerc fin août sans lien établi et conseil sur le code secret basé sur la date de naissance : Cyberattaque.org. Le chiffre de 18 millions de cartes (taille du programme, pas des victimes) volontairement non repris.",
+  "ajoute_le": "2026-12-20"
+ },
+ {
+  "prevu": "2026-12-21T16:00",
+  "d": "2026-12-14",
+  "dl": "14 décembre 2026",
+  "sc": "Monde",
+  "th": "Smartphones",
+  "tag": "iPhone",
+  "t": "iOS 27.3 est disponible : de nombreuses failles corrigées sur iPhone et iPad",
+  "s": "Apple a publié le 14 décembre iOS 27.3 et iPadOS 27.3, accompagnés de mises à jour pour Mac, Apple Watch, Apple TV et Vision Pro. L’ensemble corrige plusieurs centaines de failles, dont certaines permettaient à une application d’espionner les frappes au clavier ou de prendre le contrôle du système. Les appareils restés sous iOS 26 reçoivent une version 26.7.4. Côté nouveautés, l’app Santé est repensée et le mode sombre de Safari s’étend aux sites qui n’en proposaient pas.",
+  "x": "<h2>Ce que corrige cette mise à jour</h2>\n<p>La série de correctifs de décembre est particulièrement fournie : les spécialistes de la Zero Day Initiative comptent 347 failles uniques réparties sur dix bulletins, tous appareils Apple confondus. Sur iPhone et iPad, plusieurs points méritent l’attention :</p>\n<ul>\n<li>une faille du noyau qui pouvait donner à une application malveillante les <b>droits les plus élevés</b> sur l’appareil ;</li>\n<li>un défaut qui permettait à une application d’<b>enregistrer ce que vous tapez</b> dans d’autres applications, y compris dans les champs de saisie sécurisée ;</li>\n<li>une fuite possible d’identifiants dans Messages ;</li>\n<li>des failles dans le traitement des images et des fichiers 3D : un simple fichier piégé pouvait suffire à exécuter du code.</li>\n</ul>\n<p>Aucune de ces failles n’est signalée comme déjà exploitée, mais leur publication donne des pistes aux pirates : mieux vaut ne pas traîner.</p>\n<h2>Comment vérifier si vous êtes concerné</h2>\n<p>iOS 27.3 s’installe sur tous les iPhone compatibles avec iOS 27, à partir de l’iPhone 11 et de l’iPhone SE de 2e génération. Allez dans <b>Réglages &gt; Général &gt; Mise à jour logicielle</b> : l’écran indique votre version et propose le téléchargement. Si votre appareil est resté sous iOS 26, la même page propose iOS 26.7.4, qui reprend les correctifs de sécurité. Sur Mac, la mise à jour se trouve dans Réglages Système &gt; Général &gt; Mise à jour de logiciels.</p>\n<h2>Les bons réflexes avant d’installer</h2>\n<ol>\n<li>Faites une sauvegarde (iCloud ou ordinateur) avant de lancer l’installation.</li>\n<li>Branchez le téléphone sur le secteur et restez en Wi-Fi.</li>\n<li>Prévoyez une vingtaine de minutes sans avoir besoin du téléphone.</li>\n<li>Activez les mises à jour automatiques dans la même page pour ne plus y penser.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Les nouveautés visibles, comme la nouvelle app Santé, ne concernent pas tous les modèles, et plusieurs fonctions de Siri restent indisponibles en Europe. L’intérêt de cette version est donc d’abord la sécurité. Si la mise à jour échoue faute de place, ne supprimez pas vos photos au hasard : transférez-les d’abord sur un support sûr. Et si votre iPhone chauffe ou se décharge vite dans les jours qui suivent, c’est souvent l’indexation qui travaille ; si cela dure plus de quelques jours, la batterie mérite un contrôle.</p>",
+  "tip": "Mettez à jour votre iPhone dès que possible via Réglages > Général > Mise à jour logicielle. Pas assez d’espace ou mise à jour bloquée ? Gouyerian Tech peut sauvegarder vos données et s’en charger.",
+  "src": [
+   [
+    "Zero Day Initiative (16 décembre 2026)",
+    "https://www.zerodayinitiative.com/blog/2026/12/15/the-apple-security-update-review-for-december-2026"
+   ],
+   [
+    "GBHackers (15 décembre 2026)",
+    "https://gbhackers.com/apple-releases-ios-27-3-security-update/"
+   ],
+   [
+    "Tom’s Guide (15 décembre 2026)",
+    "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/"
+   ]
+  ],
+  "verif": "Date du 14 déc. et versions (iOS/iPadOS 27.3, 26.7.4, macOS, watchOS, tvOS, visionOS) : ZDI et GBHackers. 347 failles sur 10 bulletins : ZDI. Failles noyau, enregistrement des frappes, Messages, ImageIO/Model I/O : GBHackers (Model I/O aussi ZDI). Aucune exploitation signalée : les deux. Compatibilité iPhone 11 / SE 2e gén. et chemin Réglages > Général > Mise à jour logicielle, app Santé, Safari mode sombre, Siri indisponible en UE : Tom’s Guide (Siri UE aussi iPhon.fr). Chemin Mac : interface macOS actuelle.",
+  "ajoute_le": "2026-12-20"
+ },
+ {
+  "prevu": "2026-12-22T08:00",
+  "d": "2026-12-16",
+  "dl": "16 décembre 2026",
+  "sc": "France",
+  "th": "Sécurité",
+  "tag": "Banque",
+  "t": "Linxo : IBAN, soldes et opérations bancaires de 400 000 utilisateurs dérobés",
+  "s": "L’application de gestion de budget Linxo, filiale du Crédit Agricole, a été piratée le 14 décembre. Selon le groupe, environ 400 000 utilisateurs sont potentiellement concernés : nom, prénom, e-mail, IBAN, soldes et historique des opérations ont pu être copiés. Les identifiants et mots de passe bancaires ne seraient pas touchés et aucune opération n’a pu être faite sans l’accord des clients. Les utilisateurs ont été prévenus par e-mail le 16 décembre et une plainte a été déposée.",
+  "x": "<h2>Pourquoi cette fuite est sensible</h2>\n<p>Linxo réunit dans une même application les comptes ouverts dans différentes banques : la fuite ne concerne donc pas seulement des clients du Crédit Agricole. Le danger ne vient pas d’un vol direct d’argent, puisque les identifiants bancaires ne seraient pas compromis, mais de la <b>précision</b> des informations dérobées. Un escroc qui connaît votre solde exact et vos derniers achats peut se faire passer de façon très convaincante pour votre conseiller ou pour le service fraude de votre banque. Selon le Crédit Agricole, seules les personnes inscrites directement sur l’application sont concernées.</p>\n<h2>Le scénario à connaître</h2>\n<p>Le schéma classique du « faux conseiller » se déroule ainsi : un appel, parfois depuis un numéro qui ressemble à celui de votre banque, annonce une opération suspecte. La personne cite vos dernières dépenses pour prouver qu’elle est légitime, puis vous demande de « valider une annulation » dans votre application ou de lui lire un code. En réalité, vous autorisez un virement ou l’ajout d’un nouveau bénéficiaire.</p>\n<h2>Les bons réflexes</h2>\n<ol>\n<li><b>Raccrochez</b> dès qu’on vous demande un code ou une validation, puis rappelez votre banque au numéro habituel, inscrit sur votre carte ou votre contrat.</li>\n<li>Ne validez jamais dans votre application une opération que vous n’avez pas lancée vous-même.</li>\n<li>Méfiez-vous des e-mails « Linxo » ou « Crédit Agricole » qui vous pressent de vous reconnecter : passez toujours par l’application officielle.</li>\n<li>Si vous aviez le même mot de passe ailleurs, changez-le par précaution.</li>\n<li>Surveillez vos comptes, notamment les prélèvements inconnus : avec un IBAN, un fraudeur peut tenter d’en mettre en place.</li>\n<li>Transférez les SMS douteux au 33700 et faites-vous aider sur cybermalveillance.gouv.fr.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Les agrégateurs de comptes sont pratiques, mais ils concentrent des informations très convoitées. Si vous en utilisez un, activez toutes les protections proposées (double authentification, verrouillage par code ou empreinte) et supprimez les accès dont vous ne vous servez plus. Un prélèvement que vous ne reconnaissez pas se conteste auprès de votre banque. Enfin, si un faux conseiller vous a fait installer une application de « contrôle à distance », éteignez le téléphone ou l’ordinateur et faites-le vérifier avant de le réutiliser pour vos opérations bancaires.</p>",
+  "tip": "Un « conseiller » vous demande un code ou une validation ? Raccrochez et rappelez votre banque. Si l’on vous a fait installer une application de prise en main à distance, Gouyerian Tech peut vérifier et sécuriser votre appareil.",
+  "src": [
+   [
+    "Clubic (17 décembre 2026)",
+    "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html"
+   ],
+   [
+    "Génération NT (18 décembre 2026)",
+    "https://www.generation-nt.com/actualites/linxo-fuite-donnees-credit-agricole-iban-2086380"
+   ]
+  ],
+  "verif": "Intrusion le 14 déc., environ 400 000 utilisateurs potentiellement concernés, données (nom, prénom, e-mail, IBAN, soldes, historique), identifiants bancaires non compromis, plainte, rétablissement progressif : deux sources. E-mail aux utilisateurs le 16 déc., aucune opération sans accord, comptes de plusieurs banques, seuls les inscrits directs sur l’app, appartenance au Crédit Agricole depuis 2020 : Clubic (filiale aussi Génération NT). Scénario du faux conseiller : mis en garde par les deux sources.",
+  "ajoute_le": "2026-12-20"
+ },
+ {
+  "prevu": "2026-12-23T08:00",
+  "d": "2026-12-15",
+  "dl": "15 décembre 2026",
+  "sc": "France",
+  "th": "Internet",
+  "tag": "ADSL",
+  "t": "Fin de l’ADSL : Orange repousse à 2028 la fin des ventes dans 1 807 communes",
+  "s": "Orange a mis à jour le 15 décembre son calendrier de fermeture du réseau cuivre. Dans 5 113 communes, il ne sera plus possible de souscrire un abonnement ADSL après le 31 janvier 2027 ; dans 1 807 autres, cette échéance est repoussée au 31 janvier 2028, faute d’une couverture fibre suffisante. La coupure technique, elle, ne bouge presque pas et l’ensemble du réseau cuivre doit être éteint d’ici fin 2030.",
+  "x": "<h2>Fermeture commerciale ou fermeture technique : la différence</h2>\n<p>Deux dates comptent pour chaque commune. La <b>fermeture commerciale</b> est le jour à partir duquel aucun nouvel abonnement ADSL ne peut être souscrit : c’est elle qui est repoussée d’un an dans 1 807 communes. La <b>fermeture technique</b> est la coupure réelle de la ligne, au moins un an plus tard : elle n’est décalée que dans 81 communes, surtout de 2028 à 2029. Autrement dit, le report ne vous donne pas forcément une année de plus si vous êtes déjà abonné.</p>\n<h2>Ce que cela change pour vous</h2>\n<ul>\n<li><b>Vous êtes abonné en ADSL</b> : votre ligne continue de fonctionner jusqu’à la fermeture technique de votre commune, que vous soyez dans la liste reportée ou non.</li>\n<li><b>Vous déménagez</b> dans une commune dont l’échéance est maintenue au 31 janvier 2027 : après cette date, il faudra passer par la fibre, une box 4G/5G ou le satellite.</li>\n<li><b>Vous changez d’offre</b> dans une commune reportée : un nouvel abonnement ADSL reste possible jusqu’au 31 janvier 2028, mais votre adresse doit encore être éligible.</li>\n</ul>\n<p>Les communes reportées affichent en moyenne une couverture fibre plus faible que les autres : il reste des logements qui ne peuvent pas encore être raccordés.</p>\n<h2>Comment vérifier votre situation</h2>\n<ol>\n<li>Consultez la carte d’Orange sur l’évolution de la téléphonie fixe et d’internet pour connaître les dates de votre commune.</li>\n<li>Testez votre adresse sur « Ma connexion internet » de l’Arcep pour voir si la fibre est disponible chez vous.</li>\n<li>Faites confirmer la date par votre opérateur, le calendrier pouvant encore évoluer.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Si la fibre est déjà disponible chez vous, n’attendez pas la dernière minute : un raccordement demande un rendez-vous et parfois des travaux, et les délais s’allongent quand toute une commune bascule en même temps. Pensez aussi aux appareils branchés sur la box ou la prise téléphonique (téléassistance, alarme, téléphone fixe) : vérifiez avec leur fournisseur qu’ils fonctionneront avec la nouvelle installation. Enfin, une nouvelle box ne règle pas tout : un Wi-Fi mal placé peut gâcher une connexion fibre rapide. Si la fibre n’arrive pas encore chez vous, comparez les offres 4G/5G en vérifiant la couverture réelle à l’intérieur de votre logement, pas seulement sur une carte.</p>",
+  "tip": "Passage à la fibre en vue ? Gouyerian Tech peut installer et régler votre box, optimiser le Wi-Fi dans toute la maison et reconnecter vos appareils.",
+  "src": [
+   [
+    "Labo Maison (18 décembre 2026)",
+    "https://labomaison.com/maison/forfait-box-internet/report-adsl-2028-communes-abonnement-demenagement/"
+   ],
+   [
+    "AlloForfait (18 décembre 2026)",
+    "https://alloforfait.fr/actualites/156366-fin-adsl-1-829-communes-reportees-2028.html"
+   ],
+   [
+    "Clubic (18 décembre 2026)",
+    "https://www.clubic.com/actualite-645136-orange-repousse-la-fin-de-l-adsl-dans-plus-de-1-800-communes-dont-plusieurs-metropoles-francaises.html"
+   ]
+  ],
+  "verif": "Mise à jour d’Orange le 15 déc., 5 113 communes au 31 janv. 2027, 1 807 reportées au 31 janv. 2028, fermeture technique décalée dans 81 communes surtout 2028→2029, fin du cuivre fin 2030 : Labo Maison et AlloForfait (5 113 / 1 807 aussi Clubic). Couverture fibre moyenne plus faible dans les communes reportées : AlloForfait. Situations abonné / déménagement / changement d’offre et outils (carte Orange, Ma connexion internet de l’Arcep) : Labo Maison. Écart 1 807 / 1 831 noté chez AlloForfait : chiffre 1 807 retenu (3 sources).",
+  "ajoute_le": "2026-12-20"
+ },
+ {
+  "prevu": "2026-12-24T08:00",
+  "d": "2026-12-15",
+  "dl": "15 décembre 2026",
+  "sc": "France",
+  "th": "Sécurité",
+  "tag": "Mots de passe",
+  "t": "Cdiscount : des mots de passe de clients captés sur le site, que faire",
+  "s": "Cdiscount a prévenu le 15 décembre une partie de ses clients que des informations saisies sur son site avaient été captées par un tiers. Sont concernés le nom, le prénom, la date de naissance, l’adresse postale, l’adresse e-mail et le mot de passe du compte. L’enseigne affirme que ses systèmes n’ont pas été pénétrés, que les données bancaires ne sont pas touchées et qu’elle a réinitialisé les mots de passe concernés. Le nombre de clients et la période en cause n’ont pas été précisés.",
+  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Le point le plus sensible est le <b>mot de passe</b>. Cdiscount l’a déjà réinitialisé pour les comptes concernés, mais le problème dépasse ce site : si vous utilisiez le même mot de passe ailleurs (messagerie, réseaux sociaux, autres boutiques), ces comptes-là restent exposés. C’est la technique la plus courante des pirates : essayer automatiquement un couple e-mail et mot de passe volé sur des dizaines de sites. La méthode exacte de l’attaque n’a pas été détaillée ; l’hypothèse d’un script malveillant qui recopie ce que tapent les visiteurs a été évoquée, sans confirmation de l’enseigne.</p>\n<h2>Les étapes à suivre</h2>\n<ol>\n<li>Créez un nouveau mot de passe Cdiscount en <b>tapant vous-même l’adresse du site</b>, sans passer par un lien reçu.</li>\n<li>Changez ce mot de passe partout où vous l’aviez réutilisé, <b>en commençant par votre messagerie</b> : c’est elle qui permet de réinitialiser tout le reste.</li>\n<li>Activez la double authentification sur vos comptes importants quand elle est proposée.</li>\n<li>Vérifiez dans votre compte Cdiscount l’historique des commandes et les adresses de livraison enregistrées.</li>\n</ol>\n<h2>Gare aux faux messages avant Noël</h2>\n<p>Avec votre nom, votre adresse et votre date de naissance, un escroc peut fabriquer un faux SMS de livraison ou un faux e-mail de « remboursement » très crédible. Cdiscount rappelle qu’il ne demande jamais d’identifiants ni de coordonnées bancaires par e-mail, SMS ou téléphone. Ne donnez jamais un code reçu par SMS ni votre numéro de carte pour « débloquer » un colis. Les SMS suspects se signalent au 33700.</p>\n<h2>Notre avis d’atelier</h2>\n<p>Cette fuite rappelle l’intérêt d’un <b>gestionnaire de mots de passe</b> : il crée un mot de passe différent pour chaque site et s’en souvient à votre place, ce qui limite les dégâts quand un site est touché. Ceux intégrés à votre navigateur ou à votre téléphone suffisent pour bien commencer. Si vous ne savez plus quels comptes utilisent quel mot de passe, prenez une heure pour faire le tri en commençant par la messagerie, la banque et les sites marchands où votre carte est enregistrée. Notez enfin que la double authentification par application ou par SMS bloque la plupart des connexions frauduleuses, même quand un mot de passe a fuité.</p>",
+  "tip": "Un mot de passe différent par site, c’est la meilleure protection. Gouyerian Tech peut vous aider à installer un gestionnaire de mots de passe et à sécuriser vos comptes principaux.",
+  "src": [
+   [
+    "Journal du Geek (19 décembre 2026)",
+    "https://www.journaldugeek.com/2026/12/19/cyberattaque-chez-cdiscount-des-mots-de-passe-de-clients-ont-pu-etre-voles/"
+   ],
+   [
+    "Selectra (18 décembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/cdiscount-piratage-2026-mots-de-passe-clients"
+   ]
+  ],
+  "verif": "E-mail aux clients le 15 déc. au soir, données concernées (nom, prénom, date de naissance, adresse, e-mail, mot de passe), pas d’intrusion dans le système selon Cdiscount, données bancaires non concernées, mots de passe réinitialisés, nombre et période non communiqués, CNIL, hypothèse non confirmée de web skimming, recommandations (taper l’adresse, changer partout, double authentification, aucune demande d’identifiants par e-mail/SMS/téléphone) : deux sources concordantes. Signalement 33700 : Selectra. Incident du 30 nov. non repris (lien non établi).",
+  "ajoute_le": "2026-12-20"
+ },
+ {
+  "prevu": "2026-12-25T08:00",
+  "d": "2026-12-17",
+  "dl": "17 décembre 2026",
+  "sc": "Monde",
+  "th": "Jeux",
+  "tag": "Steam",
+  "t": "Soldes d’hiver Steam jusqu’au 4 janvier : bien acheter et éviter les pièges",
+  "s": "Les soldes d’hiver de Steam ont démarré le 17 décembre à 19 h (heure de Paris) et se terminent le 4 janvier 2027 à la même heure. Les remises sont fixées par chaque éditeur et varient d’un jeu à l’autre. Le vote des Steam Awards, les prix décernés par les joueurs, est ouvert pendant la même période. Comme le reste de l’année, un jeu acheté pendant les soldes peut être remboursé sous conditions.",
+  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Pendant près de trois semaines, une grande partie du catalogue de Steam est en promotion. C’est le bon moment pour compléter une bibliothèque ou offrir un jeu, à condition de garder la tête froide : les soldes attirent aussi les escrocs, qui comptent sur la précipitation des joueurs et des parents.</p>\n<h2>Bien acheter</h2>\n<ul>\n<li><b>Liste de souhaits</b> : ajoutez-y les jeux qui vous intéressent, Steam vous prévient lorsqu’ils passent en promotion.</li>\n<li><b>Comparez les éditions</b> : jeu de base, édition deluxe et lots n’ont pas toujours la même remise.</li>\n<li><b>Configuration requise</b> : vérifiez-la sur la fiche du jeu avant d’acheter, surtout pour un ordinateur portable ou un PC de quelques années. Un jeu bradé qui ne tourne pas reste une mauvaise affaire.</li>\n<li><b>Remboursement</b> : un jeu acheté depuis moins de 14 jours et joué moins de 2 heures peut être remboursé, soldes comprises. Testez-le rapidement.</li>\n</ul>\n<h2>Les pièges à éviter</h2>\n<ol>\n<li>Ne vous connectez que par l’application Steam ou en tapant vous-même l’adresse du magasin : les faux sites de connexion sont fréquents en période de soldes.</li>\n<li>Activez <b>Steam Guard</b> (le code de sécurité sur téléphone) si ce n’est pas déjà fait.</li>\n<li>Si quelqu’un vous réclame le code d’une carte Steam pour un paiement, un « déblocage » ou une « vérification », c’est une arnaque, sans exception.</li>\n<li>Méfiez-vous des messages d’« amis » qui proposent un objet gratuit ou vous demandent de voter pour eux via un lien.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Pour un enfant, préférez les cartes cadeaux achetées en magasin ou un porte-monnaie Steam crédité à l’avance : cela fixe un budget et évite d’enregistrer une carte bancaire sur le compte. Pensez aussi au contrôle parental de Steam (mode famille) pour limiter les achats et les contenus. Côté matériel, les jeux récents sont de plus en plus gourmands : un PC qui chauffe, fait beaucoup de bruit ou ralentit en jeu a souvent surtout besoin d’un nettoyage et de pilotes à jour avant d’envisager de le remplacer. Enfin, gardez de la place sur votre disque : les jeux récents pèsent souvent plusieurs dizaines de gigaoctets, et un disque presque plein ralentit tout l’ordinateur, pas seulement les jeux.</p>",
+  "tip": "Votre PC peine sur les jeux récents ou chauffe en jeu ? Un nettoyage et une mise à jour des pilotes suffisent souvent. Gouyerian Tech peut faire le point sur votre machine.",
+  "src": [
+   [
+    "Palais des Goodies (19 décembre 2026)",
+    "https://www.palais-des-goodies.fr/blog/actualites-jeux-video/soldes-fin-annee-2026-steam-xbox-nintendo-calendrier.html"
+   ],
+   [
+    "NextPay (14 décembre 2026)",
+    "https://nextpay.fr/blogs/journal/soldes-steam-hiver-2026-dates-conseils"
+   ],
+   [
+    "Player.One (décembre 2026)",
+    "https://www.player.one/steam-winter-sale-2026-starts-december-17-discounts-steam-awards-voting-164873"
+   ]
+  ],
+  "verif": "Dates 17 déc. 19 h – 4 janv. 2027 (heure de Paris, 10 h PT) : Palais des Goodies (d’après Steamworks), NextPay et Player.One. Remises fixées par les éditeurs, liste de souhaits, comparaison des éditions : Player.One. Steam Awards pendant les soldes : NextPay et Player.One. Remboursement sous 14 jours et moins de 2 h, Steam Guard, arnaque au code de carte Steam, connexion par l’app ou l’adresse tapée : NextPay. Mode famille de Steam : fonction existante de la plateforme, non datée.",
+  "ajoute_le": "2026-12-20"
+ },
+ {
+  "prevu": "2026-12-26T08:00",
+  "d": "2026-12-18",
+  "dl": "18 décembre 2026",
+  "sc": "Monde",
+  "th": "IA",
+  "tag": "Gemini",
+  "t": "Gemini Helium remplace Hydrogen dans l’appli Gemini, y compris en gratuit",
+  "s": "Google a lancé le 18 décembre Gemini Helium, un modèle d’IA présenté comme plus rapide, qui succède à Gemini 4 Hydrogen à peine plus d’un mois après son arrivée. Les comptes gratuits y accèdent automatiquement dans l’application Gemini, sans réglage. Les abonnés Google AI Pro et Ultra le retrouvent aussi dans le mode IA de la recherche et dans Docs, Sheets et Slides. Le nouvel agent Gemini, capable d’agir à votre place, reste en revanche indisponible en France.",
+  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Si vous utilisez Gemini gratuitement, vous n’avez rien à faire : la sélection automatique du modèle bascule vers Helium. Google promet des réponses plus rapides et un meilleur enchaînement des demandes en plusieurs étapes, par exemple chercher une information puis la mettre en forme. Le nom se simplifie aussi : on parle désormais de « Gemini Helium », sans le chiffre 4. Pour les abonnés, Helium arrive aussi dans les outils de bureautique de Google, ce qui peut accélérer la rédaction ou les calculs dans un tableur.</p>\n<h2>Ce qui reste hors de portée en France</h2>\n<p>L’<b>agent Gemini</b>, qui peut traiter vos e-mails, gérer un agenda ou effectuer des achats, fonctionne avec Helium mais n’est proposé qu’aux États-Unis, au Canada, en Australie et en Corée du Sud. Si un site, une publicité ou une application vous propose « l’agent Gemini » en France, méfiez-vous : c’est au mieux un service tiers, au pire une arnaque. Les chiffres de performance mis en avant (vitesse doublée, coûts réduits pour les développeurs) sont annoncés par Google et n’ont pas été vérifiés de façon indépendante.</p>\n<h2>Les bons réflexes avec un assistant IA</h2>\n<ul>\n<li><b>Vérifiez les réponses importantes</b> (santé, argent, démarches administratives) auprès d’une source officielle : un modèle plus rapide n’est pas infaillible.</li>\n<li><b>Ne confiez pas de données sensibles</b> : numéros de carte, mots de passe, pièces d’identité ou informations médicales n’ont rien à faire dans une conversation.</li>\n<li><b>Contrôlez l’historique</b> : dans les paramètres de votre compte Google, vous pouvez consulter l’activité Gemini et choisir sa durée de conservation.</li>\n<li>Installez l’application uniquement depuis le Play Store ou l’App Store officiels.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Les modèles se succèdent désormais à un rythme de quelques semaines : inutile de courir après chaque nom. Ce qui compte, c’est l’usage. Pour le quotidien (rédiger un courrier, résumer un document, trouver une idée de recette), la version gratuite suffit largement. Avant de payer un abonnement, testez-la sur vos vraies tâches pendant quelques jours. Et si l’application rame ou plante sur un téléphone ancien, le souci vient souvent du manque d’espace de stockage plutôt que de l’IA elle-même.</p>",
+  "tip": "Avant de prendre un abonnement IA, testez la version gratuite sur vos tâches réelles. Si votre téléphone ou votre ordinateur rame, Gouyerian Tech peut l’optimiser.",
+  "src": [
+   [
+    "Selectra (18 décembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/google-gemini-helium-2026-remplace-hydrogen"
+   ],
+   [
+    "7seizh.info (19 décembre 2026)",
+    "https://7seizh.info/google-lance-gemini-helium-une-ia-plus-rapide-qui-remplace-hydrogen-apres-seulement-36-jours/"
+   ]
+  ],
+  "verif": "Lancement le 18 déc., remplacement de Gemini 4 Hydrogen, accès gratuit par la sélection automatique, abandon du « 4 », abonnés AI Pro et Ultra : deux sources. Mode IA de la recherche et Workspace (Docs, Sheets, Slides), enchaînement des tâches : Selectra. Agent Gemini non disponible en France (réservé États-Unis, Canada, Australie, Corée du Sud), 36 jours après Hydrogen (lancé le 12 nov.), chiffres de performance annoncés par Google : 7seizh.info. Prix de l’abonnement volontairement non repris.",
+  "ajoute_le": "2026-12-20"
+ },
+ {
+  "prevu": "2026-12-27T08:00",
+  "d": "2026-12-12",
+  "dl": "12 décembre 2026",
+  "sc": "Monde",
+  "th": "Ordinateurs",
+  "tag": "Windows 11",
+  "t": "Windows 11 : les prochaines versions ne s’installeront plus sur les PC en BIOS « hérité »",
+  "s": "Microsoft a annoncé le 12 décembre que les prochaines versions de Windows 11 et de Windows Server ne démarreront plus qu’en mode UEFI. Dès janvier 2027, les versions de test Insider seront bloquées sur les PC qui démarrent encore en BIOS dit « hérité » (Legacy). Les versions actuelles, jusqu’à Windows 11 26H2, continuent de fonctionner et de recevoir leurs mises à jour de sécurité sur ces machines. Microsoft n’a pas donné de date pour la prochaine version.",
+  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Le BIOS est le petit programme qui démarre l’ordinateur avant Windows. Depuis une quinzaine d’années, les PC utilisent sa version moderne, l’<b>UEFI</b>, mais certains, notamment ceux installés il y a longtemps ou mis à niveau avec des outils de contournement, démarrent encore en mode « hérité ». Pour eux, rien ne change aujourd’hui : Windows 11 continue de fonctionner et de recevoir ses correctifs. En revanche, il ne sera plus possible d’y installer la prochaine grande version, et Microsoft précise qu’aucune méthode n’est prise en charge pour contourner ce blocage. Lors d’une réinstallation, l’assistant affichera alors un message indiquant que le PC doit utiliser un micrologiciel UEFI.</p>\n<h2>Comment vérifier si vous êtes concerné</h2>\n<ol>\n<li>Appuyez sur les touches <b>Windows + R</b>, tapez <b>msinfo32</b> puis validez.</li>\n<li>Dans « Résumé système », regardez la ligne <b>Mode BIOS</b>.</li>\n<li>« UEFI » : vous n’êtes pas concerné. « Hérité » (ou « Legacy ») : votre PC devra être converti avant la prochaine version.</li>\n<li>Un peu plus bas, la ligne « État du démarrage sécurisé » indique si le démarrage sécurisé (Secure Boot) est activé.</li>\n</ol>\n<h2>Les erreurs à éviter</h2>\n<ul>\n<li>Ne basculez pas le réglage du BIOS en UEFI « pour voir » : sur un disque préparé à l’ancienne, Windows ne démarrera plus.</li>\n<li>La conversion est possible si la carte mère gère l’UEFI, mais elle touche à la structure du disque : faites une <b>sauvegarde complète</b> avant toute manipulation. Microsoft promet des outils et une documentation avant la sortie.</li>\n<li>Activer le démarrage sécurisé, quand le PC est déjà en UEFI, se fait en général sans réinstallation.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Pas de panique : aucune machine ne s’arrêtera de fonctionner du jour au lendemain, et il n’y a pas de date butoir pour l’instant. C’est surtout le bon moment pour faire le point, en particulier si votre PC a été installé « à l’ancienne » ou si vous prévoyez de changer de disque prochainement : autant passer en UEFI à cette occasion. Les machines vraiment trop anciennes pour l’UEFI ne sont, de toute façon, généralement pas compatibles avec Windows 11.</p>",
+  "tip": "Votre PC affiche « Hérité » dans msinfo32 ? Gouyerian Tech peut sauvegarder vos données et le convertir proprement en UEFI, par exemple à l’occasion d’un passage au SSD.",
+  "src": [
+   [
+    "Microsoft Support, KB5143468 (12 décembre 2026)",
+    "https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/12/kb5143468-legacy-bios-boot-support-removal-from-future-windows-releases"
+   ],
+   [
+    "Minimachines (17 décembre 2026)",
+    "https://www.minimachines.net/actu/microsoft-uefi-windows-11-144250"
+   ]
+  ],
+  "verif": "Annonce publiée le 12 déc. (mise à jour le 14), prochaines versions de Windows 11 et Server en UEFI uniquement, Insider bloqués dès janvier 2027, versions actuelles 24H2 à 26H2 toujours prises en charge avec correctifs, pas de méthode de contournement prise en charge, message d’erreur de l’installation, vérification msinfo32 « Mode BIOS », conversion possible et outils annoncés, aucune date pour la prochaine version : page Microsoft. PC déjà installés non touchés, réinstallation et changement de disque concernés, activation du Secure Boot sans réinstallation, BIOS→UEFI demandant une réinstallation selon l’auteur, PC sans UEFI généralement incompatibles Windows 11 : Minimachines. Libellé « Hérité » et « État du démarrage sécurisé » : interface française de msinfo32.",
+  "ajoute_le": "2026-12-20"
  }
 ]
