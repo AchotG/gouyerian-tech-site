@@ -1,57 +1,5 @@
 [
  {
-  "prevu": "2026-12-21T08:00",
-  "d": "2026-12-18",
-  "dl": "18 décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Fuite de données",
-  "t": "E.Leclerc : des données de titulaires de la carte de fidélité exposées",
-  "s": "E.Leclerc a repéré le 18 décembre un accès non autorisé à une base de données liée à sa carte de fidélité. Nom, prénom, date de naissance, adresse postale, téléphone, e-mail et numéro de carte ont pu être exposés. Selon l’enseigne, les données bancaires, les mots de passe des comptes et les codes secrets des cartes ne sont pas concernés. Le nombre de clients touchés n’a pas été communiqué et la CNIL est en cours d’information.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>La carte E.Leclerc est l’une des plus répandues en France : si vous en avez une, considérez que vos coordonnées peuvent être entre de mauvaises mains, même sans message de l’enseigne. Aucun argent n’a été volé directement, mais ce type de fichier sert surtout à rendre crédibles de futures arnaques. Un escroc qui connaît votre nom, votre adresse, votre date de naissance et votre numéro de carte paraît sérieux au téléphone ou dans un e-mail. C’est la deuxième alerte en quelques mois autour de l’enseigne, après un incident fin août sur Allô E.Leclerc, sans lien établi entre les deux.</p>\n<h2>Les arnaques à attendre</h2>\n<ul>\n<li><b>Faux bons d’achat</b> ou « cadeau de fidélité » à récupérer en cliquant sur un lien.</li>\n<li><b>Faux remboursement</b> qui demande votre carte bancaire pour « créditer » votre compte.</li>\n<li><b>Faux service client</b> au téléphone, qui cite votre numéro de carte pour gagner votre confiance puis réclame un code reçu par SMS.</li>\n<li>Tentatives d’<b>usurpation d’identité</b> : la combinaison nom, date de naissance et adresse est précieuse pour ouvrir des comptes à votre nom.</li>\n</ul>\n<h2>Les bons réflexes dès maintenant</h2>\n<ol>\n<li>Ouvrez l’application ou le site E.Leclerc en tapant vous-même l’adresse, jamais par un lien reçu, et vérifiez le solde de votre cagnotte.</li>\n<li>Si le code secret de votre carte ressemble à votre date de naissance, changez-le : cette date fait partie des informations exposées.</li>\n<li>Ne communiquez jamais un code reçu par SMS, quel que soit l’interlocuteur.</li>\n<li>Gardez un œil sur votre courrier et vos relevés bancaires dans les semaines qui viennent.</li>\n<li>Transférez les SMS suspects au 33700 et faites-vous accompagner sur cybermalveillance.gouv.fr en cas de doute.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Ces fuites à répétition chez les commerçants montrent qu’il ne suffit plus de « faire attention » : il faut partir du principe que vos coordonnées circulent déjà et que la vigilance se joue au moment du message ou de l’appel. Le bon test reste simple : un vrai service client ne vous presse pas et ne vous demande jamais un code, un mot de passe ou un numéro de carte complet. Pensez aussi à prévenir vos proches âgés, souvent visés par ces faux appels pendant les fêtes. Et si vous avez cliqué sur un lien douteux ou installé une application à la demande d’un inconnu, faites vérifier votre téléphone ou votre ordinateur sans attendre.</p>",
-  "tip": "Un SMS ou un appel « E.Leclerc » vous paraît louche ? Ne répondez pas et passez par l’application officielle. Si vous avez cliqué ou installé quelque chose, Gouyerian Tech peut contrôler et nettoyer votre appareil.",
-  "src": [
-   [
-    "Cyberattaque.org (19 décembre 2026)",
-    "https://www.cyberattaque.org/e-leclerc-les-cartes-de-fidelite-au-coeur-dune-nouvelle-fuite-de-donnees/"
-   ],
-   [
-    "FrenchBreaches (19 décembre 2026)",
-    "https://frenchbreaches.com/alertes/leclerc-piratage-fuite-donnees-cartes-fidelite-mxuc76npl6lxrx7i2jp"
-   ]
-  ],
-  "verif": "Date de détection (18 déc.), liste des données exposées, données non touchées (bancaires, mots de passe, codes secrets), nombre non communiqué, accès bloqués, démarches CNIL : deux sources concordantes. Incident Allô E.Leclerc fin août sans lien établi et conseil sur le code secret basé sur la date de naissance : Cyberattaque.org. Le chiffre de 18 millions de cartes (taille du programme, pas des victimes) volontairement non repris.",
-  "ajoute_le": "2026-12-20"
- },
- {
-  "prevu": "2026-12-21T16:00",
-  "d": "2026-12-14",
-  "dl": "14 décembre 2026",
-  "sc": "Monde",
-  "th": "Smartphones",
-  "tag": "iPhone",
-  "t": "iOS 27.3 est disponible : de nombreuses failles corrigées sur iPhone et iPad",
-  "s": "Apple a publié le 14 décembre iOS 27.3 et iPadOS 27.3, accompagnés de mises à jour pour Mac, Apple Watch, Apple TV et Vision Pro. L’ensemble corrige plusieurs centaines de failles, dont certaines permettaient à une application d’espionner les frappes au clavier ou de prendre le contrôle du système. Les appareils restés sous iOS 26 reçoivent une version 26.7.4. Côté nouveautés, l’app Santé est repensée et le mode sombre de Safari s’étend aux sites qui n’en proposaient pas.",
-  "x": "<h2>Ce que corrige cette mise à jour</h2>\n<p>La série de correctifs de décembre est particulièrement fournie : les spécialistes de la Zero Day Initiative comptent 347 failles uniques réparties sur dix bulletins, tous appareils Apple confondus. Sur iPhone et iPad, plusieurs points méritent l’attention :</p>\n<ul>\n<li>une faille du noyau qui pouvait donner à une application malveillante les <b>droits les plus élevés</b> sur l’appareil ;</li>\n<li>un défaut qui permettait à une application d’<b>enregistrer ce que vous tapez</b> dans d’autres applications, y compris dans les champs de saisie sécurisée ;</li>\n<li>une fuite possible d’identifiants dans Messages ;</li>\n<li>des failles dans le traitement des images et des fichiers 3D : un simple fichier piégé pouvait suffire à exécuter du code.</li>\n</ul>\n<p>Aucune de ces failles n’est signalée comme déjà exploitée, mais leur publication donne des pistes aux pirates : mieux vaut ne pas traîner.</p>\n<h2>Comment vérifier si vous êtes concerné</h2>\n<p>iOS 27.3 s’installe sur tous les iPhone compatibles avec iOS 27, à partir de l’iPhone 11 et de l’iPhone SE de 2e génération. Allez dans <b>Réglages &gt; Général &gt; Mise à jour logicielle</b> : l’écran indique votre version et propose le téléchargement. Si votre appareil est resté sous iOS 26, la même page propose iOS 26.7.4, qui reprend les correctifs de sécurité. Sur Mac, la mise à jour se trouve dans Réglages Système &gt; Général &gt; Mise à jour de logiciels.</p>\n<h2>Les bons réflexes avant d’installer</h2>\n<ol>\n<li>Faites une sauvegarde (iCloud ou ordinateur) avant de lancer l’installation.</li>\n<li>Branchez le téléphone sur le secteur et restez en Wi-Fi.</li>\n<li>Prévoyez une vingtaine de minutes sans avoir besoin du téléphone.</li>\n<li>Activez les mises à jour automatiques dans la même page pour ne plus y penser.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Les nouveautés visibles, comme la nouvelle app Santé, ne concernent pas tous les modèles, et plusieurs fonctions de Siri restent indisponibles en Europe. L’intérêt de cette version est donc d’abord la sécurité. Si la mise à jour échoue faute de place, ne supprimez pas vos photos au hasard : transférez-les d’abord sur un support sûr. Et si votre iPhone chauffe ou se décharge vite dans les jours qui suivent, c’est souvent l’indexation qui travaille ; si cela dure plus de quelques jours, la batterie mérite un contrôle.</p>",
-  "tip": "Mettez à jour votre iPhone dès que possible via Réglages > Général > Mise à jour logicielle. Pas assez d’espace ou mise à jour bloquée ? Gouyerian Tech peut sauvegarder vos données et s’en charger.",
-  "src": [
-   [
-    "Zero Day Initiative (16 décembre 2026)",
-    "https://www.zerodayinitiative.com/blog/2026/12/15/the-apple-security-update-review-for-december-2026"
-   ],
-   [
-    "GBHackers (15 décembre 2026)",
-    "https://gbhackers.com/apple-releases-ios-27-3-security-update/"
-   ],
-   [
-    "Tom’s Guide (15 décembre 2026)",
-    "https://www.tomsguide.fr/ios-27-3-est-disponible-voici-ce-qui-change-sur-votre-iphone/"
-   ]
-  ],
-  "verif": "Date du 14 déc. et versions (iOS/iPadOS 27.3, 26.7.4, macOS, watchOS, tvOS, visionOS) : ZDI et GBHackers. 347 failles sur 10 bulletins : ZDI. Failles noyau, enregistrement des frappes, Messages, ImageIO/Model I/O : GBHackers (Model I/O aussi ZDI). Aucune exploitation signalée : les deux. Compatibilité iPhone 11 / SE 2e gén. et chemin Réglages > Général > Mise à jour logicielle, app Santé, Safari mode sombre, Siri indisponible en UE : Tom’s Guide (Siri UE aussi iPhon.fr). Chemin Mac : interface macOS actuelle.",
-  "ajoute_le": "2026-12-20"
- },
- {
   "prevu": "2026-12-22T08:00",
   "d": "2026-12-16",
   "dl": "16 décembre 2026",
