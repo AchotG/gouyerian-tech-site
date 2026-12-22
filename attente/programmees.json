@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2026-12-22T08:00",
-  "d": "2026-12-16",
-  "dl": "16 décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Banque",
-  "t": "Linxo : IBAN, soldes et opérations bancaires de 400 000 utilisateurs dérobés",
-  "s": "L’application de gestion de budget Linxo, filiale du Crédit Agricole, a été piratée le 14 décembre. Selon le groupe, environ 400 000 utilisateurs sont potentiellement concernés : nom, prénom, e-mail, IBAN, soldes et historique des opérations ont pu être copiés. Les identifiants et mots de passe bancaires ne seraient pas touchés et aucune opération n’a pu être faite sans l’accord des clients. Les utilisateurs ont été prévenus par e-mail le 16 décembre et une plainte a été déposée.",
-  "x": "<h2>Pourquoi cette fuite est sensible</h2>\n<p>Linxo réunit dans une même application les comptes ouverts dans différentes banques : la fuite ne concerne donc pas seulement des clients du Crédit Agricole. Le danger ne vient pas d’un vol direct d’argent, puisque les identifiants bancaires ne seraient pas compromis, mais de la <b>précision</b> des informations dérobées. Un escroc qui connaît votre solde exact et vos derniers achats peut se faire passer de façon très convaincante pour votre conseiller ou pour le service fraude de votre banque. Selon le Crédit Agricole, seules les personnes inscrites directement sur l’application sont concernées.</p>\n<h2>Le scénario à connaître</h2>\n<p>Le schéma classique du « faux conseiller » se déroule ainsi : un appel, parfois depuis un numéro qui ressemble à celui de votre banque, annonce une opération suspecte. La personne cite vos dernières dépenses pour prouver qu’elle est légitime, puis vous demande de « valider une annulation » dans votre application ou de lui lire un code. En réalité, vous autorisez un virement ou l’ajout d’un nouveau bénéficiaire.</p>\n<h2>Les bons réflexes</h2>\n<ol>\n<li><b>Raccrochez</b> dès qu’on vous demande un code ou une validation, puis rappelez votre banque au numéro habituel, inscrit sur votre carte ou votre contrat.</li>\n<li>Ne validez jamais dans votre application une opération que vous n’avez pas lancée vous-même.</li>\n<li>Méfiez-vous des e-mails « Linxo » ou « Crédit Agricole » qui vous pressent de vous reconnecter : passez toujours par l’application officielle.</li>\n<li>Si vous aviez le même mot de passe ailleurs, changez-le par précaution.</li>\n<li>Surveillez vos comptes, notamment les prélèvements inconnus : avec un IBAN, un fraudeur peut tenter d’en mettre en place.</li>\n<li>Transférez les SMS douteux au 33700 et faites-vous aider sur cybermalveillance.gouv.fr.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Les agrégateurs de comptes sont pratiques, mais ils concentrent des informations très convoitées. Si vous en utilisez un, activez toutes les protections proposées (double authentification, verrouillage par code ou empreinte) et supprimez les accès dont vous ne vous servez plus. Un prélèvement que vous ne reconnaissez pas se conteste auprès de votre banque. Enfin, si un faux conseiller vous a fait installer une application de « contrôle à distance », éteignez le téléphone ou l’ordinateur et faites-le vérifier avant de le réutiliser pour vos opérations bancaires.</p>",
-  "tip": "Un « conseiller » vous demande un code ou une validation ? Raccrochez et rappelez votre banque. Si l’on vous a fait installer une application de prise en main à distance, Gouyerian Tech peut vérifier et sécuriser votre appareil.",
-  "src": [
-   [
-    "Clubic (17 décembre 2026)",
-    "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html"
-   ],
-   [
-    "Génération NT (18 décembre 2026)",
-    "https://www.generation-nt.com/actualites/linxo-fuite-donnees-credit-agricole-iban-2086380"
-   ]
-  ],
-  "verif": "Intrusion le 14 déc., environ 400 000 utilisateurs potentiellement concernés, données (nom, prénom, e-mail, IBAN, soldes, historique), identifiants bancaires non compromis, plainte, rétablissement progressif : deux sources. E-mail aux utilisateurs le 16 déc., aucune opération sans accord, comptes de plusieurs banques, seuls les inscrits directs sur l’app, appartenance au Crédit Agricole depuis 2020 : Clubic (filiale aussi Génération NT). Scénario du faux conseiller : mis en garde par les deux sources.",
-  "ajoute_le": "2026-12-20"
- },
- {
   "prevu": "2026-12-23T08:00",
   "d": "2026-12-15",
   "dl": "15 décembre 2026",
