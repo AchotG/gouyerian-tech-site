@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2026-12-24T08:00",
-  "d": "2026-12-15",
-  "dl": "15 décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Mots de passe",
-  "t": "Cdiscount : des mots de passe de clients captés sur le site, que faire",
-  "s": "Cdiscount a prévenu le 15 décembre une partie de ses clients que des informations saisies sur son site avaient été captées par un tiers. Sont concernés le nom, le prénom, la date de naissance, l’adresse postale, l’adresse e-mail et le mot de passe du compte. L’enseigne affirme que ses systèmes n’ont pas été pénétrés, que les données bancaires ne sont pas touchées et qu’elle a réinitialisé les mots de passe concernés. Le nombre de clients et la période en cause n’ont pas été précisés.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Le point le plus sensible est le <b>mot de passe</b>. Cdiscount l’a déjà réinitialisé pour les comptes concernés, mais le problème dépasse ce site : si vous utilisiez le même mot de passe ailleurs (messagerie, réseaux sociaux, autres boutiques), ces comptes-là restent exposés. C’est la technique la plus courante des pirates : essayer automatiquement un couple e-mail et mot de passe volé sur des dizaines de sites. La méthode exacte de l’attaque n’a pas été détaillée ; l’hypothèse d’un script malveillant qui recopie ce que tapent les visiteurs a été évoquée, sans confirmation de l’enseigne.</p>\n<h2>Les étapes à suivre</h2>\n<ol>\n<li>Créez un nouveau mot de passe Cdiscount en <b>tapant vous-même l’adresse du site</b>, sans passer par un lien reçu.</li>\n<li>Changez ce mot de passe partout où vous l’aviez réutilisé, <b>en commençant par votre messagerie</b> : c’est elle qui permet de réinitialiser tout le reste.</li>\n<li>Activez la double authentification sur vos comptes importants quand elle est proposée.</li>\n<li>Vérifiez dans votre compte Cdiscount l’historique des commandes et les adresses de livraison enregistrées.</li>\n</ol>\n<h2>Gare aux faux messages avant Noël</h2>\n<p>Avec votre nom, votre adresse et votre date de naissance, un escroc peut fabriquer un faux SMS de livraison ou un faux e-mail de « remboursement » très crédible. Cdiscount rappelle qu’il ne demande jamais d’identifiants ni de coordonnées bancaires par e-mail, SMS ou téléphone. Ne donnez jamais un code reçu par SMS ni votre numéro de carte pour « débloquer » un colis. Les SMS suspects se signalent au 33700.</p>\n<h2>Notre avis d’atelier</h2>\n<p>Cette fuite rappelle l’intérêt d’un <b>gestionnaire de mots de passe</b> : il crée un mot de passe différent pour chaque site et s’en souvient à votre place, ce qui limite les dégâts quand un site est touché. Ceux intégrés à votre navigateur ou à votre téléphone suffisent pour bien commencer. Si vous ne savez plus quels comptes utilisent quel mot de passe, prenez une heure pour faire le tri en commençant par la messagerie, la banque et les sites marchands où votre carte est enregistrée. Notez enfin que la double authentification par application ou par SMS bloque la plupart des connexions frauduleuses, même quand un mot de passe a fuité.</p>",
-  "tip": "Un mot de passe différent par site, c’est la meilleure protection. Gouyerian Tech peut vous aider à installer un gestionnaire de mots de passe et à sécuriser vos comptes principaux.",
-  "src": [
-   [
-    "Journal du Geek (19 décembre 2026)",
-    "https://www.journaldugeek.com/2026/12/19/cyberattaque-chez-cdiscount-des-mots-de-passe-de-clients-ont-pu-etre-voles/"
-   ],
-   [
-    "Selectra (18 décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/cdiscount-piratage-2026-mots-de-passe-clients"
-   ]
-  ],
-  "verif": "E-mail aux clients le 15 déc. au soir, données concernées (nom, prénom, date de naissance, adresse, e-mail, mot de passe), pas d’intrusion dans le système selon Cdiscount, données bancaires non concernées, mots de passe réinitialisés, nombre et période non communiqués, CNIL, hypothèse non confirmée de web skimming, recommandations (taper l’adresse, changer partout, double authentification, aucune demande d’identifiants par e-mail/SMS/téléphone) : deux sources concordantes. Signalement 33700 : Selectra. Incident du 30 nov. non repris (lien non établi).",
-  "ajoute_le": "2026-12-20"
- },
- {
   "prevu": "2026-12-25T08:00",
   "d": "2026-12-17",
   "dl": "17 décembre 2026",
