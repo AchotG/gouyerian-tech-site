@@ -1,33 +1,5 @@
 [
  {
-  "prevu": "2026-12-25T08:00",
-  "d": "2026-12-17",
-  "dl": "17 décembre 2026",
-  "sc": "Monde",
-  "th": "Jeux",
-  "tag": "Steam",
-  "t": "Soldes d’hiver Steam jusqu’au 4 janvier : bien acheter et éviter les pièges",
-  "s": "Les soldes d’hiver de Steam ont démarré le 17 décembre à 19 h (heure de Paris) et se terminent le 4 janvier 2027 à la même heure. Les remises sont fixées par chaque éditeur et varient d’un jeu à l’autre. Le vote des Steam Awards, les prix décernés par les joueurs, est ouvert pendant la même période. Comme le reste de l’année, un jeu acheté pendant les soldes peut être remboursé sous conditions.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Pendant près de trois semaines, une grande partie du catalogue de Steam est en promotion. C’est le bon moment pour compléter une bibliothèque ou offrir un jeu, à condition de garder la tête froide : les soldes attirent aussi les escrocs, qui comptent sur la précipitation des joueurs et des parents.</p>\n<h2>Bien acheter</h2>\n<ul>\n<li><b>Liste de souhaits</b> : ajoutez-y les jeux qui vous intéressent, Steam vous prévient lorsqu’ils passent en promotion.</li>\n<li><b>Comparez les éditions</b> : jeu de base, édition deluxe et lots n’ont pas toujours la même remise.</li>\n<li><b>Configuration requise</b> : vérifiez-la sur la fiche du jeu avant d’acheter, surtout pour un ordinateur portable ou un PC de quelques années. Un jeu bradé qui ne tourne pas reste une mauvaise affaire.</li>\n<li><b>Remboursement</b> : un jeu acheté depuis moins de 14 jours et joué moins de 2 heures peut être remboursé, soldes comprises. Testez-le rapidement.</li>\n</ul>\n<h2>Les pièges à éviter</h2>\n<ol>\n<li>Ne vous connectez que par l’application Steam ou en tapant vous-même l’adresse du magasin : les faux sites de connexion sont fréquents en période de soldes.</li>\n<li>Activez <b>Steam Guard</b> (le code de sécurité sur téléphone) si ce n’est pas déjà fait.</li>\n<li>Si quelqu’un vous réclame le code d’une carte Steam pour un paiement, un « déblocage » ou une « vérification », c’est une arnaque, sans exception.</li>\n<li>Méfiez-vous des messages d’« amis » qui proposent un objet gratuit ou vous demandent de voter pour eux via un lien.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Pour un enfant, préférez les cartes cadeaux achetées en magasin ou un porte-monnaie Steam crédité à l’avance : cela fixe un budget et évite d’enregistrer une carte bancaire sur le compte. Pensez aussi au contrôle parental de Steam (mode famille) pour limiter les achats et les contenus. Côté matériel, les jeux récents sont de plus en plus gourmands : un PC qui chauffe, fait beaucoup de bruit ou ralentit en jeu a souvent surtout besoin d’un nettoyage et de pilotes à jour avant d’envisager de le remplacer. Enfin, gardez de la place sur votre disque : les jeux récents pèsent souvent plusieurs dizaines de gigaoctets, et un disque presque plein ralentit tout l’ordinateur, pas seulement les jeux.</p>",
-  "tip": "Votre PC peine sur les jeux récents ou chauffe en jeu ? Un nettoyage et une mise à jour des pilotes suffisent souvent. Gouyerian Tech peut faire le point sur votre machine.",
-  "src": [
-   [
-    "Palais des Goodies (19 décembre 2026)",
-    "https://www.palais-des-goodies.fr/blog/actualites-jeux-video/soldes-fin-annee-2026-steam-xbox-nintendo-calendrier.html"
-   ],
-   [
-    "NextPay (14 décembre 2026)",
-    "https://nextpay.fr/blogs/journal/soldes-steam-hiver-2026-dates-conseils"
-   ],
-   [
-    "Player.One (décembre 2026)",
-    "https://www.player.one/steam-winter-sale-2026-starts-december-17-discounts-steam-awards-voting-164873"
-   ]
-  ],
-  "verif": "Dates 17 déc. 19 h – 4 janv. 2027 (heure de Paris, 10 h PT) : Palais des Goodies (d’après Steamworks), NextPay et Player.One. Remises fixées par les éditeurs, liste de souhaits, comparaison des éditions : Player.One. Steam Awards pendant les soldes : NextPay et Player.One. Remboursement sous 14 jours et moins de 2 h, Steam Guard, arnaque au code de carte Steam, connexion par l’app ou l’adresse tapée : NextPay. Mode famille de Steam : fonction existante de la plateforme, non datée.",
-  "ajoute_le": "2026-12-20"
- },
- {
   "prevu": "2026-12-26T08:00",
   "d": "2026-12-18",
   "dl": "18 décembre 2026",
