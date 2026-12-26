@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2026-12-26T08:00",
-  "d": "2026-12-18",
-  "dl": "18 décembre 2026",
-  "sc": "Monde",
-  "th": "IA",
-  "tag": "Gemini",
-  "t": "Gemini Helium remplace Hydrogen dans l’appli Gemini, y compris en gratuit",
-  "s": "Google a lancé le 18 décembre Gemini Helium, un modèle d’IA présenté comme plus rapide, qui succède à Gemini 4 Hydrogen à peine plus d’un mois après son arrivée. Les comptes gratuits y accèdent automatiquement dans l’application Gemini, sans réglage. Les abonnés Google AI Pro et Ultra le retrouvent aussi dans le mode IA de la recherche et dans Docs, Sheets et Slides. Le nouvel agent Gemini, capable d’agir à votre place, reste en revanche indisponible en France.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Si vous utilisez Gemini gratuitement, vous n’avez rien à faire : la sélection automatique du modèle bascule vers Helium. Google promet des réponses plus rapides et un meilleur enchaînement des demandes en plusieurs étapes, par exemple chercher une information puis la mettre en forme. Le nom se simplifie aussi : on parle désormais de « Gemini Helium », sans le chiffre 4. Pour les abonnés, Helium arrive aussi dans les outils de bureautique de Google, ce qui peut accélérer la rédaction ou les calculs dans un tableur.</p>\n<h2>Ce qui reste hors de portée en France</h2>\n<p>L’<b>agent Gemini</b>, qui peut traiter vos e-mails, gérer un agenda ou effectuer des achats, fonctionne avec Helium mais n’est proposé qu’aux États-Unis, au Canada, en Australie et en Corée du Sud. Si un site, une publicité ou une application vous propose « l’agent Gemini » en France, méfiez-vous : c’est au mieux un service tiers, au pire une arnaque. Les chiffres de performance mis en avant (vitesse doublée, coûts réduits pour les développeurs) sont annoncés par Google et n’ont pas été vérifiés de façon indépendante.</p>\n<h2>Les bons réflexes avec un assistant IA</h2>\n<ul>\n<li><b>Vérifiez les réponses importantes</b> (santé, argent, démarches administratives) auprès d’une source officielle : un modèle plus rapide n’est pas infaillible.</li>\n<li><b>Ne confiez pas de données sensibles</b> : numéros de carte, mots de passe, pièces d’identité ou informations médicales n’ont rien à faire dans une conversation.</li>\n<li><b>Contrôlez l’historique</b> : dans les paramètres de votre compte Google, vous pouvez consulter l’activité Gemini et choisir sa durée de conservation.</li>\n<li>Installez l’application uniquement depuis le Play Store ou l’App Store officiels.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Les modèles se succèdent désormais à un rythme de quelques semaines : inutile de courir après chaque nom. Ce qui compte, c’est l’usage. Pour le quotidien (rédiger un courrier, résumer un document, trouver une idée de recette), la version gratuite suffit largement. Avant de payer un abonnement, testez-la sur vos vraies tâches pendant quelques jours. Et si l’application rame ou plante sur un téléphone ancien, le souci vient souvent du manque d’espace de stockage plutôt que de l’IA elle-même.</p>",
-  "tip": "Avant de prendre un abonnement IA, testez la version gratuite sur vos tâches réelles. Si votre téléphone ou votre ordinateur rame, Gouyerian Tech peut l’optimiser.",
-  "src": [
-   [
-    "Selectra (18 décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/google-gemini-helium-2026-remplace-hydrogen"
-   ],
-   [
-    "7seizh.info (19 décembre 2026)",
-    "https://7seizh.info/google-lance-gemini-helium-une-ia-plus-rapide-qui-remplace-hydrogen-apres-seulement-36-jours/"
-   ]
-  ],
-  "verif": "Lancement le 18 déc., remplacement de Gemini 4 Hydrogen, accès gratuit par la sélection automatique, abandon du « 4 », abonnés AI Pro et Ultra : deux sources. Mode IA de la recherche et Workspace (Docs, Sheets, Slides), enchaînement des tâches : Selectra. Agent Gemini non disponible en France (réservé États-Unis, Canada, Australie, Corée du Sud), 36 jours après Hydrogen (lancé le 12 nov.), chiffres de performance annoncés par Google : 7seizh.info. Prix de l’abonnement volontairement non repris.",
-  "ajoute_le": "2026-12-20"
- },
- {
   "prevu": "2026-12-27T08:00",
   "d": "2026-12-12",
   "dl": "12 décembre 2026",
