@@ -160,7 +160,7 @@ function valider(string $cle, $v) {
         return $o;
       };
       return $nombres($v, 0);
-    case 'grid':  /* modèles et prix par catégorie puis par marque : [modèle, prix 1, prix 2], 0 = sur devis */
+    case 'grid':  /* modèles et prix par catégorie puis par marque : [modèle, prix 1, prix 2, {autre réparation: prix}], 0 = sur devis */
       $o = [];
       foreach (array_slice($v, 0, 10, true) as $c => $marques) {
         if (!is_string($c) || is_numeric($c) || !is_array($marques)) continue;
@@ -171,7 +171,16 @@ function valider(string $cle, $v) {
           $l = [];
           foreach (array_slice($rows, 0, 300) as $r) {
             if (!is_array($r) || plain($r[0] ?? '', 80) === '') continue;
-            $l[] = [plain($r[0], 80), (int)round(max(0, min(5000, (float)($r[1] ?? 0)))), (int)round(max(0, min(5000, (float)($r[2] ?? 0))))];
+            $ligne = [plain($r[0], 80), (int)round(max(0, min(5000, (float)($r[1] ?? 0)))), (int)round(max(0, min(5000, (float)($r[2] ?? 0))))];
+            /* 4e élément : prix des autres réparations pour ce modèle, { "Vitre arrière": 89, … } */
+            $x = [];
+            if (isset($r[3]) && is_array($r[3])) foreach (array_slice($r[3], 0, 40, true) as $n => $p) {
+              if (!is_string($n) || !is_numeric($p)) continue;
+              $n = plain($n, 80); $p = (int)round(max(0, min(5000, (float)$p)));
+              if ($n !== '' && $p > 0) $x[$n] = $p;
+            }
+            if ($x) $ligne[] = $x;
+            $l[] = $ligne;
           }
           $o[$c][$b] = $l;
         }

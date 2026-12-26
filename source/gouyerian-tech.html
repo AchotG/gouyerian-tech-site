@@ -3049,10 +3049,18 @@ const gtH=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=
 window.GT_KEY=el=>{const v=el.closest(".view");return (v?v.id:"commun")+"|"+el.tagName.toLowerCase()+"|"+gtH(String(el.textContent).replace(/[\s\u00a0\u202f]+/g," ").trim())};
 /* texte d'un bloc qui contient une icône, un champ ou un lien mis en forme : seuls les mots changent (« clé#t » : morceaux de texte séparés par ␞) */
 window.GT_TN=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!n.parentElement.closest("svg,script,style")?1:3}),o=[];let n;while((n=w.nextNode()))o.push(n);return o};
-(()=>{const T=GTS.textes;
-  if(T&&typeof T==="object"&&Object.keys(T).length)document.querySelectorAll(GT_BLOCK+","+GT_INLINE).forEach(el=>{if(!el.isConnected||!el.textContent.trim())return;const k=el.dataset.gto||GT_KEY(el);
+/* tout élément qui porte lui-même du texte (div compris) est modifiable depuis la gestion */
+window.GT_ANY=el=>!!(el&&el.nodeType===1&&!/^(script|style|svg|html|body|head|textarea|select|option|input|noscript|template)$/i.test(el.tagName)&&!el.closest("svg")&&[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim()));
+const GT_SEL=GT_BLOCK+","+GT_INLINE+",div";
+function gtTx(root){const T=GTS.textes;if(!T||typeof T!=="object"||!Object.keys(T).length)return;
+  const L=[];if(root.matches&&root.matches(GT_SEL))L.push(root);if(root.querySelectorAll)L.push(...root.querySelectorAll(GT_SEL));
+  L.forEach(el=>{if(!el.isConnected||el.dataset.gto||!el.textContent.trim())return;if(el.tagName==="DIV"&&!GT_ANY(el))return;const k=GT_KEY(el);
     if(T[k]!=null){el.innerHTML=T[k];el.dataset.gto=k}
-    else if(T[k+"#t"]!=null){const d=document.createElement("textarea");d.innerHTML=T[k+"#t"];const sg=d.value.split("\u241e"),tn=GT_TN(el);if(tn.length===sg.length){tn.forEach((n,i)=>{const m=n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);n.nodeValue=m[1]+sg[i].trim()+m[2]});el.dataset.gto=k}}});
+    else if(T[k+"#t"]!=null){const d=document.createElement("textarea");d.innerHTML=T[k+"#t"];const sg=d.value.split("\u241e"),tn=GT_TN(el);if(tn.length===sg.length){tn.forEach((n,i)=>{const m=n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);n.nodeValue=m[1]+sg[i].trim()+m[2]});el.dataset.gto=k}}})}
+(()=>{const T=GTS.textes;
+  gtTx(document.body);
+  /* textes affichés plus tard par le site (prestations, prix, fenêtres…) : même remplacement */
+  if(!GT_EDIT&&T&&typeof T==="object"&&Object.keys(T).length&&window.MutationObserver){let q=[],f=0;new MutationObserver(M=>{M.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)q.push(n)}));if(!f){f=1;requestAnimationFrame(()=>{const Q=q;q=[];f=0;Q.forEach(gtTx)})}}).observe(document.body,{childList:true,subtree:true})}
   document.querySelectorAll("img[src]").forEach(im=>{let p;try{p=new URL(im.getAttribute("src"),location.href).pathname}catch(e){return}const o=IMO["src:"+p];if(o){im.src=o;im.removeAttribute("srcset");im.dataset.gtsrc=p}});
   if(GT_EDIT){window.GT_START=new WeakMap();document.querySelectorAll("body *").forEach(e=>GT_START.set(e,e.textContent))}})();
 /* Mode : aperçu (adresses en #) ou site en ligne (vraies adresses, page décrite par window.GT_PAGE) */
@@ -3729,7 +3737,10 @@ const GRID={
  "Nintendo (Switch)":["Switch 2","Switch OLED","Switch","Switch Lite","Joy-Con","Manette Pro"],
  "Sony (PlayStation)":[["PS5 Pro",149,129],["PS5 Slim",149,129],["PS5",149,129],"PS4 Pro","PS4 Slim","PS4","Manette DualSense / Edge","Manette DualShock 4","PlayStation Portal"],
  "Microsoft (Xbox)":[["Xbox Series X",149,129],["Xbox Series S",139,119],"Xbox One X","Xbox One S","Xbox One","Manette Xbox / Elite"]}}};
-const gRow=r=>Array.isArray(r)?[String(r[0]),Math.max(0,+r[1]||0),Math.max(0,+r[2]||0)]:[String(r),0,0];
+/* 4e élément d’une ligne : prix des autres prestations pour ce modèle seulement, { "Vitre arrière": 89, … } (vide = prix général de la prestation) */
+const gX=o=>{const x={};if(o&&typeof o==="object"&&!Array.isArray(o))for(const k in o){const v=Math.round(+o[k]||0);if(v>0)x[k]=v}return x};
+const gRow=r=>Array.isArray(r)?[String(r[0]),Math.max(0,+r[1]||0),Math.max(0,+r[2]||0),gX(r[3])]:[String(r),0,0,{}];
+const gEx=(r,n)=>r&&r[3]&&r[3][n]>0?r[3][n]:0;
 for(const c in GRID)for(const b in GRID[c].b)GRID[c].b[b]=GRID[c].b[b].map(gRow);
 /* prix modifiés depuis la gestion (clé « grid » ; ancienne clé « tel » = téléphones) */
 if(GTS.tel&&typeof GTS.tel==="object")for(const b in GTS.tel)if(Array.isArray(GTS.tel[b])&&GRID["Téléphones"].b[b]){const R=GTS.tel[b].filter(r=>Array.isArray(r)&&r[0]).map(gRow);GRID["Téléphones"].b[b]=GRID["Téléphones"].b[b].map(r=>R.find(x=>x[0]===r[0])||r).concat(R.filter(x=>!GRID["Téléphones"].b[b].some(r=>r[0]===x[0])))}
@@ -3749,7 +3760,7 @@ const bParts=b=>{const m=b.match(/^(.*?)\s*\((.*)\)$/);return m?[m[2],m[1]]:[b,"
 const bShort=b=>bParts(b)[0];
 const gSlug=x=>norm(String(x)).replace(/ /g,"-");
 /* nom court d’une colonne de prix */
-const cShort=c=>({"Remplacement d’écran":"Écran","Remplacement de batterie":"Batterie","Écran ou vitre tactile":"Écran","Écran d’ordinateur portable":"Écran","Batterie et alimentation":"Batterie","Port HDMI":"HDMI","Connecteur de charge":"Charge","Surchauffe et nettoyage":"Nettoyage thermique"})[c]||c;
+const cShort=c=>({"Remplacement d’écran":"Écran","Remplacement de batterie":"Batterie","Écran ou vitre tactile":"Écran","Écran d’ordinateur portable":"Écran","Batterie et alimentation":"Batterie","Port HDMI":"HDMI","Connecteur de charge":"Charge","Surchauffe et nettoyage":"Nettoyage thermique","Caméra avant ou arrière":"Caméra","Haut-parleur, écouteur ou micro":"Son et micro","Téléphone tombé dans l’eau":"Oxydation","Logiciel et données":"Logiciel"})[c]||c;
 const phEx=D=>{const e=PHX[cat+"|"+brand]||PHB[brand];return e?"Ex. : "+e:D.ph};
 const CATS=["Tous","Téléphones","Tablettes","Ordinateurs","Consoles","Assistance"],CATL={Assistance:"Assistance et professionnels"},CATI={Assistance:"headset",Ordinateurs:"laptop"},LISTC=["Assistance","Ordinateurs"];
 let cat="Tous",brand="",model="";
@@ -3766,6 +3777,8 @@ function svList(){const mac=/^Apple/.test(brand)&&cat==="Ordinateurs",bq=brand&&
   return SV.filter(s=>s.c===cat&&!(mac&&s.w)&&!(s.mac&&!mac)&&!(bq&&Array.isArray(s.bo)&&s.bo.length&&!s.bo.includes(bq))).map(s=>{
     const i=G?G.cols.indexOf(s.n)+1:0;let p=s.p,fx=false;
     if(i){if(r){p=gEur(r[i]);fx=r[i]>0}else if(!model&&brand!=="Autre marque"){const m=gMin(cat,i,bq||undefined);if(m)p="Dès "+m+" €"}else p="Sur devis"}
+    else if(r&&gEx(r,s.n)){p=gEx(r,s.n)+" €";fx=true}
+    else if(!model&&brand!=="Autre marque"&&G&&/devis/i.test(s.p)){const v=(bq?[G.b[bq]||[]]:Object.values(G.b)).flat().map(x=>gEx(x,s.n)).filter(x=>x>0);if(v.length)p="Dès "+Math.min(...v)+" €"}
     const o=Object.assign({},s,{p,fx});
     if(bq&&(s.bd&&s.bd[bq]||s.bn&&s.bn[bq])){o.n=s.bn&&s.bn[bq]||s.n;o.d=s.bd&&s.bd[bq]||s.d}
     return o})}
@@ -3776,8 +3789,9 @@ function svBc(){const D=DEVS[cat],it=[`<button type="button" data-go="0">${esc(c
   if(model)it.push(`<span aria-current="page">${esc(model==="*"?"Autre modèle":model)}</span>`);
   const bk=brand?`<button type="button" class="backb" data-go="${model?1:0}">${svg("back")}Retour</button>`:"";
   return bk+`<nav class="bc" aria-label="Étapes">${it.join(`<span class="bc-s" aria-hidden="true">›</span>`)}</nav>`}
-function gTab(){const G=GRID[cat];if(!G)return"";const B=Object.keys(G.b).filter(b=>G.b[b].some(r=>r[1]||r[2]));if(!B.length)return"";
-  return `<details class="tel-t"><summary>${svg("card")}Tous les prix par modèle (${B.map(b=>esc(bShort(b))).join(", ")})</summary>${B.map(b=>`<div class="tbl"><table><caption>${esc(b)}</caption><thead><tr><th>Modèle</th>${G.cols.map(c=>`<th>${esc(cShort(c))}</th>`).join("")}</tr></thead><tbody>${G.b[b].filter(r=>r[1]||r[2]).map(r=>`<tr><td>${esc(r[0])}</td><td>${gEur(r[1])}</td><td>${gEur(r[2])}</td></tr>`).join("")}</tbody></table></div>`).join("")}<p>Prix pose comprise · TVA non applicable, art. 293 B du CGI. Modèle absent de la liste : sur devis gratuit.</p></details>`}
+function gTab(){const G=GRID[cat];if(!G)return"";const hx=r=>Object.keys(r[3]||{}).length>0,ok=r=>r[1]||r[2]||hx(r),B=Object.keys(G.b).filter(b=>G.b[b].some(ok));if(!B.length)return"";
+  return `<details class="tel-t"><summary>${svg("card")}Tous les prix par modèle (${B.map(b=>esc(bShort(b))).join(", ")})</summary>${B.map(b=>{const L=G.b[b].filter(ok),X=SV.filter(s=>s.c===cat&&!G.cols.includes(s.n)&&L.some(r=>gEx(r,s.n))).map(s=>s.n);
+    return `<div class="tbl"><table><caption>${esc(b)}</caption><thead><tr><th>Modèle</th>${G.cols.concat(X).map(c=>`<th>${esc(cShort(c))}</th>`).join("")}</tr></thead><tbody>${L.map(r=>`<tr><td>${esc(r[0])}</td><td>${gEur(r[1])}</td><td>${gEur(r[2])}</td>${X.map(n=>`<td>${gEx(r,n)?gEx(r,n)+" €":"—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}).join("")}<p>Prix pose comprise · TVA non applicable, art. 293 B du CGI. Modèle absent de la liste : sur devis gratuit.</p></details>`}
 function drawSv(){
   if(!$("seg"))return;
   if(cat==="Tous"||!(DEVS[cat]||LISTC.includes(cat)))cat="Téléphones";
