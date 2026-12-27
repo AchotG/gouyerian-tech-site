@@ -22,5 +22,185 @@
   ],
   "verif": "Annonce publiée le 12 déc. (mise à jour le 14), prochaines versions de Windows 11 et Server en UEFI uniquement, Insider bloqués dès janvier 2027, versions actuelles 24H2 à 26H2 toujours prises en charge avec correctifs, pas de méthode de contournement prise en charge, message d’erreur de l’installation, vérification msinfo32 « Mode BIOS », conversion possible et outils annoncés, aucune date pour la prochaine version : page Microsoft. PC déjà installés non touchés, réinstallation et changement de disque concernés, activation du Secure Boot sans réinstallation, BIOS→UEFI demandant une réinstallation selon l’auteur, PC sans UEFI généralement incompatibles Windows 11 : Minimachines. Libellé « Hérité » et « État du démarrage sécurisé » : interface française de msinfo32.",
   "ajoute_le": "2026-12-20"
+ },
+ {
+  "prevu": "2026-12-28T08:00",
+  "d": "2026-12-17",
+  "dl": "17 décembre 2026",
+  "sc": "France",
+  "th": "Sécurité",
+  "tag": "Arnaque",
+  "t": "Faux conseiller bancaire : l’arnaque qui ajoute votre carte au téléphone d’un escroc",
+  "s": "Un faux SMS de colis bloqué vous fait saisir votre numéro de carte sur un faux site. Peu après, un prétendu conseiller de votre banque appelle pour « annuler un paiement suspect » et réclame un code reçu par SMS ou une validation dans l’appli. Ce code sert en réalité à enregistrer votre carte dans Apple Pay ou Google Wallet sur le téléphone de l’escroc, qui paie ensuite sans contact en magasin. Selon Malwarebytes, des fraudeurs préparent aussi pour les fêtes des appels qui affichent le vrai numéro des banques.",
+  "x": "<h2>Pourquoi cette arnaque fonctionne si bien</h2>\n<p>Le scénario se joue en deux temps, et c’est ce qui le rend crédible. D’abord un message banal (colis retenu, frais de douane de quelques euros) qui vous fait taper votre numéro de carte, sa date de validité et son cryptogramme. Puis, quelques heures ou quelques jours plus tard, un appel d’une personne polie, bien informée, qui connaît parfois votre nom et votre banque. Le numéro affiché peut même être celui de votre agence : la falsification du numéro d’appelant est courante, et ce qui s’affiche sur votre écran ne prouve rien.</p>\n<p>Le point clé est le <b>code à usage unique</b>. Quand une carte est ajoutée à un portefeuille de paiement (Apple Pay, Google Wallet ou celui d’un fabricant), la banque envoie un code ou une demande de validation au vrai titulaire. L’escroc vous fait croire que ce code « bloque » ou « annule » une opération, alors qu’il confirme l’ajout de votre carte sur son propre téléphone. Ensuite, il paie en magasin sans avoir jamais touché votre carte.</p>\n<h2>Comment repérer le piège</h2>\n<ul>\n<li>Votre banque ne vous demandera jamais de lui dicter un code reçu par SMS ni de valider une opération pour en annuler une autre.</li>\n<li>Lisez toujours le texte complet du SMS ou de la notification : il mentionne souvent l’ajout de la carte à un portefeuille ou à un appareil.</li>\n<li>Méfiez-vous de l’urgence : « faites-le maintenant, sinon votre compte sera vidé » est un argument d’escroc.</li>\n<li>Une demande de virement vers un « compte sécurisé » est toujours une arnaque.</li>\n</ul>\n<h2>Si vous avez déjà donné un code</h2>\n<ol>\n<li>Faites immédiatement <b>opposition</b> sur la carte, depuis l’application de votre banque ou par téléphone.</li>\n<li>Demandez à la banque de supprimer les cartes virtuelles créées sur d’autres appareils.</li>\n<li>Contestez par écrit chaque paiement que vous n’avez pas fait, et gardez des captures d’écran du faux SMS, du faux site et des messages de la banque.</li>\n<li>Signalez les achats en ligne frauduleux sur la plateforme Perceval et déposez plainte pour les paiements en magasin.</li>\n<li>Transférez le faux SMS au <b>33700</b>, le numéro de signalement des spams.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>La meilleure parade est un réflexe simple : <b>raccrocher et rappeler vous-même</b> votre banque au numéro inscrit au dos de votre carte ou dans son application. Un vrai conseiller ne s’en offusquera jamais. Activez aussi les alertes de paiement dans votre application bancaire et préférez la validation dans l’appli au code SMS quand votre banque le propose : vous voyez alors clairement ce que vous acceptez. Enfin, si un proche âgé reçoit ce type d’appel pendant les fêtes, prenez cinq minutes pour lui expliquer la règle du code qu’on ne donne jamais.</p>",
+  "tip": "Un doute sur un SMS, un lien sur lequel vous avez cliqué ou une application installée à la demande d’un inconnu ? Gouyerian Tech peut contrôler votre téléphone et vous aider à le sécuriser.",
+  "src": [
+   [
+    "Selectra (17 décembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/arnaque-noel-code-sms-carte-wallet"
+   ],
+   [
+    "Malwarebytes (17 décembre 2026)",
+    "https://www.malwarebytes.com/fr/blog/scams/2026/12/scammers-are-planning-a-wave-of-fake-bank-calls-this-christmas"
+   ],
+   [
+    "N26, aide sécurité",
+    "https://support.n26.com/fr-fr/securite/protection-du-compte/proteger-portefeuille-numerique-contre-fraude"
+   ]
+  ],
+  "verif": "Scénario faux SMS colis + faux conseiller + code qui ajoute la carte à Apple Pay/Google Wallet de l’escroc, paiements sans contact, conseils (opposition, suppression des cartes virtuelles, contestation écrite, Perceval, plainte, 33700) : Selectra 17 déc. Appels avec vrai numéro de banque (spoofing) prévus pour Noël, ne jamais donner de code, virement vers compte sûr = arnaque, rappeler soi-même : Malwarebytes 17 déc. Mécanisme de tokenisation par code SMS ou validation dans l’appli : N26 (et juriup.ch). Lire le texte complet du SMS, alertes, validation par appli : juriup.ch.",
+  "ajoute_le": "2026-12-27"
+ },
+ {
+  "prevu": "2026-12-29T08:00",
+  "d": "2026-12-21",
+  "dl": "21 décembre 2026",
+  "sc": "Monde",
+  "th": "Smartphones",
+  "tag": "iPhone",
+  "t": "iOS 27.3.1 : trois failles de sécurité corrigées sur iPhone, mise à jour conseillée",
+  "s": "Apple a publié iOS 27.3.1 le 21 décembre, quelques jours seulement après iOS 27.3. Cette version n’apporte aucune nouveauté visible : selon iPhon.fr, elle corrige trois failles touchant WebKit (le moteur de Safari), la sauvegarde MobileBackup et la bibliothèque de chiffrement boringssl. Ces failles pourraient permettre d’exécuter du code, d’intercepter du trafic Internet ou de révéler l’adresse IP. iPadOS et macOS reçoivent aussi une version 27.3.1.",
+  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Une mise à jour « point un » comme celle-ci passe souvent inaperçue, car elle ne change rien à l’écran. C’est pourtant le genre de version qu’il faut installer rapidement. La faille la plus sensible touche <b>WebKit</b>, le moteur qui affiche les pages web dans Safari, mais aussi dans toutes les applications qui montrent du contenu web (messageries, réseaux sociaux, applications de banque ou de commerce). Une simple page piégée peut suffire à exploiter ce type de faille. Les deux autres corrections concernent le chiffrement des connexions et la sauvegarde de l’appareil.</p>\n<p>Apple ne précise pas, dans ses notes, si ces failles ont été exploitées. Cela ne change rien au conseil : plus vite la mise à jour est faite, plus vite la porte est fermée.</p>\n<h2>Comment vérifier et installer</h2>\n<ol>\n<li>Ouvrez <b>Réglages</b> &gt; <b>Général</b> &gt; <b>Informations</b> et regardez la ligne « Version d’iOS ».</li>\n<li>Si elle n’indique pas 27.3.1 (ou plus récent), allez dans <b>Réglages</b> &gt; <b>Général</b> &gt; <b>Mise à jour logicielle</b>.</li>\n<li>Touchez « Mettre à jour maintenant », iPhone branché sur le chargeur ou avec une batterie bien chargée, et connecté au Wi-Fi.</li>\n<li>Dans le même menu, ouvrez « Mises à jour automatiques » et activez l’installation des mises à jour d’iOS et des réponses de sécurité, si ce n’est pas déjà fait.</li>\n</ol>\n<h2>Les bons réflexes avant de mettre à jour</h2>\n<ul>\n<li><b>Vérifiez votre sauvegarde</b> : dans Réglages, touchez votre nom, puis iCloud, puis Sauvegarde iCloud, et regardez la date de la dernière sauvegarde.</li>\n<li>Si l’iPhone indique un manque d’espace, supprimez d’abord quelques vidéos ou applications inutilisées plutôt que de repousser la mise à jour pendant des semaines.</li>\n<li>Pensez aux autres appareils de la maison : un iPad ou un Mac resté en arrière doit lui aussi passer en 27.3.1.</li>\n<li>Un iPhone trop ancien pour iOS 27 ne recevra pas ce correctif : évitez d’y saisir des données sensibles (banque, mots de passe).</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Après les fêtes, beaucoup de téléphones changent de mains : iPhone offert, ancien modèle donné à un enfant ou à un parent. C’est le bon moment pour vérifier que chacun est à jour, que la sauvegarde iCloud fonctionne et que le code de verrouillage n’est pas « 0000 ». Si la mise à jour échoue à répétition ou si l’iPhone redémarre en boucle après l’installation, ne multipliez pas les manipulations : un diagnostic évite de perdre des photos ou des messages.</p>",
+  "tip": "Mise à jour bloquée, espace insuffisant ou iPhone qui redémarre en boucle ? Gouyerian Tech peut faire la mise à jour en sauvegardant d’abord vos données.",
+  "src": [
+   [
+    "iPhon.fr (22 décembre 2026)",
+    "https://www.iphon.fr/post/ios-27-3-1-apporte-mise-a-jour-surprise-iphone"
+   ],
+   [
+    "Apple, mises à jour d’iOS 27 (22 décembre 2026)",
+    "https://support.apple.com/fr-fr/149076"
+   ],
+   [
+    "Consomac (21 décembre 2026)",
+    "https://consomac.fr/news-25351-ios-27.3.1-en-approche-pour-corriger-des-bugs-et-des-failles.html"
+   ]
+  ],
+  "verif": "Sortie le 21 déc., trois correctifs de sécurité (boringssl, MobileBackup, WebKit), risques (exécution de code, interception du trafic, adresse IP), pas de nouveauté, iPadOS et macOS 27.3.1 : iPhon.fr 22 déc. Note Apple « correctifs de sécurité pour votre iPhone » : page Apple 149076. Sortie confirmée le 21 déc., testée quelques jours après iOS 27.3 : Consomac. Exploitation non précisée dans les sources. Chemins de menus : interface iOS française standard.",
+  "ajoute_le": "2026-12-27"
+ },
+ {
+  "prevu": "2026-12-30T08:00",
+  "d": "2026-12-21",
+  "dl": "21 décembre 2026",
+  "sc": "France",
+  "th": "Sécurité",
+  "tag": "Fuite de données",
+  "t": "Darty, Eurostar, Ikea, PSG : des fuites de données juste avant Noël, les bons réflexes",
+  "s": "Entre le 19 et le 22 décembre, plusieurs enseignes ont prévenu leurs clients d’une fuite de données. Darty indique qu’une faille dans une application a permis d’extraire des noms, adresses postales et e-mails ; Eurostar signale le piratage, le 17 décembre, du logiciel d’un prestataire, exposant notamment dates de naissance, numéros de téléphone et trajets. Ikea, via le prestataire de son outil d’avis clients, et le PSG, via sa billetterie mobile, sont aussi touchés. Aucune carte bancaire n’apparaît dans les données décrites.",
+  "x": "<h2>Ce que les pirates peuvent faire de ces données</h2>\n<p>Sans numéro de carte ni mot de passe, ces fuites peuvent sembler sans gravité. Le danger est ailleurs : un nom, une adresse, une date de naissance et un historique d’achats ou de voyages permettent d’écrire un message ou de passer un appel très crédible. Les scénarios les plus probables dans les semaines qui viennent sont connus : faux service client Darty qui propose un remboursement, faux message Eurostar sur une réservation « à confirmer », faux courrier postal, et surtout faux conseiller bancaire qui récite votre date de naissance pour gagner votre confiance.</p>\n<h2>Comment savoir si vous êtes concerné</h2>\n<ul>\n<li>Les enseignes ont l’obligation de prévenir les clients concernés quand le risque est élevé : vérifiez votre boîte e-mail, y compris le dossier des indésirables, autour du 19 au 22 décembre.</li>\n<li>Darty précise que le message vise ses clients ; rien ne confirme à ce stade que les clients Fnac soient touchés.</li>\n<li>Chez Eurostar, les données exposées comprennent aussi la référence de réservation et le numéro de siège : méfiez-vous de tout message qui les cite.</li>\n<li>Pour le PSG, l’incident remonte au 25 novembre chez le prestataire, mais les supporters n’ont été prévenus que le 21 décembre.</li>\n</ul>\n<h2>Les bons réflexes</h2>\n<ol>\n<li>Ne cliquez sur aucun lien reçu au sujet d’une commande, d’un remboursement ou d’une réservation : tapez vous-même l’adresse du site ou passez par l’application officielle.</li>\n<li>Si un « conseiller » vous appelle, raccrochez et rappelez le numéro officiel. Ne validez jamais une opération à la demande d’un appelant.</li>\n<li>Changer de mot de passe n’est pas prioritaire ici, mais si vous utilisez le même mot de passe sur plusieurs sites, profitez-en pour en créer un différent par compte.</li>\n<li>Inutile de faire opposition sur votre carte ou de fermer votre compte, sauf si vous constatez un débit inconnu.</li>\n<li>Signalez les messages suspects sur cybermalveillance.gouv.fr.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Après E.Leclerc la semaine précédente, ces nouveaux incidents confirment une tendance : vos données circulent forcément quelque part, et le vrai rempart est votre réflexe face à un message ou un appel inattendu. Un gestionnaire de mots de passe et la double authentification sur la messagerie et la banque limitent fortement les dégâts. Le plus exposé reste souvent un proche peu à l’aise avec le numérique : parlez-lui de ces fuites avant qu’un escroc ne le fasse à votre place.</p>",
+  "tip": "Vous voulez mettre en place un gestionnaire de mots de passe et la double authentification sur vos comptes ? Gouyerian Tech peut le faire avec vous, sur ordinateur et téléphone.",
+  "src": [
+   [
+    "JeChange (22 décembre 2026)",
+    "https://www.jechange.fr/banques/news/5-fuites-donnees-4-jours-noel-aucune-carte-bancaire-adresse-date-naissance"
+   ],
+   [
+    "Selectra, Fnac Darty (21 décembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/fnac-darty-cyberattaque-2026-donnees-clients"
+   ],
+   [
+    "Selectra, Eurostar (21 décembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/eurostar-cyberattaque-2026-donnees-voyageurs"
+   ]
+  ],
+  "verif": "Cinq alertes du 19 au 22 déc. (Leclerc, Eurostar, Ikea via Yotpo, Fnac Darty, PSG), données de chacune, PSG détecté le 25 nov. prévenu le 21 déc., aucune carte dans les données décrites, risques (faux conseillers, faux messages, faux courriers), pas d’opposition nécessaire sans débit inconnu : JeChange 22 déc. Darty : faille applicative, noms/adresses/e-mails, ni banque ni mot de passe, clients Darty visés et pas de confirmation pour Fnac, CNIL, conseils : Selectra 21 déc. Eurostar : attaque du 17 déc. sur le logiciel d’un prestataire, données (dont référence de réservation et siège), ni carte ni passeport ni mot de passe, conseils : Selectra 21 déc. Leclerc déjà publié sur le site.",
+  "ajoute_le": "2026-12-27"
+ },
+ {
+  "prevu": "2026-12-31T08:00",
+  "d": "2026-12-16",
+  "dl": "16 décembre 2026",
+  "sc": "France",
+  "th": "Internet",
+  "tag": "Gmail",
+  "t": "Gmail ne relèvera plus vos e-mails Orange, Free ou SFR en janvier : que faire",
+  "s": "En janvier 2027, Gmail sur ordinateur cessera de récupérer les messages d’autres boîtes aux lettres (fonction « Consulter d’autres comptes de messagerie », en POP) et arrêtera aussi Gmailify. Les abonnés qui lisent leur adresse @orange.fr, @free.fr ou @sfr.fr dans Gmail ne verront donc plus arriver ces messages. Google a en revanche renoncé, le 16 décembre, à supprimer « Envoyer en tant que » : vous pourrez toujours répondre avec votre adresse d’opérateur. Les messages déjà récupérés restent dans Gmail.",
+  "x": "<h2>Qui est concerné</h2>\n<p>Beaucoup de foyers ont configuré Gmail il y a des années pour tout lire au même endroit : l’adresse Gmail et l’ancienne adresse de la box. Si c’est votre cas, ces messages cesseront simplement d’arriver dans Gmail en janvier, sans message d’erreur évident. Le risque est de rater une facture, un courrier de l’assurance ou un message d’un proche qui n’utilise que votre ancienne adresse. Les adresses Outlook, Hotmail, Yahoo ou de nom de domaine personnel relevées par Gmail sont concernées de la même façon. Google n’a pas annoncé de jour précis.</p>\n<h2>Comment vérifier</h2>\n<ol>\n<li>Ouvrez Gmail sur un ordinateur, cliquez sur la roue dentée puis sur <b>Voir tous les paramètres</b>.</li>\n<li>Ouvrez l’onglet <b>Comptes et importation</b>.</li>\n<li>Si une adresse apparaît dans la rubrique « Consulter d’autres comptes de messagerie », vous êtes concerné.</li>\n</ol>\n<h2>Les solutions</h2>\n<ul>\n<li><b>Le transfert automatique</b> : c’est la solution la plus simple. Chez Orange, dans Mail Orange, allez dans Paramètres, Généralités, puis Transfert de mails, et indiquez votre adresse Gmail. Chez SFR, la fonction se trouve dans les réglages du webmail, rubrique « Filtre et Transfert ». Chez Free, l’aide en ligne ne décrit pas de transfert automatique.</li>\n<li><b>L’application Gmail sur téléphone</b> : vous pouvez y ajouter votre adresse d’opérateur comme un second compte (serveur imap.orange.fr, imap.free.fr ou imap.sfr.fr, port 993 si l’application ne le trouve pas seule). Les messages restent alors chez l’opérateur et le filtre anti-spam de Gmail ne s’applique pas.</li>\n<li><b>Pour répondre</b> avec votre adresse habituelle, gardez l’entrée « Envoyer en tant que » dans Comptes et importation : si elle existe déjà, il n’y a rien à changer.</li>\n</ul>\n<h2>Les erreurs à éviter</h2>\n<ul>\n<li>Ne supprimez pas votre adresse d’opérateur en pensant que Gmail suffira : avec le transfert, elle reste la porte d’entrée des messages.</li>\n<li>Avec un transfert, lire ou supprimer un message dans Gmail ne fait rien chez l’opérateur : sa boîte peut se remplir, pensez à la vider de temps en temps.</li>\n<li>Le transfert chez Orange suppose un contrat toujours actif : si vous comptez quitter votre opérateur, prévenez d’abord vos contacts de votre nouvelle adresse.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Faites la vérification avant la fin de l’année, elle prend deux minutes. C’est aussi l’occasion de faire le tri : une seule adresse principale, connue de vos banques, administrations et proches, est plus simple à surveiller et à protéger qu’un empilement de vieilles boîtes.</p>",
+  "tip": "Vos e-mails d’opérateur n’arrivent plus dans Gmail ou vous ne savez pas comment régler le transfert ? Gouyerian Tech peut configurer votre messagerie sur ordinateur et téléphone.",
+  "src": [
+   [
+    "JeChange (19 décembre 2026)",
+    "https://www.jechange.fr/telecom/internet/news/gmail-adresses-orange-free-sfr-releve-arret-janvier-transfert"
+   ],
+   [
+    "Selectra (23 décembre 2026)",
+    "https://selectra.info/telecom/actualites/marche/gmail-envoyer-en-tant-que-2027-maintenu"
+   ]
+  ],
+  "verif": "Arrêt en janvier 2027 sans jour précis de la relève POP (« Consulter d’autres comptes ») et de Gmailify, messages déjà reçus conservés, « Envoyer en tant que » maintenu (revirement du 16 déc.), Outlook/Hotmail/Yahoo/domaines concernés, chemins Orange (Paramètres > Généralités > Transfert de mails) et SFR (Filtre et Transfert), Free sans transfert décrit, IMAP port 993 et serveurs, appli mobile en compte séparé : JeChange 19 déc. Page d’aide Google mise à jour le 16 déc., vérification dans Comptes et importation, transfert ne se répercute pas chez l’opérateur, contrat Orange en service : Selectra 23 déc.",
+  "ajoute_le": "2026-12-27"
+ },
+ {
+  "prevu": "2027-01-01T08:00",
+  "d": "2026-12-17",
+  "dl": "17 décembre 2026",
+  "sc": "Monde",
+  "th": "Ordinateurs",
+  "tag": "Windows 11",
+  "t": "Windows 11 : la mise à jour de décembre échoue avec l’erreur 0x800f081f, la solution",
+  "s": "Sur certains PC sous Windows 11 24H2, 25H2 ou 26H2, la mise à jour de sécurité de décembre (KB5135566) se télécharge mais échoue à l’installation, parfois à 99 %, avec l’erreur 0x800f081f. Microsoft a reconnu le problème : il touche les PC qui avaient installé la mise à jour facultative KB5127936 du 28 octobre ou une version plus récente. Une réparation automatique passe par Windows Update ; à défaut, Microsoft conseille une réinstallation qui conserve fichiers, applications et paramètres. Un correctif définitif est promis, sans date.",
+  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Le symptôme est frustrant : Windows Update télécharge la mise à jour, l’installation avance jusqu’au bout, puis tout est annulé au redémarrage, et le scénario se répète à chaque tentative. Pendant ce temps, le PC reste privé des correctifs de sécurité de décembre. Microsoft classe le problème comme « atténué » et non résolu : la cause n’est pas expliquée, mais une réparation est désormais distribuée automatiquement aux PC touchés. La mise à jour d’urgence KB5143899, publiée ensuite, peut échouer de la même façon.</p>\n<h2>Comment vérifier si vous êtes concerné</h2>\n<ol>\n<li>Ouvrez <b>Paramètres</b> &gt; <b>Windows Update</b> &gt; <b>Historique des mises à jour</b>.</li>\n<li>Repérez la ligne KB5135566 : si elle indique un échec avec le code 0x800f081f, vous êtes concerné.</li>\n<li>Pour connaître votre version de Windows, tapez <b>winver</b> dans la recherche du menu Démarrer.</li>\n</ol>\n<h2>La marche à suivre</h2>\n<ol>\n<li>Dans <b>Paramètres</b> &gt; <b>Windows Update</b>, cliquez sur <b>Rechercher des mises à jour</b> et redémarrez si Windows le demande : la réparation automatique doit s’appliquer, puis la mise à jour s’installer.</li>\n<li>Si l’erreur revient après une ou deux nouvelles tentatives, allez dans <b>Paramètres</b> &gt; <b>Système</b> &gt; <b>Récupération</b>. Dans la rubrique « Résoudre les problèmes à l’aide de Windows Update », cliquez sur <b>Réinstaller maintenant</b>.</li>\n<li>Cette option réinstalle la version actuelle de Windows et répare les fichiers système en conservant vos fichiers, applications et paramètres. Comptez un long moment, PC branché sur secteur.</li>\n<li>Une fois terminé, relancez la recherche de mises à jour.</li>\n</ol>\n<h2>Les erreurs à éviter</h2>\n<ul>\n<li>Ne désactivez pas Windows Update « en attendant » : vous resteriez exposé aux failles corrigées en décembre.</li>\n<li>Même si l’option conserve vos données, faites une <b>sauvegarde</b> de vos documents et photos avant une réinstallation : une coupure de courant ou un disque fatigué peut transformer une simple réparation en panne.</li>\n<li>Méfiez-vous des « outils de réparation » miracles proposés en publicité : la solution officielle est intégrée à Windows.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Ce type d’échec en boucle est fréquent sur des PC dont le disque est presque plein ou montre des signes de faiblesse. Si la réinstallation échoue elle aussi, ou si le PC est lent depuis longtemps, il est utile de contrôler l’état du disque avant d’insister : remplacer un disque dur fatigué par un SSD règle souvent les mises à jour récalcitrantes en même temps que la lenteur.</p>",
+  "tip": "La mise à jour échoue toujours ou l’option « Réinstaller maintenant » n’apparaît pas ? Gouyerian Tech peut sauvegarder vos données, diagnostiquer le disque et remettre Windows à jour.",
+  "src": [
+   [
+    "Le Crabe Info (17 décembre 2026)",
+    "https://lecrabeinfo.net/actualites/windows-11-kb5135566-solution-erreur-0x800f081f/"
+   ],
+   [
+    "BleepingComputer (17 décembre 2026)",
+    "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/amp/"
+   ]
+  ],
+  "verif": "KB5135566 de décembre, Windows 11 24H2/25H2/26H2, erreur 0x800f081f parfois à 99 %, PC ayant installé KB5127936 (28 oct.) ou plus récent, statut « atténué », KB5143899 aussi concernée, réparation automatique via Windows Update, chemin Système > Récupération > Réinstaller maintenant, fichiers/applis/paramètres conservés : Le Crabe Info 17 déc. Confirmation Microsoft, réparation automatique pas toujours suffisante, « Fix problems using Windows Update », correctif définitif sans calendrier : BleepingComputer 17 déc. Libellés français (Historique des mises à jour, winver) : interface Windows standard.",
+  "ajoute_le": "2026-12-27"
+ },
+ {
+  "prevu": "2027-01-02T08:00",
+  "d": "2026-12-23",
+  "dl": "23 décembre 2026",
+  "sc": "Monde",
+  "th": "IA",
+  "tag": "ChatGPT",
+  "t": "ChatGPT crée désormais bruitages, musiques et voix à partir d’un texte, pour les abonnés",
+  "s": "OpenAI a ajouté à ChatGPT et à Codex un modèle qui génère du son à partir d’une description : ambiances, bruitages, musiques instrumentales et voix de synthèse, que l’on peut superposer en plusieurs pistes stéréo. La fonction est réservée aux abonnements payants à partir de l’offre Go, sur le web et l’application pour ordinateur, via le mode Travail avec un raisonnement élevé. Les chansons avec paroles, l’imitation d’un artiste et le clonage d’une voix ne sont pas possibles, et chaque son porte un filigrane inaudible.",
+  "x": "<h2>À quoi cela peut servir</h2>\n<p>Jusqu’ici, trouver un fond sonore ou un bruitage pour une vidéo de vacances, un diaporama ou une présentation obligeait à fouiller des banques de sons. Ici, il suffit de décrire ce que l’on veut : une pluie douce sur toute la vidéo, un coup de tonnerre à chaque éclair, une musique calme en fond. On peut ensuite ajuster le volume ou décaler un son qui arrive trop tôt. Pour un petit commerce ou un artisan, cela peut aider à habiller une courte vidéo de présentation ou une publicité sur les réseaux sociaux sans logiciel de montage audio.</p>\n<h2>Ce qu’il faut savoir avant de l’utiliser</h2>\n<ul>\n<li><b>Réservé aux abonnés</b> : les comptes gratuits n’y ont pas accès. La fonction est accessible à partir de l’offre Go.</li>\n<li><b>Sur ordinateur uniquement</b> pour l’instant : site web et application de bureau, pas l’application mobile, et pas en mode instantané.</li>\n<li><b>Des limites d’usage</b> existent, sans chiffres publiés.</li>\n<li><b>Pas de reprise de vos propres sons</b> : impossible d’importer un enregistrement pour le nettoyer ou s’en servir comme modèle.</li>\n<li><b>Pas de chansons</b> avec paroles, pas d’imitation d’un musicien, pas de copie de la voix d’une personne réelle.</li>\n</ul>\n<h2>Les bons réflexes</h2>\n<ul>\n<li>Soyez précis dans la description : type de son, durée, moment où il doit intervenir, ambiance.</li>\n<li>Les sons portent un <b>filigrane inaudible</b> qui permet de les identifier comme générés par une IA : ne les présentez pas comme des enregistrements réels.</li>\n<li>Avant une utilisation commerciale, lisez les conditions d’utilisation d’OpenAI sur les contenus produits.</li>\n<li>Ne prenez pas un abonnement uniquement pour tester : faites le point sur ce que vous payez déjà, les essais et abonnements oubliés s’accumulent vite.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Cette nouveauté illustre une tendance de fond : les assistants d’IA deviennent des outils de création complets, texte, image, vidéo et maintenant son. C’est pratique, mais la qualité dépend aussi de l’ordinateur et de la connexion : un navigateur à jour, assez de mémoire et une connexion stable rendent l’expérience nettement plus agréable. Et comme pour les voix de synthèse en général, gardez en tête qu’un message vocal « réaliste » n’est plus une preuve de son auteur.</p>",
+  "tip": "Votre ordinateur rame dès que vous utilisez ChatGPT ou un logiciel de montage ? Gouyerian Tech peut diagnostiquer et optimiser votre PC.",
+  "src": [
+   [
+    "Siècle Digital (24 décembre 2026)",
+    "https://siecledigital.fr/2026/12/24/chatgpt-sait-desormais-generer-des-bruitages-des-musiques-et-des-voix-a-partir-dun-simple-texte/"
+   ],
+   [
+    "Digital Trends (24 décembre 2026)",
+    "https://digitaltrends.com/computing/chatgpt-can-now-give-your-homemade-games-and-videos-proper-sound-effects"
+   ]
+  ],
+  "verif": "Annonce du 23 déc. (ActuIA veille 24 déc.), bruitages, musiques instrumentales, voix de synthèse, pistes stéréo superposées, volume et décalage, abonnés payants, web et bureau, mode Travail avec raisonnement élevé, pas d’API ni de mode instantané, limites non chiffrées, pas de chansons, d’imitation d’artiste, de clonage ni d’import de fichiers audio : Siècle Digital 24 déc. Dès l’offre Go, gratuits exclus, exemple pluie/tonnerre, filigrane inaudible (système fourni par Google) : Digital Trends 24 déc.",
+  "ajoute_le": "2026-12-27"
+ },
+ {
+  "prevu": "2027-01-03T08:00",
+  "d": "2026-12-19",
+  "dl": "19 décembre 2026",
+  "sc": "France",
+  "th": "Internet",
+  "tag": "SFR",
+  "t": "Rachat de SFR signé par Bouygues, Free et Orange : ce qui change, ou pas, pour vous",
+  "s": "Bouygues Telecom, Free et Orange ont signé le 19 décembre le contrat de rachat de SFR avec Altice France, pour une valeur d’entreprise de 20,35 milliards d’euros. Free doit reprendre l’ensemble des clients RED by SFR et une partie des clients SFR, le reste étant partagé entre Bouygues Telecom et Orange. L’opération doit encore être autorisée par l’Autorité de la concurrence, et les trois opérateurs visent une finalisation d’ici fin 2027. D’ici là, rien ne change pour les abonnés SFR et RED.",
+  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Pour l’instant, rien : votre box, votre forfait, votre adresse e-mail et votre facture restent les mêmes. La signature n’est qu’une étape. L’Autorité de la concurrence doit examiner trois dossiers, un par acquéreur, et la presse spécialisée estime que l’examen pourrait durer au moins dix-huit mois. Les opérateurs eux-mêmes reconnaissent qu’il n’y a aucune certitude sur l’aboutissement. Ce n’est qu’après l’autorisation que les clients seraient transférés progressivement vers leur nouvel opérateur, sur plusieurs années.</p>\n<h2>Qui irait où</h2>\n<ul>\n<li><b>Clients RED by SFR</b> : tous chez Free.</li>\n<li><b>Clients SFR grand public</b> : répartis entre Free, Bouygues Telecom et Orange.</li>\n<li><b>SFR Business</b> (professionnels) et Prixtel : chez Bouygues Telecom.</li>\n<li>Les marques Réglo Mobile, Syma et Coriolis : chez Orange.</li>\n</ul>\n<p>Altice France garde de son côté plusieurs activités, dont le réseau de fibre XP Fibre. Les fréquences mobiles de SFR seraient elles aussi partagées entre les trois repreneurs, ce qui explique pourquoi la bascule des abonnés ne pourra se faire que par étapes.</p>\n<p>Les règles précises de transfert, et notamment le sort des offres, des box et des tarifs, n’ont pas été détaillées. Aucune hausse de prix liée au rachat n’a été annoncée, mais aucune garantie n’a été donnée non plus.</p>\n<h2>Les bons réflexes</h2>\n<ul>\n<li><b>Ne résiliez pas dans la précipitation</b> : le rachat ne vous donne aucun droit particulier aujourd’hui, et une résiliation peut entraîner des frais ou vous faire perdre une remise.</li>\n<li>Conservez vos factures et la description de votre offre : elles serviront de référence si votre contrat est un jour transféré.</li>\n<li>Méfiez-vous des appels ou SMS qui prétendent organiser « dès maintenant » votre migration et demandent vos coordonnées bancaires : c’est un prétexte tout trouvé pour les escrocs.</li>\n<li>Si vous utilisez une adresse e-mail @sfr.fr pour vos comptes importants, il n’y a pas d’urgence, mais c’est une bonne raison d’envisager à terme une adresse indépendante de votre opérateur.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Pour les clients professionnels, le passage de SFR Business chez Bouygues Telecom mérite d’être suivi de près : ligne fixe, accès Internet du local et numéros de téléphone sont souvent au cœur de l’activité. Notez dès aujourd’hui le matériel en place (box, routeur, réglages du Wi-Fi, éventuel standard) : le jour d’un changement de réseau, une configuration documentée fait gagner beaucoup de temps.</p>",
+  "tip": "Vous voulez faire l’inventaire de votre installation (box, Wi-Fi, réseau du bureau) pour être prêt le jour d’un changement d’opérateur ? Gouyerian Tech peut s’en charger, chez vous ou dans vos locaux.",
+  "src": [
+   [
+    "AlloForfait (19 décembre 2026)",
+    "https://alloforfait.fr/actualites/156414-bouygues-telecom-free-orange-signent-contrat-rachat-sfr.html"
+   ],
+   [
+    "Mediaterranee (19 décembre 2026)",
+    "https://www.mediaterranee.com/1962026-le-rachat-de-sfr-est-signe-et-vos-forfaits-ne-changent-pas-pour-linstant.html"
+   ]
+  ],
+  "verif": "Signature le 19 déc., 20,35 Md€ de valeur d’entreprise, répartition (RED et une partie de SFR chez Free, SFR Business et Prixtel chez Bouygues, Réglo Mobile/Syma/Coriolis chez Orange), trois opérations examinées par l’Autorité de la concurrence, finalisation visée fin 2027, migration progressive sur plusieurs années : AlloForfait. Rien ne change avant la réalisation, examen d’au moins 18 mois selon l’article, « aucune certitude », pas de hausse annoncée mais rien sur les prix : Mediaterranee 19 déc.",
+  "ajoute_le": "2026-12-27"
  }
 ]
