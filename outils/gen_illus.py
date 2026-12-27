@@ -419,6 +419,11 @@ S["telephone-perdu-ou-vole"] = frame(
     phone(600, 370, 220, 430, -4, screen="#14306a", extra=padlock(600, 360, .9))
     + wifi(860, 230, 120, CY) + clock(350, 250, 80), 640, 360)
 
+S["nouvel-ordinateur-premiers-reglages"] = frame(
+    # ordinateur portable neuf, réglages (engrenage), clé de récupération (cadenas) et validation
+    laptop(640, 390, 520, extra=gear(640, 345, 95, CY))
+    + padlock(1000, 240, 1.1) + check(290, 240, 70, GR), 640, 360)
+
 MARGE = 28          # marge minimale (px) au bord de l'image ; l'aperçu de partage coupe aussi ~22 px en haut et en bas
 CONTROLE_JS = """(m) => {
   const W = 1280, H = 720, g = document.querySelector('svg').lastElementChild, pb = [];
