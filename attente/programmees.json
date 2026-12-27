@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2026-12-27T08:00",
-  "d": "2026-12-12",
-  "dl": "12 décembre 2026",
-  "sc": "Monde",
-  "th": "Ordinateurs",
-  "tag": "Windows 11",
-  "t": "Windows 11 : les prochaines versions ne s’installeront plus sur les PC en BIOS « hérité »",
-  "s": "Microsoft a annoncé le 12 décembre que les prochaines versions de Windows 11 et de Windows Server ne démarreront plus qu’en mode UEFI. Dès janvier 2027, les versions de test Insider seront bloquées sur les PC qui démarrent encore en BIOS dit « hérité » (Legacy). Les versions actuelles, jusqu’à Windows 11 26H2, continuent de fonctionner et de recevoir leurs mises à jour de sécurité sur ces machines. Microsoft n’a pas donné de date pour la prochaine version.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Le BIOS est le petit programme qui démarre l’ordinateur avant Windows. Depuis une quinzaine d’années, les PC utilisent sa version moderne, l’<b>UEFI</b>, mais certains, notamment ceux installés il y a longtemps ou mis à niveau avec des outils de contournement, démarrent encore en mode « hérité ». Pour eux, rien ne change aujourd’hui : Windows 11 continue de fonctionner et de recevoir ses correctifs. En revanche, il ne sera plus possible d’y installer la prochaine grande version, et Microsoft précise qu’aucune méthode n’est prise en charge pour contourner ce blocage. Lors d’une réinstallation, l’assistant affichera alors un message indiquant que le PC doit utiliser un micrologiciel UEFI.</p>\n<h2>Comment vérifier si vous êtes concerné</h2>\n<ol>\n<li>Appuyez sur les touches <b>Windows + R</b>, tapez <b>msinfo32</b> puis validez.</li>\n<li>Dans « Résumé système », regardez la ligne <b>Mode BIOS</b>.</li>\n<li>« UEFI » : vous n’êtes pas concerné. « Hérité » (ou « Legacy ») : votre PC devra être converti avant la prochaine version.</li>\n<li>Un peu plus bas, la ligne « État du démarrage sécurisé » indique si le démarrage sécurisé (Secure Boot) est activé.</li>\n</ol>\n<h2>Les erreurs à éviter</h2>\n<ul>\n<li>Ne basculez pas le réglage du BIOS en UEFI « pour voir » : sur un disque préparé à l’ancienne, Windows ne démarrera plus.</li>\n<li>La conversion est possible si la carte mère gère l’UEFI, mais elle touche à la structure du disque : faites une <b>sauvegarde complète</b> avant toute manipulation. Microsoft promet des outils et une documentation avant la sortie.</li>\n<li>Activer le démarrage sécurisé, quand le PC est déjà en UEFI, se fait en général sans réinstallation.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Pas de panique : aucune machine ne s’arrêtera de fonctionner du jour au lendemain, et il n’y a pas de date butoir pour l’instant. C’est surtout le bon moment pour faire le point, en particulier si votre PC a été installé « à l’ancienne » ou si vous prévoyez de changer de disque prochainement : autant passer en UEFI à cette occasion. Les machines vraiment trop anciennes pour l’UEFI ne sont, de toute façon, généralement pas compatibles avec Windows 11.</p>",
-  "tip": "Votre PC affiche « Hérité » dans msinfo32 ? Gouyerian Tech peut sauvegarder vos données et le convertir proprement en UEFI, par exemple à l’occasion d’un passage au SSD.",
-  "src": [
-   [
-    "Microsoft Support, KB5143468 (12 décembre 2026)",
-    "https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/12/kb5143468-legacy-bios-boot-support-removal-from-future-windows-releases"
-   ],
-   [
-    "Minimachines (17 décembre 2026)",
-    "https://www.minimachines.net/actu/microsoft-uefi-windows-11-144250"
-   ]
-  ],
-  "verif": "Annonce publiée le 12 déc. (mise à jour le 14), prochaines versions de Windows 11 et Server en UEFI uniquement, Insider bloqués dès janvier 2027, versions actuelles 24H2 à 26H2 toujours prises en charge avec correctifs, pas de méthode de contournement prise en charge, message d’erreur de l’installation, vérification msinfo32 « Mode BIOS », conversion possible et outils annoncés, aucune date pour la prochaine version : page Microsoft. PC déjà installés non touchés, réinstallation et changement de disque concernés, activation du Secure Boot sans réinstallation, BIOS→UEFI demandant une réinstallation selon l’auteur, PC sans UEFI généralement incompatibles Windows 11 : Minimachines. Libellé « Hérité » et « État du démarrage sécurisé » : interface française de msinfo32.",
-  "ajoute_le": "2026-12-20"
- },
- {
   "prevu": "2026-12-28T08:00",
   "d": "2026-12-17",
   "dl": "17 décembre 2026",
