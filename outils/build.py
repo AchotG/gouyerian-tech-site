@@ -577,6 +577,12 @@ print("erreurs de pré-rendu :", errs or "aucune")
 urls = [pd for pd in PAGES if pd["index"]]
 (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(
     f"  <url><loc>{SITE}{pd['path']}</loc><lastmod>{pd['lastmod']}</lastmod><priority>{pd['prio']}</priority>" + "".join(f"<image:image><image:loc>{SITE}{i}</image:loc></image:image>" for i in pd["imgs"]) + "</url>\n" for pd in urls) + "</urlset>\n", encoding="utf-8")
+# Plan temporaire : pages passées en « noindex » le 12/12/2026 (communes, actualités courtes), pour que Google les revisite et les retire.
+# À supprimer (avec sa ligne dans robots.txt) quand la Search Console ne les compte plus comme indexées.
+sortie = [pd for pd in PAGES if not pd["index"] and pd["path"].startswith(("/communes/", "/actualites/"))]
+(DIST / "sitemap-nettoyage.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+    f"  <url><loc>{SITE}{pd['path']}</loc><lastmod>{max(str(pd['lastmod'])[:10], '2026-12-12')}</lastmod></url>\n" for pd in sortie) + "</urlset>\n", encoding="utf-8")
+print("plan de nettoyage :", len(sortie), "pages noindex")
 (DIST / "envoye.html").write_text("""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Demande envoyée · Gouyerian Tech</title><style>body{margin:0;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;background:#f4f5f6;color:#0e0f11}main{max-width:420px;padding:24px;text-align:center}a{color:#2563eb}</style></head>
@@ -585,7 +591,7 @@ urls = [pd for pd in PAGES if pd["index"]]
 # Fichier de validation Google Search Console (ne pas supprimer)
 (DIST / "googlec2ee2d1354c69554.html").write_text("google-site-verification: googlec2ee2d1354c69554.html", encoding="utf-8")
 (DIST / "ads.txt").write_text("google.com, pub-7142333632093018, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
-(DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /gestion/\nDisallow: /paiement/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+(DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /gestion/\nDisallow: /paiement/\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-nettoyage.xml\n", encoding="utf-8")
 # Suivi des réparations : serveur PHP (api/) et page de gestion de l'atelier (gestion/), copiés tels quels
 SRV = B.parent / "serveur"
 for sub in ("api", "gestion"):
