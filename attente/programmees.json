@@ -1,33 +1,5 @@
 [
  {
-  "prevu": "2026-12-28T08:00",
-  "d": "2026-12-17",
-  "dl": "17 décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Arnaque",
-  "t": "Faux conseiller bancaire : l’arnaque qui ajoute votre carte au téléphone d’un escroc",
-  "s": "Un faux SMS de colis bloqué vous fait saisir votre numéro de carte sur un faux site. Peu après, un prétendu conseiller de votre banque appelle pour « annuler un paiement suspect » et réclame un code reçu par SMS ou une validation dans l’appli. Ce code sert en réalité à enregistrer votre carte dans Apple Pay ou Google Wallet sur le téléphone de l’escroc, qui paie ensuite sans contact en magasin. Selon Malwarebytes, des fraudeurs préparent aussi pour les fêtes des appels qui affichent le vrai numéro des banques.",
-  "x": "<h2>Pourquoi cette arnaque fonctionne si bien</h2>\n<p>Le scénario se joue en deux temps, et c’est ce qui le rend crédible. D’abord un message banal (colis retenu, frais de douane de quelques euros) qui vous fait taper votre numéro de carte, sa date de validité et son cryptogramme. Puis, quelques heures ou quelques jours plus tard, un appel d’une personne polie, bien informée, qui connaît parfois votre nom et votre banque. Le numéro affiché peut même être celui de votre agence : la falsification du numéro d’appelant est courante, et ce qui s’affiche sur votre écran ne prouve rien.</p>\n<p>Le point clé est le <b>code à usage unique</b>. Quand une carte est ajoutée à un portefeuille de paiement (Apple Pay, Google Wallet ou celui d’un fabricant), la banque envoie un code ou une demande de validation au vrai titulaire. L’escroc vous fait croire que ce code « bloque » ou « annule » une opération, alors qu’il confirme l’ajout de votre carte sur son propre téléphone. Ensuite, il paie en magasin sans avoir jamais touché votre carte.</p>\n<h2>Comment repérer le piège</h2>\n<ul>\n<li>Votre banque ne vous demandera jamais de lui dicter un code reçu par SMS ni de valider une opération pour en annuler une autre.</li>\n<li>Lisez toujours le texte complet du SMS ou de la notification : il mentionne souvent l’ajout de la carte à un portefeuille ou à un appareil.</li>\n<li>Méfiez-vous de l’urgence : « faites-le maintenant, sinon votre compte sera vidé » est un argument d’escroc.</li>\n<li>Une demande de virement vers un « compte sécurisé » est toujours une arnaque.</li>\n</ul>\n<h2>Si vous avez déjà donné un code</h2>\n<ol>\n<li>Faites immédiatement <b>opposition</b> sur la carte, depuis l’application de votre banque ou par téléphone.</li>\n<li>Demandez à la banque de supprimer les cartes virtuelles créées sur d’autres appareils.</li>\n<li>Contestez par écrit chaque paiement que vous n’avez pas fait, et gardez des captures d’écran du faux SMS, du faux site et des messages de la banque.</li>\n<li>Signalez les achats en ligne frauduleux sur la plateforme Perceval et déposez plainte pour les paiements en magasin.</li>\n<li>Transférez le faux SMS au <b>33700</b>, le numéro de signalement des spams.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>La meilleure parade est un réflexe simple : <b>raccrocher et rappeler vous-même</b> votre banque au numéro inscrit au dos de votre carte ou dans son application. Un vrai conseiller ne s’en offusquera jamais. Activez aussi les alertes de paiement dans votre application bancaire et préférez la validation dans l’appli au code SMS quand votre banque le propose : vous voyez alors clairement ce que vous acceptez. Enfin, si un proche âgé reçoit ce type d’appel pendant les fêtes, prenez cinq minutes pour lui expliquer la règle du code qu’on ne donne jamais.</p>",
-  "tip": "Un doute sur un SMS, un lien sur lequel vous avez cliqué ou une application installée à la demande d’un inconnu ? Gouyerian Tech peut contrôler votre téléphone et vous aider à le sécuriser.",
-  "src": [
-   [
-    "Selectra (17 décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/arnaque-noel-code-sms-carte-wallet"
-   ],
-   [
-    "Malwarebytes (17 décembre 2026)",
-    "https://www.malwarebytes.com/fr/blog/scams/2026/12/scammers-are-planning-a-wave-of-fake-bank-calls-this-christmas"
-   ],
-   [
-    "N26, aide sécurité",
-    "https://support.n26.com/fr-fr/securite/protection-du-compte/proteger-portefeuille-numerique-contre-fraude"
-   ]
-  ],
-  "verif": "Scénario faux SMS colis + faux conseiller + code qui ajoute la carte à Apple Pay/Google Wallet de l’escroc, paiements sans contact, conseils (opposition, suppression des cartes virtuelles, contestation écrite, Perceval, plainte, 33700) : Selectra 17 déc. Appels avec vrai numéro de banque (spoofing) prévus pour Noël, ne jamais donner de code, virement vers compte sûr = arnaque, rappeler soi-même : Malwarebytes 17 déc. Mécanisme de tokenisation par code SMS ou validation dans l’appli : N26 (et juriup.ch). Lire le texte complet du SMS, alertes, validation par appli : juriup.ch.",
-  "ajoute_le": "2026-12-27"
- },
- {
   "prevu": "2026-12-29T08:00",
   "d": "2026-12-21",
   "dl": "21 décembre 2026",
