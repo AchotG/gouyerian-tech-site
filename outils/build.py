@@ -142,7 +142,7 @@ def site_data():
         pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
         pg.goto((tmp / "index.html").as_uri())
         pg.wait_for_timeout(300)
-        d = pg.evaluate("""()=>({cpg:CPG.map(p=>({n:p.n,s:p.s,cp:p.cp,km:p.km,dir:dirOf(p),dept:dept(p)})),zone:ZONE.length,
+        d = pg.evaluate("""()=>({cpg:CPG.map(p=>({n:p.n,s:p.s,cp:p.cp,km:p.km,rich:!!CVIL[p.n],dir:dirOf(p),dept:dept(p)})),zone:ZONE.length,
           faq:[...document.querySelectorAll('#v-faq details')].map(x=>({q:x.querySelector('summary').textContent.trim(),a:x.querySelector('p').textContent.trim()})),
           sv:SV.map(s=>({c:s.c,n:s.n,p:s.p})),
           arts:ARTS.map(a=>({s:a.s,t:a.t,d:a.d,cat:a.cat,date:a.date,min:a.min,ph:a.ph||"",ill:a.ill||"",ga:a._a!=null})),news:NEWS.length,nl:NEWS.map(n=>({id:n.id,t:n.t,s:n.s,rich:nRich(n),d:n.d,pub:pubOf(n),th:THL(n.th),src:n.src.map(x=>x[1])}))})""")
@@ -360,7 +360,7 @@ for c in CPG:
         ld=[{"@context": "https://schema.org", "@type": "Service", "name": f"Dépannage informatique à {c['n']}", "serviceType": "Réparation et dépannage informatique",
              "provider": {"@id": ORG_ID}, "areaServed": {"@type": "City", "name": c["n"], "address": {"@type": "PostalAddress", "postalCode": c["cp"], "addressLocality": c["n"], "addressCountry": "FR"}},
              "offers": offer(f"Déplacement à domicile à {c['n']}", re.sub(r"\D", "", fee(c["km"])) or "0")}],
-        pg={"view": "commune", "slug": c["s"]}, prio="0.7", index=False)
+        pg={"view": "commune", "slug": c["s"]}, prio="0.7", index=bool(c.get("rich")))
 add("/contact/", "contact", VIEW["contact"], "Contact et atelier · Gouyerian Tech",
     "Appelez le 06 05 79 48 94 ou écrivez à contact@gouyerian-tech.fr. Atelier sur rendez-vous : 1 route de Segonzac, 16130 Saint-Fort-sur-le-Né.",
     [HOME, ("Contact", "/contact/")], ld=[BUSINESS], prio="0.8")
