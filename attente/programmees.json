@@ -1,33 +1,5 @@
 [
  {
-  "prevu": "2026-12-29T08:00",
-  "d": "2026-12-21",
-  "dl": "21 décembre 2026",
-  "sc": "Monde",
-  "th": "Smartphones",
-  "tag": "iPhone",
-  "t": "iOS 27.3.1 : trois failles de sécurité corrigées sur iPhone, mise à jour conseillée",
-  "s": "Apple a publié iOS 27.3.1 le 21 décembre, quelques jours seulement après iOS 27.3. Cette version n’apporte aucune nouveauté visible : selon iPhon.fr, elle corrige trois failles touchant WebKit (le moteur de Safari), la sauvegarde MobileBackup et la bibliothèque de chiffrement boringssl. Ces failles pourraient permettre d’exécuter du code, d’intercepter du trafic Internet ou de révéler l’adresse IP. iPadOS et macOS reçoivent aussi une version 27.3.1.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Une mise à jour « point un » comme celle-ci passe souvent inaperçue, car elle ne change rien à l’écran. C’est pourtant le genre de version qu’il faut installer rapidement. La faille la plus sensible touche <b>WebKit</b>, le moteur qui affiche les pages web dans Safari, mais aussi dans toutes les applications qui montrent du contenu web (messageries, réseaux sociaux, applications de banque ou de commerce). Une simple page piégée peut suffire à exploiter ce type de faille. Les deux autres corrections concernent le chiffrement des connexions et la sauvegarde de l’appareil.</p>\n<p>Apple ne précise pas, dans ses notes, si ces failles ont été exploitées. Cela ne change rien au conseil : plus vite la mise à jour est faite, plus vite la porte est fermée.</p>\n<h2>Comment vérifier et installer</h2>\n<ol>\n<li>Ouvrez <b>Réglages</b> &gt; <b>Général</b> &gt; <b>Informations</b> et regardez la ligne « Version d’iOS ».</li>\n<li>Si elle n’indique pas 27.3.1 (ou plus récent), allez dans <b>Réglages</b> &gt; <b>Général</b> &gt; <b>Mise à jour logicielle</b>.</li>\n<li>Touchez « Mettre à jour maintenant », iPhone branché sur le chargeur ou avec une batterie bien chargée, et connecté au Wi-Fi.</li>\n<li>Dans le même menu, ouvrez « Mises à jour automatiques » et activez l’installation des mises à jour d’iOS et des réponses de sécurité, si ce n’est pas déjà fait.</li>\n</ol>\n<h2>Les bons réflexes avant de mettre à jour</h2>\n<ul>\n<li><b>Vérifiez votre sauvegarde</b> : dans Réglages, touchez votre nom, puis iCloud, puis Sauvegarde iCloud, et regardez la date de la dernière sauvegarde.</li>\n<li>Si l’iPhone indique un manque d’espace, supprimez d’abord quelques vidéos ou applications inutilisées plutôt que de repousser la mise à jour pendant des semaines.</li>\n<li>Pensez aux autres appareils de la maison : un iPad ou un Mac resté en arrière doit lui aussi passer en 27.3.1.</li>\n<li>Un iPhone trop ancien pour iOS 27 ne recevra pas ce correctif : évitez d’y saisir des données sensibles (banque, mots de passe).</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Après les fêtes, beaucoup de téléphones changent de mains : iPhone offert, ancien modèle donné à un enfant ou à un parent. C’est le bon moment pour vérifier que chacun est à jour, que la sauvegarde iCloud fonctionne et que le code de verrouillage n’est pas « 0000 ». Si la mise à jour échoue à répétition ou si l’iPhone redémarre en boucle après l’installation, ne multipliez pas les manipulations : un diagnostic évite de perdre des photos ou des messages.</p>",
-  "tip": "Mise à jour bloquée, espace insuffisant ou iPhone qui redémarre en boucle ? Gouyerian Tech peut faire la mise à jour en sauvegardant d’abord vos données.",
-  "src": [
-   [
-    "iPhon.fr (22 décembre 2026)",
-    "https://www.iphon.fr/post/ios-27-3-1-apporte-mise-a-jour-surprise-iphone"
-   ],
-   [
-    "Apple, mises à jour d’iOS 27 (22 décembre 2026)",
-    "https://support.apple.com/fr-fr/149076"
-   ],
-   [
-    "Consomac (21 décembre 2026)",
-    "https://consomac.fr/news-25351-ios-27.3.1-en-approche-pour-corriger-des-bugs-et-des-failles.html"
-   ]
-  ],
-  "verif": "Sortie le 21 déc., trois correctifs de sécurité (boringssl, MobileBackup, WebKit), risques (exécution de code, interception du trafic, adresse IP), pas de nouveauté, iPadOS et macOS 27.3.1 : iPhon.fr 22 déc. Note Apple « correctifs de sécurité pour votre iPhone » : page Apple 149076. Sortie confirmée le 21 déc., testée quelques jours après iOS 27.3 : Consomac. Exploitation non précisée dans les sources. Chemins de menus : interface iOS française standard.",
-  "ajoute_le": "2026-12-27"
- },
- {
   "prevu": "2026-12-30T08:00",
   "d": "2026-12-21",
   "dl": "21 décembre 2026",
