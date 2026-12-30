@@ -1,33 +1,5 @@
 [
  {
-  "prevu": "2026-12-30T08:00",
-  "d": "2026-12-21",
-  "dl": "21 décembre 2026",
-  "sc": "France",
-  "th": "Sécurité",
-  "tag": "Fuite de données",
-  "t": "Darty, Eurostar, Ikea, PSG : des fuites de données juste avant Noël, les bons réflexes",
-  "s": "Entre le 19 et le 22 décembre, plusieurs enseignes ont prévenu leurs clients d’une fuite de données. Darty indique qu’une faille dans une application a permis d’extraire des noms, adresses postales et e-mails ; Eurostar signale le piratage, le 17 décembre, du logiciel d’un prestataire, exposant notamment dates de naissance, numéros de téléphone et trajets. Ikea, via le prestataire de son outil d’avis clients, et le PSG, via sa billetterie mobile, sont aussi touchés. Aucune carte bancaire n’apparaît dans les données décrites.",
-  "x": "<h2>Ce que les pirates peuvent faire de ces données</h2>\n<p>Sans numéro de carte ni mot de passe, ces fuites peuvent sembler sans gravité. Le danger est ailleurs : un nom, une adresse, une date de naissance et un historique d’achats ou de voyages permettent d’écrire un message ou de passer un appel très crédible. Les scénarios les plus probables dans les semaines qui viennent sont connus : faux service client Darty qui propose un remboursement, faux message Eurostar sur une réservation « à confirmer », faux courrier postal, et surtout faux conseiller bancaire qui récite votre date de naissance pour gagner votre confiance.</p>\n<h2>Comment savoir si vous êtes concerné</h2>\n<ul>\n<li>Les enseignes ont l’obligation de prévenir les clients concernés quand le risque est élevé : vérifiez votre boîte e-mail, y compris le dossier des indésirables, autour du 19 au 22 décembre.</li>\n<li>Darty précise que le message vise ses clients ; rien ne confirme à ce stade que les clients Fnac soient touchés.</li>\n<li>Chez Eurostar, les données exposées comprennent aussi la référence de réservation et le numéro de siège : méfiez-vous de tout message qui les cite.</li>\n<li>Pour le PSG, l’incident remonte au 25 novembre chez le prestataire, mais les supporters n’ont été prévenus que le 21 décembre.</li>\n</ul>\n<h2>Les bons réflexes</h2>\n<ol>\n<li>Ne cliquez sur aucun lien reçu au sujet d’une commande, d’un remboursement ou d’une réservation : tapez vous-même l’adresse du site ou passez par l’application officielle.</li>\n<li>Si un « conseiller » vous appelle, raccrochez et rappelez le numéro officiel. Ne validez jamais une opération à la demande d’un appelant.</li>\n<li>Changer de mot de passe n’est pas prioritaire ici, mais si vous utilisez le même mot de passe sur plusieurs sites, profitez-en pour en créer un différent par compte.</li>\n<li>Inutile de faire opposition sur votre carte ou de fermer votre compte, sauf si vous constatez un débit inconnu.</li>\n<li>Signalez les messages suspects sur cybermalveillance.gouv.fr.</li>\n</ol>\n<h2>Notre avis d’atelier</h2>\n<p>Après E.Leclerc la semaine précédente, ces nouveaux incidents confirment une tendance : vos données circulent forcément quelque part, et le vrai rempart est votre réflexe face à un message ou un appel inattendu. Un gestionnaire de mots de passe et la double authentification sur la messagerie et la banque limitent fortement les dégâts. Le plus exposé reste souvent un proche peu à l’aise avec le numérique : parlez-lui de ces fuites avant qu’un escroc ne le fasse à votre place.</p>",
-  "tip": "Vous voulez mettre en place un gestionnaire de mots de passe et la double authentification sur vos comptes ? Gouyerian Tech peut le faire avec vous, sur ordinateur et téléphone.",
-  "src": [
-   [
-    "JeChange (22 décembre 2026)",
-    "https://www.jechange.fr/banques/news/5-fuites-donnees-4-jours-noel-aucune-carte-bancaire-adresse-date-naissance"
-   ],
-   [
-    "Selectra, Fnac Darty (21 décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/fnac-darty-cyberattaque-2026-donnees-clients"
-   ],
-   [
-    "Selectra, Eurostar (21 décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/eurostar-cyberattaque-2026-donnees-voyageurs"
-   ]
-  ],
-  "verif": "Cinq alertes du 19 au 22 déc. (Leclerc, Eurostar, Ikea via Yotpo, Fnac Darty, PSG), données de chacune, PSG détecté le 25 nov. prévenu le 21 déc., aucune carte dans les données décrites, risques (faux conseillers, faux messages, faux courriers), pas d’opposition nécessaire sans débit inconnu : JeChange 22 déc. Darty : faille applicative, noms/adresses/e-mails, ni banque ni mot de passe, clients Darty visés et pas de confirmation pour Fnac, CNIL, conseils : Selectra 21 déc. Eurostar : attaque du 17 déc. sur le logiciel d’un prestataire, données (dont référence de réservation et siège), ni carte ni passeport ni mot de passe, conseils : Selectra 21 déc. Leclerc déjà publié sur le site.",
-  "ajoute_le": "2026-12-27"
- },
- {
   "prevu": "2026-12-31T08:00",
   "d": "2026-12-16",
   "dl": "16 décembre 2026",
