@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2026-12-31T08:00",
-  "d": "2026-12-16",
-  "dl": "16 décembre 2026",
-  "sc": "France",
-  "th": "Internet",
-  "tag": "Gmail",
-  "t": "Gmail ne relèvera plus vos e-mails Orange, Free ou SFR en janvier : que faire",
-  "s": "En janvier 2027, Gmail sur ordinateur cessera de récupérer les messages d’autres boîtes aux lettres (fonction « Consulter d’autres comptes de messagerie », en POP) et arrêtera aussi Gmailify. Les abonnés qui lisent leur adresse @orange.fr, @free.fr ou @sfr.fr dans Gmail ne verront donc plus arriver ces messages. Google a en revanche renoncé, le 16 décembre, à supprimer « Envoyer en tant que » : vous pourrez toujours répondre avec votre adresse d’opérateur. Les messages déjà récupérés restent dans Gmail.",
-  "x": "<h2>Qui est concerné</h2>\n<p>Beaucoup de foyers ont configuré Gmail il y a des années pour tout lire au même endroit : l’adresse Gmail et l’ancienne adresse de la box. Si c’est votre cas, ces messages cesseront simplement d’arriver dans Gmail en janvier, sans message d’erreur évident. Le risque est de rater une facture, un courrier de l’assurance ou un message d’un proche qui n’utilise que votre ancienne adresse. Les adresses Outlook, Hotmail, Yahoo ou de nom de domaine personnel relevées par Gmail sont concernées de la même façon. Google n’a pas annoncé de jour précis.</p>\n<h2>Comment vérifier</h2>\n<ol>\n<li>Ouvrez Gmail sur un ordinateur, cliquez sur la roue dentée puis sur <b>Voir tous les paramètres</b>.</li>\n<li>Ouvrez l’onglet <b>Comptes et importation</b>.</li>\n<li>Si une adresse apparaît dans la rubrique « Consulter d’autres comptes de messagerie », vous êtes concerné.</li>\n</ol>\n<h2>Les solutions</h2>\n<ul>\n<li><b>Le transfert automatique</b> : c’est la solution la plus simple. Chez Orange, dans Mail Orange, allez dans Paramètres, Généralités, puis Transfert de mails, et indiquez votre adresse Gmail. Chez SFR, la fonction se trouve dans les réglages du webmail, rubrique « Filtre et Transfert ». Chez Free, l’aide en ligne ne décrit pas de transfert automatique.</li>\n<li><b>L’application Gmail sur téléphone</b> : vous pouvez y ajouter votre adresse d’opérateur comme un second compte (serveur imap.orange.fr, imap.free.fr ou imap.sfr.fr, port 993 si l’application ne le trouve pas seule). Les messages restent alors chez l’opérateur et le filtre anti-spam de Gmail ne s’applique pas.</li>\n<li><b>Pour répondre</b> avec votre adresse habituelle, gardez l’entrée « Envoyer en tant que » dans Comptes et importation : si elle existe déjà, il n’y a rien à changer.</li>\n</ul>\n<h2>Les erreurs à éviter</h2>\n<ul>\n<li>Ne supprimez pas votre adresse d’opérateur en pensant que Gmail suffira : avec le transfert, elle reste la porte d’entrée des messages.</li>\n<li>Avec un transfert, lire ou supprimer un message dans Gmail ne fait rien chez l’opérateur : sa boîte peut se remplir, pensez à la vider de temps en temps.</li>\n<li>Le transfert chez Orange suppose un contrat toujours actif : si vous comptez quitter votre opérateur, prévenez d’abord vos contacts de votre nouvelle adresse.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Faites la vérification avant la fin de l’année, elle prend deux minutes. C’est aussi l’occasion de faire le tri : une seule adresse principale, connue de vos banques, administrations et proches, est plus simple à surveiller et à protéger qu’un empilement de vieilles boîtes.</p>",
-  "tip": "Vos e-mails d’opérateur n’arrivent plus dans Gmail ou vous ne savez pas comment régler le transfert ? Gouyerian Tech peut configurer votre messagerie sur ordinateur et téléphone.",
-  "src": [
-   [
-    "JeChange (19 décembre 2026)",
-    "https://www.jechange.fr/telecom/internet/news/gmail-adresses-orange-free-sfr-releve-arret-janvier-transfert"
-   ],
-   [
-    "Selectra (23 décembre 2026)",
-    "https://selectra.info/telecom/actualites/marche/gmail-envoyer-en-tant-que-2027-maintenu"
-   ]
-  ],
-  "verif": "Arrêt en janvier 2027 sans jour précis de la relève POP (« Consulter d’autres comptes ») et de Gmailify, messages déjà reçus conservés, « Envoyer en tant que » maintenu (revirement du 16 déc.), Outlook/Hotmail/Yahoo/domaines concernés, chemins Orange (Paramètres > Généralités > Transfert de mails) et SFR (Filtre et Transfert), Free sans transfert décrit, IMAP port 993 et serveurs, appli mobile en compte séparé : JeChange 19 déc. Page d’aide Google mise à jour le 16 déc., vérification dans Comptes et importation, transfert ne se répercute pas chez l’opérateur, contrat Orange en service : Selectra 23 déc.",
-  "ajoute_le": "2026-12-27"
- },
- {
   "prevu": "2027-01-01T08:00",
   "d": "2026-12-17",
   "dl": "17 décembre 2026",
