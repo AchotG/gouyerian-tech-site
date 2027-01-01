@@ -1,29 +1,5 @@
 [
  {
-  "prevu": "2027-01-01T08:00",
-  "d": "2026-12-17",
-  "dl": "17 décembre 2026",
-  "sc": "Monde",
-  "th": "Ordinateurs",
-  "tag": "Windows 11",
-  "t": "Windows 11 : la mise à jour de décembre échoue avec l’erreur 0x800f081f, la solution",
-  "s": "Sur certains PC sous Windows 11 24H2, 25H2 ou 26H2, la mise à jour de sécurité de décembre (KB5135566) se télécharge mais échoue à l’installation, parfois à 99 %, avec l’erreur 0x800f081f. Microsoft a reconnu le problème : il touche les PC qui avaient installé la mise à jour facultative KB5127936 du 28 octobre ou une version plus récente. Une réparation automatique passe par Windows Update ; à défaut, Microsoft conseille une réinstallation qui conserve fichiers, applications et paramètres. Un correctif définitif est promis, sans date.",
-  "x": "<h2>Ce que cela change pour vous</h2>\n<p>Le symptôme est frustrant : Windows Update télécharge la mise à jour, l’installation avance jusqu’au bout, puis tout est annulé au redémarrage, et le scénario se répète à chaque tentative. Pendant ce temps, le PC reste privé des correctifs de sécurité de décembre. Microsoft classe le problème comme « atténué » et non résolu : la cause n’est pas expliquée, mais une réparation est désormais distribuée automatiquement aux PC touchés. La mise à jour d’urgence KB5143899, publiée ensuite, peut échouer de la même façon.</p>\n<h2>Comment vérifier si vous êtes concerné</h2>\n<ol>\n<li>Ouvrez <b>Paramètres</b> &gt; <b>Windows Update</b> &gt; <b>Historique des mises à jour</b>.</li>\n<li>Repérez la ligne KB5135566 : si elle indique un échec avec le code 0x800f081f, vous êtes concerné.</li>\n<li>Pour connaître votre version de Windows, tapez <b>winver</b> dans la recherche du menu Démarrer.</li>\n</ol>\n<h2>La marche à suivre</h2>\n<ol>\n<li>Dans <b>Paramètres</b> &gt; <b>Windows Update</b>, cliquez sur <b>Rechercher des mises à jour</b> et redémarrez si Windows le demande : la réparation automatique doit s’appliquer, puis la mise à jour s’installer.</li>\n<li>Si l’erreur revient après une ou deux nouvelles tentatives, allez dans <b>Paramètres</b> &gt; <b>Système</b> &gt; <b>Récupération</b>. Dans la rubrique « Résoudre les problèmes à l’aide de Windows Update », cliquez sur <b>Réinstaller maintenant</b>.</li>\n<li>Cette option réinstalle la version actuelle de Windows et répare les fichiers système en conservant vos fichiers, applications et paramètres. Comptez un long moment, PC branché sur secteur.</li>\n<li>Une fois terminé, relancez la recherche de mises à jour.</li>\n</ol>\n<h2>Les erreurs à éviter</h2>\n<ul>\n<li>Ne désactivez pas Windows Update « en attendant » : vous resteriez exposé aux failles corrigées en décembre.</li>\n<li>Même si l’option conserve vos données, faites une <b>sauvegarde</b> de vos documents et photos avant une réinstallation : une coupure de courant ou un disque fatigué peut transformer une simple réparation en panne.</li>\n<li>Méfiez-vous des « outils de réparation » miracles proposés en publicité : la solution officielle est intégrée à Windows.</li>\n</ul>\n<h2>Notre avis d’atelier</h2>\n<p>Ce type d’échec en boucle est fréquent sur des PC dont le disque est presque plein ou montre des signes de faiblesse. Si la réinstallation échoue elle aussi, ou si le PC est lent depuis longtemps, il est utile de contrôler l’état du disque avant d’insister : remplacer un disque dur fatigué par un SSD règle souvent les mises à jour récalcitrantes en même temps que la lenteur.</p>",
-  "tip": "La mise à jour échoue toujours ou l’option « Réinstaller maintenant » n’apparaît pas ? Gouyerian Tech peut sauvegarder vos données, diagnostiquer le disque et remettre Windows à jour.",
-  "src": [
-   [
-    "Le Crabe Info (17 décembre 2026)",
-    "https://lecrabeinfo.net/actualites/windows-11-kb5135566-solution-erreur-0x800f081f/"
-   ],
-   [
-    "BleepingComputer (17 décembre 2026)",
-    "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/amp/"
-   ]
-  ],
-  "verif": "KB5135566 de décembre, Windows 11 24H2/25H2/26H2, erreur 0x800f081f parfois à 99 %, PC ayant installé KB5127936 (28 oct.) ou plus récent, statut « atténué », KB5143899 aussi concernée, réparation automatique via Windows Update, chemin Système > Récupération > Réinstaller maintenant, fichiers/applis/paramètres conservés : Le Crabe Info 17 déc. Confirmation Microsoft, réparation automatique pas toujours suffisante, « Fix problems using Windows Update », correctif définitif sans calendrier : BleepingComputer 17 déc. Libellés français (Historique des mises à jour, winver) : interface Windows standard.",
-  "ajoute_le": "2026-12-27"
- },
- {
   "prevu": "2027-01-02T08:00",
   "d": "2026-12-23",
   "dl": "23 décembre 2026",
